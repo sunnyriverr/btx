@@ -1,4 +1,4 @@
-name: MSVC e5b40863 two integrated MatMul objects
+name: MSVC e5b40863 checkpoint btxd dry run
 on:
   push:
     branches: [codex/ci-msvc-c2e71aaf-configure]
@@ -8,7 +8,7 @@ concurrency:
   group: btx-msvc-c2e71aaf-configure
   cancel-in-progress: false
 jobs:
-  configure:
+  measure:
     if: github.repository == 'sunnyriverr/btx'
     runs-on: windows-2022
     timeout-minutes: 20
@@ -17,31 +17,34 @@ jobs:
         with:
           path: control
           persist-credentials: false
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          repository: btxchain/btx
-          ref: e5b40863045c4ac00f53f75b6d6f753fc30b914f
-          path: source
-          persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11.9'
-      - name: Restore exact static dependency inventory
+      - name: Restore the exact static dependencies
         id: deps
         uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
         with:
           path: ${{ runner.temp }}/btx-msvc1944-static-deps
           key: btx-msvc-c2e71aaf-static-14.44-sdk26100-v1
           fail-on-cache-miss: true
-      - name: Verify restored dependencies and run only the two scoped compiler commands
-        timeout-minutes: 15
+      - name: Restore the preserved daemon and Ninja state
+        id: checkpoint
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: |
+            build-plan
+            source
+          key: msvc-959-btxd-checkpoint-46131929127-1
+          fail-on-cache-miss: true
+      - name: Verify checkpoint, update scratch source and dry run just btxd
         env:
           BTX_CACHE_HIT: ${{ steps.deps.outputs.cache-hit }}
-        run: python control/stage3-retest.py
+          BTX_CHECKPOINT_HIT: ${{ steps.checkpoint.outputs.cache-hit }}
+        run: python control/dry-run-e5.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: msvc-e5b40863-stage3-retest
+          name: msvc-e5b40863-btxd-checkpoint-dry-run
           path: plan-records/
           if-no-files-found: error
           retention-days: 14
