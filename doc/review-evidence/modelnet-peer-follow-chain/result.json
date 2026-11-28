@@ -1,0 +1,73 @@
+{
+  "utc": "2026-11-28T22:07:27.886194+00:00",
+  "source": "d442b6829da24f51bc3f58d360f3447abacbee94",
+  "archive": {
+    "sha256": "8de184bbe81d7062cb216d5c6bc44df8908e10791e5d302f8f5216184e8055d5",
+    "bytes": 125486594
+  },
+  "environment": "Network-isolated ARM64 Debian kernel VM on Apple Silicon, Ubuntu 24.04.5 x86-64 userspace and exact Linux CPU release helper run with Rosetta",
+  "candidate_change": "Only add -pwcchain=regtest to both existing launch commands",
+  "no_manual_fetch": true,
+  "files_sha256": {
+    "/artifacts/btx-0.34.17/bin/btx-modeld": "d80cd2e1b811d0210a9e76cfebe2cbacc63700d96344c972aaec319c53ca48a8",
+    "/artifacts/btx-0.34.17/libexec/btx-modeld.real": "a641b6e194f0db6f5bca0cf9705593818afe5590c1a8df1cf16d2a7df4836e21",
+    "/stock/contrib/modelnet/e2e-peer-follow.sh": "e2088b4e44efe526a30253e7b080120b9b72ead3a9bfb59546df86e5cf0e3839",
+    "/stock/contrib/modelnet/failfast.py": "78084c5c5c58300fa8afbcb02be9c2e6a8bc3e5ceaa3f94ccfc79afa035ca748",
+    "/candidate/contrib/modelnet/e2e-peer-follow.sh": "d4e09a8194300f6fc56bdf1ad53ce5c377f7ddcfbd5917a2b9f5e1d0f6d07691",
+    "/candidate/contrib/modelnet/failfast.py": "78084c5c5c58300fa8afbcb02be9c2e6a8bc3e5ceaa3f94ccfc79afa035ca748"
+  },
+  "vm_assets": {
+    "vfkit": {
+      "sha256": "0ed83fc8ca7aa708598835480dba1362406aa7cd1dab3b27464eb76327d9652d",
+      "bytes": 66431936
+    },
+    "debian-linux": {
+      "sha256": "0c57da85c644612106cba32d3528151c73b752ad72eb0f20b898f677406e5e65",
+      "bytes": 37732288
+    },
+    "debian-initrd.gz": {
+      "sha256": "f4a107c98f557563d7129926a2c5314889cc5f1a2561d9a0b4eb916d749e6a1c",
+      "bytes": 42352790
+    },
+    "linux-image.deb": {
+      "sha256": "73805585385c78e048e63fdfba66da36bab724c2cdebd96a3055a8a4f1ae287a",
+      "bytes": 93443312
+    },
+    "ubuntu-amd64.tar.gz": {
+      "sha256": "e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86",
+      "bytes": 30028293
+    },
+    "python-amd64.tar.gz": {
+      "sha256": "7e1adaea26c959d13aa1120be1ae62a1ea1bb52adcb382679fffe9217e22adff",
+      "bytes": 34754163
+    },
+    "linux-cpu.tar.gz": {
+      "sha256": "8de184bbe81d7062cb216d5c6bc44df8908e10791e5d302f8f5216184e8055d5",
+      "bytes": 125486594
+    }
+  },
+  "cases": {
+    "stock": {
+      "exit": 1,
+      "wall_seconds": 27,
+      "network": "",
+      "authenticated_peers": 0
+    },
+    "candidate": {
+      "exit": 0,
+      "wall_seconds": 7,
+      "network": "regtest",
+      "authenticated_peers": 1,
+      "bytes": 10,
+      "seeded": true,
+      "acquisition_seconds": 5.076
+    }
+  },
+  "outcome": "stock failed acquisition; candidate automatically acquired and seeded the 10-byte model",
+  "limits": [
+    "one stock/candidate pair",
+    "no native x86-64 run or macOS helper run",
+    "no mainnet, managed node, preserve-rare or full suite"
+  ],
+  "upstream_posted": false
+}
