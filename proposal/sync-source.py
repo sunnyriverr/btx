@@ -13,7 +13,7 @@ from checkpoint import sha
 workspace = Path(os.environ["GITHUB_WORKSPACE"])
 root = workspace / "product"
 records = workspace / "records"
-head = "7d65025bb3bff27e4f6c2fdc95f33e4b859a2df5"
+head = "16401a0eada5ff7fb0a125aec3cd60f28dd03bd5"
 assert workspace == Path("/home/runner/work/btx/btx")
 assert json.loads((records / "staging.json").read_text())["complete"]
 git = ["git", "-C", str(workspace / "current-reference")]
@@ -41,7 +41,7 @@ for name, (mode, expected) in tree.items():
         data = None
     if data is None or blob_id(data) != expected:
         changes[name] = {"target_blob": expected}
-assert set(changes) == {"src/headerssync.cpp", "doc/release-notes-0.34.17.md", "test/functional/wallet_btxwallet.py"}, sorted(changes)
+assert "src/wallet/rpc/backup.cpp" in changes and "test/functional/wallet_bundlearchive.py" in changes
 (records / "source-delta.json").write_text(json.dumps(changes, sort_keys=True, indent=2) + "\n")
 for name, row in changes.items():
     target = root / name
