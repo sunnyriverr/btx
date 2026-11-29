@@ -1,0 +1,29 @@
+cold-start-exit exit 0 status ['{"ts": "2026-11-29T08:44:14Z", "pid": 68553, "stage": "complete", "state": "ok", "version": "99.0.0", "commit": "90362c70acd045fa6a859c51d3543858e745cd1b"}']
+Traceback (most recent call last):
+  File "run.py", line 17, in <module>
+    fixture.test_initially_stopped_node()
+  File "source/test/functional/feature_autoupdate_installer.py", line 573, in test_initially_stopped_node
+    assert_failure(result)
+  File "source/test/functional/feature_autoupdate_installer.py", line 382, in assert_failure
+    raise AssertionError(f"installer unexpectedly succeeded\nSTDOUT:\n{result.stdout}\nSTDERR:\n{result.stderr}")
+AssertionError: installer unexpectedly succeeded
+STDOUT:
+[btx-updater] Cloning source repository
+[1mBTX source updater[0m
+[btx-updater] Manifest: file://<tmp>/btx-autoupdate-cold-start-exit-5g1_k77z/origin/version.txt
+[btx-updater] Version: 99.0.0
+[btx-updater] Source repo: <tmp>/btx-autoupdate-cold-start-exit-5g1_k77z/source-repo
+[btx-updater] Selected ref: 90362c70acd045fa6a859c51d3543858e745cd1b
+[btx-updater] Resolved commit: 90362c70acd045fa6a859c51d3543858e745cd1b
+[btx-updater] Script URL: file://<tmp>/btx-autoupdate-cold-start-exit-5g1_k77z/origin/install.sh
+[btx-updater] Data directory: <tmp>/btx-autoupdate-cold-start-exit-5g1_k77z/target-datadir
+[btx-updater] Restarting BTX node with preserved data directory
+[btx-updater] Update complete
+[btx-updater] Active btxd: <tmp>/btx-autoupdate-cold-start-exit-5g1_k77z/links/btxd
+[btx-updater] Active btx-cli: <tmp>/btx-autoupdate-cold-start-exit-5g1_k77z/links/btx-cli
+[btx-updater] Current release root: <tmp>/btx-autoupdate-cold-start-exit-5g1_k77z/install/current
+
+STDERR:
+Preparing worktree (detached HEAD 90362c7)
+[btx-updater] warning: launched btxd pid 68831 exited within 3s; not failing yet — RPC health probe is the adjudicator. inspect <tmp>/btx-autoupdate-cold-start-exit-5g1_k77z/install/logs/restart.log
+
