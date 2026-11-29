@@ -1,0 +1,21 @@
+test_snapshot_preflight_preserves_existing_preset_on_failure (__main__.BTXFaststartTest) ... 
+======================================================================
+FAIL: test_snapshot_preflight_preserves_existing_preset_on_failure (__main__.BTXFaststartTest) (source=['--snapshot-manifest', '<tmp>/tmpzou429ma/missing.json'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "source/test/util/btx_faststart_test.py", line 100, in test_snapshot_preflight_preserves_existing_preset_on_failure
+    self.assertEqual(conf.read_bytes(), original)
+AssertionError: b'# G[53 chars]set: miner\n\n[regtest]\nserver=1\nlisten=1\nr[983 chars]us\n' != b'# G[53 chars]set: service\n\n[regtest]\nserver=1\nlisten=1\[709 chars]us\n'
+
+======================================================================
+FAIL: test_snapshot_preflight_preserves_existing_preset_on_failure (__main__.BTXFaststartTest) (source=['--snapshot-url', 'https://example.invalid/snapshot.dat'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "source/test/util/btx_faststart_test.py", line 100, in test_snapshot_preflight_preserves_existing_preset_on_failure
+    self.assertEqual(conf.read_bytes(), original)
+AssertionError: b'# G[53 chars]set: miner\n\n[regtest]\nserver=1\nlisten=1\nr[983 chars]us\n' != b'# G[53 chars]set: service\n\n[regtest]\nserver=1\nlisten=1\[709 chars]us\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=2)

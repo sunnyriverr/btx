@@ -1,0 +1,60 @@
+diff --git a/contrib/faststart/btx-faststart.py b/contrib/faststart/btx-faststart.py
+index 4617be3..d029d18 100755
+--- a/contrib/faststart/btx-faststart.py
++++ b/contrib/faststart/btx-faststart.py
+@@ -818,6 +818,13 @@ def main(argv: list[str]) -> int:
+         shared_path = Path(args.matmul_service_challenge_file).expanduser().resolve()
+         extra_conf.append(f"matmulservicechallengefile={shared_path}")
+ 
++    snapshot_url, snapshot_sha256, snapshot_name, snapshot_entry = snapshot_from_args(args)
++    require_snapshot_sha256(
++        snapshot_url,
++        snapshot_sha256,
++        args.allow_missing_snapshot_sha256,
++    )
++
+     operator_pubkeys = args.matmul_trusted_pubkeys or []
+     try:
+         conf_path = write_preset_conf(
+@@ -831,12 +838,6 @@ def main(argv: list[str]) -> int:
+         )
+     except ValueError as exc:
+         raise SystemExit(str(exc)) from exc
+-    snapshot_url, snapshot_sha256, snapshot_name, snapshot_entry = snapshot_from_args(args)
+-    require_snapshot_sha256(
+-        snapshot_url,
+-        snapshot_sha256,
+-        args.allow_missing_snapshot_sha256,
+-    )
+     snapshot_path = workdir / snapshot_name
+ 
+     cli_cmd = rpc_base_cmd(
+diff --git a/test/util/btx_faststart_test.py b/test/util/btx_faststart_test.py
+index ad0c764..d7f351a 100755
+--- a/test/util/btx_faststart_test.py
++++ b/test/util/btx_faststart_test.py
+@@ -81,6 +81,24 @@ class BTXFaststartTest(unittest.TestCase):
+             self.assertIn("rpcbind=127.0.0.1", text)
+             self.assertTrue(text.rstrip().endswith("txindex=1"))
+ 
++    def test_snapshot_preflight_preserves_existing_preset_on_failure(self):
++        with tempfile.TemporaryDirectory() as tmpdir, mock.patch.dict(self.module.os.environ, clear=True):
++            root = pathlib.Path(tmpdir)
++            workdir = root / "faststart"
++            conf = self.module.write_preset_conf(workdir, "service", "regtest")
++            original = conf.read_bytes()
++            args = ["miner", "--chain=regtest", f"--datadir={root}"]
++            cases = (
++                (["--snapshot-manifest", str(root / "missing.json")], FileNotFoundError),
++                (["--snapshot-url", "https://example.invalid/snapshot.dat"], KeyError),
++            )
++            for source, error in cases:
++                with self.subTest(source=source), mock.patch.object(self.module.subprocess, "run") as rpc:
++                    with self.assertRaises(error):
++                        self.module.main([*args, *source])
++                    rpc.assert_not_called()
++                    self.assertEqual(conf.read_bytes(), original)
++
+     def test_require_snapshot_sha256_rejects_missing_hash_by_default(self):
+         with self.assertRaisesRegex(KeyError, "missing snapshot_sha256/sha256"):
+             self.module.require_snapshot_sha256(
