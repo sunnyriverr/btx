@@ -1,0 +1,52 @@
+test_existing_receipt (__main__.MarketOutputTest) ... FAIL
+test_missing_directory (__main__.MarketOutputTest) ... FAIL
+test_native_refusal (__main__.MarketOutputTest) ... ok
+test_save_failure_after_success (__main__.MarketOutputTest) ... ERROR
+test_stdout_only (__main__.MarketOutputTest) ... ok
+test_success (__main__.MarketOutputTest) ... ok
+test_timeout (__main__.MarketOutputTest) ... ok
+
+======================================================================
+ERROR: test_save_failure_after_success (__main__.MarketOutputTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_market_cli_output.py", line 66, in test_save_failure_after_success
+    self.assertNotEqual(self.invoke('--output', str(self.path)), 0)
+  File "contrib/swapnet/tests/test_market_cli_output.py", line 36, in invoke
+    return market.main(['mode', *extra])
+  File "contrib/swapnet/tools/btx_market.py", line 51, in main
+    with os.fdopen(fd,'w') as out:out.write(completed.stdout);out.flush();os.fsync(out.fileno())
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1152, in _execute_mock_call
+    raise effect
+OSError: disk full
+
+======================================================================
+FAIL: test_existing_receipt (__main__.MarketOutputTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_market_cli_output.py", line 42, in test_existing_receipt
+    self.run.assert_not_called()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 868, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'run' to not have been called. Called 1 times.
+Calls: [call(['btx-cli', '-stdin', 'setswapmode'], input='{}\n', text=True, capture_output=True, timeout=180, check=False)].
+
+======================================================================
+FAIL: test_missing_directory (__main__.MarketOutputTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_market_cli_output.py", line 48, in test_missing_directory
+    self.run.assert_not_called()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 868, in assert_not_called
+    raise AssertionError(msg)
+AssertionError: Expected 'run' to not have been called. Called 1 times.
+Calls: [call(['btx-cli', '-stdin', 'setswapmode'], input='{}\n', text=True, capture_output=True, timeout=180, check=False)].
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+FAILED (failures=2, errors=1)
