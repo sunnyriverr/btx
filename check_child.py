@@ -72,7 +72,7 @@ def run_case(root, records, env, name, mode, encoding):
     messages = log.read_text(encoding="utf-8")
     output, errors = run.stdout.decode(encoding), run.stderr.decode(encoding)
     with summary.open(encoding="utf-8", newline="") as handle:
-        rows = [row[:2] for row in csv.reader(handle)][1:]
+        rows = [row[:2] for row in csv.reader(handle) if row][1:]
     assert "\N{BITCOIN SIGN}_\N{RUNNER}" in child["path"] and not child["isatty"]
     assert "Initializing test directory" in messages and "\N{BITCOIN SIGN}" in messages
     return {
