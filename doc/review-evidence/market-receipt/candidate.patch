@@ -1,9 +1,9 @@
 diff --git a/contrib/swapnet/tests/test_market_cli_output.py b/contrib/swapnet/tests/test_market_cli_output.py
 new file mode 100644
-index 0000000..c38fba2
+index 0000000..f14e2d8
 --- /dev/null
 +++ b/contrib/swapnet/tests/test_market_cli_output.py
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,117 @@
 +"""The local receipt destination must be usable before submitting an operation."""
 +import contextlib
 +import importlib.util
@@ -61,6 +61,38 @@ index 0000000..c38fba2
 +            self.assertEqual(stat.S_IMODE(self.path.stat().st_mode) & 0o077, 0)
 +        self.assertEqual(self.stdout.getvalue(), str(self.path.resolve()) + '\n')
 +
++    @unittest.skipUnless(os.name == 'posix', 'renaming open files requires POSIX semantics')
++    def test_moved_receipt_during_request(self):
++        moved = self.path.with_name('moved')
++
++        def complete(*args, **kwargs):
++            self.path.rename(moved)
++            return self.reply
++
++        self.run.side_effect = complete
++        self.assertNotEqual(self.invoke('--output', str(self.path)), 0)
++        self.run.assert_called_once()
++        self.assertFalse(self.path.exists())
++        self.assertEqual(moved.read_text(), '')
++        self.assertEqual(self.stdout.getvalue(), '')
++        self.assertIn('operation succeeded', self.stderr.getvalue())
++
++    def test_replaced_receipt_after_write(self):
++        replacement = self.path.with_name('other')
++        replacement.write_text('keep this receipt')
++        other_stat = replacement.stat()
++        # Model a replacement immediately after the result has been written.
++        def replace_during_flush(fd):
++            self.enter_patch(patch.object(Path, 'lstat', return_value=other_stat))
++
++        with patch.object(market.os, 'fsync', side_effect=replace_during_flush):
++            self.assertNotEqual(self.invoke('--output', str(self.path)), 0)
++        self.run.assert_called_once()
++        self.assertTrue(self.path.exists())
++        self.assertEqual(replacement.read_text(), 'keep this receipt')
++        self.assertEqual(self.stdout.getvalue(), '')
++        self.assertIn('operation succeeded', self.stderr.getvalue())
++
 +    def test_native_refusal(self):
 +        self.run.return_value = subprocess.CompletedProcess([], 7, '', 'mode refused')
 +        self.assertEqual(self.invoke('--output', str(self.path)), 7)
@@ -90,10 +122,22 @@ index 0000000..c38fba2
 +if __name__ == '__main__':
 +    unittest.main()
 diff --git a/contrib/swapnet/tools/btx_market.py b/contrib/swapnet/tools/btx_market.py
-index ed3bbaa..4461dda 100755
+index ed3bbaa..342f969 100755
 --- a/contrib/swapnet/tools/btx_market.py
 +++ b/contrib/swapnet/tools/btx_market.py
-@@ -42,15 +42,46 @@ def main(argv=None):
+@@ -20,6 +20,11 @@ COMMANDS={
+  'bitcoin-setup':'setupswapbitcoin','asset-policy':'setswapassetpolicy','recovery-export':'exportswaprecovery',
+  'swaps':'listswaps','refund':'refundswap','resume':'resumeswap','cancel':'cancelswap'
+ }
++def verify_output_path(path, reserved):
++ if not os.path.samestat(reserved, path.lstat()):
++  raise OSError(f'output path no longer refers to the reserved receipt: {path}')
++
++
+ def main(argv=None):
+  p=argparse.ArgumentParser(description=__doc__)
+  p.add_argument('command',choices=COMMANDS);p.add_argument('--cli',default='btx-cli')
+@@ -42,15 +47,48 @@ def main(argv=None):
   if args.wallet:command.append('-rpcwallet='+args.wallet)
   if args.regtest:command.append('-regtest=1')
   command.extend(['-stdin',COMMANDS[args.command]])
@@ -121,12 +165,14 @@ index ed3bbaa..4461dda 100755
 +   print(completed.stdout, end='')
 +  else:
 +   try:
++    verify_output_path(args.output, reserved)
 +    output.write(completed.stdout)
 +    output.flush()
 +    os.fsync(output.fileno())
 +    output.close()
++    verify_output_path(args.output, reserved)
 +   except (OSError, ValueError) as error:
-+    print(f'Native operation succeeded, but its result could not be saved: {error}. '
++    print(f'Native operation succeeded, but its result could not be saved at the requested path: {error}. '
 +          'Check the node state before retrying.', file=sys.stderr)
 +    return 1
 +   saved = True

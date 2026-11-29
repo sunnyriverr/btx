@@ -1,0 +1,30 @@
+test_existing_receipt (__main__.MarketOutputTest) ... ok
+test_missing_directory (__main__.MarketOutputTest) ... ok
+test_moved_receipt_during_request (__main__.MarketOutputTest) ... FAIL
+test_native_refusal (__main__.MarketOutputTest) ... ok
+test_replaced_receipt_after_write (__main__.MarketOutputTest) ... FAIL
+test_save_failure_after_success (__main__.MarketOutputTest) ... ok
+test_stdout_only (__main__.MarketOutputTest) ... ok
+test_success (__main__.MarketOutputTest) ... ok
+test_timeout (__main__.MarketOutputTest) ... ok
+
+======================================================================
+FAIL: test_moved_receipt_during_request (__main__.MarketOutputTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_market_cli_output.py", line 67, in test_moved_receipt_during_request
+    self.assertNotEqual(self.invoke('--output', str(self.path)), 0)
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_replaced_receipt_after_write (__main__.MarketOutputTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_market_cli_output.py", line 83, in test_replaced_receipt_after_write
+    self.assertNotEqual(self.invoke('--output', str(self.path)), 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+FAILED (failures=2)

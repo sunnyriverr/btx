@@ -1,0 +1,62 @@
+{
+  "before": [
+    {
+      "case": "existing",
+      "exit": 1,
+      "dispatch": 1,
+      "state": "observe",
+      "content": "original"
+    },
+    {
+      "case": "absent-dir",
+      "exit": 1,
+      "dispatch": 1,
+      "state": "observe",
+      "content": null
+    },
+    {
+      "case": "success",
+      "exit": 0,
+      "dispatch": 1,
+      "state": "observe",
+      "content": "{\"mode\":\"observe\"}\n"
+    },
+    {
+      "case": "refusal",
+      "exit": 7,
+      "dispatch": 1,
+      "state": "standby",
+      "content": null
+    }
+  ],
+  "after": [
+    {
+      "case": "existing",
+      "exit": 1,
+      "dispatch": 0,
+      "state": "standby",
+      "content": "original"
+    },
+    {
+      "case": "absent-dir",
+      "exit": 1,
+      "dispatch": 0,
+      "state": "standby",
+      "content": null
+    },
+    {
+      "case": "success",
+      "exit": 0,
+      "dispatch": 1,
+      "state": "observe",
+      "content": "{\"mode\":\"observe\"}\n"
+    },
+    {
+      "case": "refusal",
+      "exit": 7,
+      "dispatch": 1,
+      "state": "standby",
+      "content": null
+    }
+  ]
+}

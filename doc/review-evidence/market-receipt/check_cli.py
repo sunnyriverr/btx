@@ -1,4 +1,5 @@
 """Compare the released and candidate wrapper against a harmless counting CLI."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
@@ -33,13 +34,17 @@ print('{"mode":"observe"}')
         r = subprocess.run([sys.executable, str(program), 'mode', '--cli', str(cli), '--output', str(out), '--request', str(request)], capture_output=True, text=True)
         records.append(dict(case=case, exit=r.returncode, dispatch=len((where/'calls').read_text().splitlines()), state=(where/'state').read_text(), content=out.read_text() if out.exists() else None))
     return records
-root=Path(__file__).resolve().parent
-with tempfile.TemporaryDirectory() as tmp:
-    p=Path(tmp)
-    baseline=p/'baseline.py'
-    baseline.write_bytes(subprocess.check_output(['git','-C',str(root/'source'),'show','HEAD:contrib/swapnet/tools/btx_market.py']))
-    before=scenario(baseline,p/'before')
-    after=scenario(root/'source/contrib/swapnet/tools/btx_market.py',p/'after')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stock', required=True, type=Path, help='Released btx_market.py')
+    parser.add_argument('--candidate', required=True, type=Path, help='Patched btx_market.py')
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as temp:
+        scratch = Path(temp)
+        before = scenario(args.stock.resolve(strict=True), scratch / 'before')
+        after = scenario(args.candidate.resolve(strict=True), scratch / 'after')
     print(json.dumps({'before':before,'after':after},indent=2))
     assert [r['dispatch'] for r in before]==[1,1,1,1]
     assert [r['dispatch'] for r in after]==[0,0,1,1]
@@ -48,3 +53,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert after[0]['state']==after[1]['state']=='standby'
     assert before[0]['content']==after[0]['content']=='original'
     assert before[2:]==after[2:]
+
+
+if __name__ == '__main__':
+    main()
