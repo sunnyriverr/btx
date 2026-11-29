@@ -1,0 +1,54 @@
+{
+  "utc": "2026-11-29T03:59:25.698911+00:00",
+  "source": "d442b6829da24f51bc3f58d360f3447abacbee94",
+  "archive": {
+    "sha256": "8de184bbe81d7062cb216d5c6bc44df8908e10791e5d302f8f5216184e8055d5",
+    "bytes": 125486594
+  },
+  "environment": "Network-isolated ARM64 Debian kernel VM on Apple Silicon, Ubuntu 24.04.5 x86-64 userspace and exact Linux CPU release helper run with Rosetta",
+  "hashes": {
+    "/artifacts/btx-0.34.17/bin/btx-modeld": "d80cd2e1b811d0210a9e76cfebe2cbacc63700d96344c972aaec319c53ca48a8",
+    "/artifacts/btx-0.34.17/libexec/btx-modeld.real": "a641b6e194f0db6f5bca0cf9705593818afe5590c1a8df1cf16d2a7df4836e21",
+    "contrib/modelnet/btx-model": "fcd696b1da01e8ea3acc5f60b61d4c592b10fc5956b6d8221b3b43765508ed9c"
+  },
+  "exit_codes": {
+    "stock_doctor": 1,
+    "corrected_doctor": 0,
+    "corrected_host": 0,
+    "corrected_files": 0,
+    "helper_shutdown": 0
+  },
+  "stock_doctor": {
+    "command": "contrib/modelnet/btx-model doctor",
+    "default_socket": "./e2e-scratch/modeld.sock",
+    "socket_absent": true
+  },
+  "corrected_socket": "./modelnet-data/modeld.sock",
+  "corrected_selection": "MODELD_SOCK",
+  "doctor_ready": {
+    "helper_ready": true,
+    "identity_ready": true,
+    "pq1_ready": true,
+    "ready_to_host": true
+  },
+  "manifest": {
+    "model_id": "7eb9389b88f23495743a7282c727a50019716efccd84ee2159c3374f27f88fe8d8a87586119b842f69a0a38763171335",
+    "artifact_id": "bf85bd134b1910840576956cb0d0379a4546d212ef569b8cf16ff42432fccf1ef2d5ce9ab429471bfebe92da718c8cfd",
+    "file_count": 1,
+    "name": "model.safetensors",
+    "bytes": 10,
+    "sha384": "61bb86337220737ce7128decad5395f36aa4f35db99ccd526760df8550bbdcabcb5abf2e695ac45a64ed76514d97c9dd",
+    "matches_fixture": true
+  },
+  "same_helper": true,
+  "automatic_spend_atoms": 0,
+  "helper_shutdown": 0,
+  "published_card": false,
+  "limits": [
+    "one local Linux Rosetta guest",
+    "retained release binary substituted for source-build path",
+    "no wallet, node or external network",
+    "no rebuild or full-suite run"
+  ],
+  "upstream_posted": false
+}
