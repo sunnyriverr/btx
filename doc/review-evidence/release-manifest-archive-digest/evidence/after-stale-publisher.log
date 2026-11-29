@@ -1,0 +1,13 @@
+exit=1
+Traceback (most recent call last):
+  File "<evidence-root>/source/scripts/release/publish_github_release.py", line 775, in <module>
+    raise SystemExit(main(sys.argv[1:]))
+                     ^^^^^^^^^^^^^^^^^^
+  File "<evidence-root>/source/scripts/release/publish_github_release.py", line 663, in main
+    assets, manifest = ensure_bundle(bundle_dir)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<evidence-root>/source/scripts/release/publish_github_release.py", line 508, in ensure_bundle
+    validate_manifest_contract(manifest, checksums)
+  File "<evidence-root>/source/scripts/release/publish_github_release.py", line 229, in validate_manifest_contract
+    raise ValueError(
+ValueError: Checksum mismatch between btx-release-manifest.json and SHA256SUMS for btx-29.2-x86_64-linux-gnu.tar.gz
