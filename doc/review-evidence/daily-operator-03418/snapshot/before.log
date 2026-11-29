@@ -1,0 +1,47 @@
+test_monitor_returns_when_snapshot_is_validated_before_restart (__main__.BTXFaststartTest) ... FAIL
+test_completion_requires_one_explicitly_validated_chainstate (__main__.BTXFaststartTest) ... test_follow_keeps_watching_after_snapshot_validation (__main__.BTXFaststartTest) ... FAIL
+
+======================================================================
+FAIL: test_monitor_returns_when_snapshot_is_validated_before_restart (__main__.BTXFaststartTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/util/btx_faststart_test.py", line 50, in test_monitor_returns_when_snapshot_is_validated_before_restart
+    self.module.monitor_chainstates(["btx-cli"], poll_secs=3, follow=False)
+  File "contrib/faststart/btx-faststart.py", line 714, in monitor_chainstates
+    info = rpc_json(cli_cmd, "getchainstates")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1156, in _execute_mock_call
+    raise result
+AssertionError: polled again after native background validation completed
+
+======================================================================
+FAIL: test_completion_requires_one_explicitly_validated_chainstate (__main__.BTXFaststartTest) (chainstates=[{'validated': False}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/util/btx_faststart_test.py", line 65, in test_completion_requires_one_explicitly_validated_chainstate
+    self.assertEqual(self.module.is_complete(chainstates), expected)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_completion_requires_one_explicitly_validated_chainstate (__main__.BTXFaststartTest) (chainstates=[{}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/util/btx_faststart_test.py", line 65, in test_completion_requires_one_explicitly_validated_chainstate
+    self.assertEqual(self.module.is_complete(chainstates), expected)
+AssertionError: True != False
+
+======================================================================
+FAIL: test_follow_keeps_watching_after_snapshot_validation (__main__.BTXFaststartTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/util/btx_faststart_test.py", line 75, in test_follow_keeps_watching_after_snapshot_validation
+    self.assertEqual(output.getvalue().count("chainstate bootstrap complete"), 1)
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.014s
+
+FAILED (failures=4)

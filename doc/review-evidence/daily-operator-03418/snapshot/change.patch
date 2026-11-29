@@ -1,0 +1,87 @@
+diff --git a/contrib/faststart/btx-faststart.py b/contrib/faststart/btx-faststart.py
+index fb96ac0..bdb3e06 100644
+--- a/contrib/faststart/btx-faststart.py
++++ b/contrib/faststart/btx-faststart.py
+@@ -704,7 +704,8 @@ def format_chainstate(state: dict[str, Any], index: int) -> str:
+ 
+ 
+ def is_complete(chainstates: list[dict[str, Any]]) -> bool:
+-    return len(chainstates) == 1 and not chainstates[0].get("snapshot_blockhash")
++    # A fully validated snapshot keeps its base hash until the next restart.
++    return len(chainstates) == 1 and chainstates[0].get("validated") is True
+ 
+ 
+ def monitor_chainstates(cli_cmd: list[str], poll_secs: int, follow: bool) -> None:
+diff --git a/test/util/btx_faststart_test.py b/test/util/btx_faststart_test.py
+index 0525515..699f10e 100644
+--- a/test/util/btx_faststart_test.py
++++ b/test/util/btx_faststart_test.py
+@@ -34,6 +34,46 @@ class BTXFaststartTest(unittest.TestCase):
+     def setUp(self):
+         self.module = load_module()
+ 
++    def test_monitor_returns_when_snapshot_is_validated_before_restart(self):
++        ordinary = {"blocks": 20, "validated": True}
++        pending = {"blocks": 120, "snapshot_blockhash": "11" * 32, "validated": False}
++        validated = {**pending, "validated": True}
++        responses = [
++            {"chainstates": [ordinary, pending]},
++            {"chainstates": [validated]},
++            AssertionError("polled again after native background validation completed"),
++        ]
++        output = io.StringIO()
++        with mock.patch.object(self.module, "rpc_json", side_effect=responses) as rpc, \
++             mock.patch.object(self.module.time, "sleep") as sleep, \
++             contextlib.redirect_stdout(output):
++            self.module.monitor_chainstates(["btx-cli"], poll_secs=3, follow=False)
++        self.assertEqual(rpc.call_args_list, [mock.call(["btx-cli"], "getchainstates")] * 2)
++        sleep.assert_called_once_with(3)
++        self.assertEqual(output.getvalue().count("chainstate bootstrap complete"), 1)
++
++    def test_completion_requires_one_explicitly_validated_chainstate(self):
++        for chainstates, expected in (
++            ([{"validated": True}], True),
++            ([{"snapshot_blockhash": "11" * 32, "validated": False}], False),
++            ([{"validated": False}], False),
++            ([{}], False),
++            ([], False),
++            ([{"validated": True}, {"validated": False}], False),
++        ):
++            with self.subTest(chainstates=chainstates):
++                self.assertEqual(self.module.is_complete(chainstates), expected)
++
++    def test_follow_keeps_watching_after_snapshot_validation(self):
++        validated = {"chainstates": [{"snapshot_blockhash": "11" * 32, "validated": True}]}
++        output = io.StringIO()
++        with mock.patch.object(self.module, "rpc_json", side_effect=[validated, validated, StopIteration]), \
++             mock.patch.object(self.module.time, "sleep") as sleep, \
++             contextlib.redirect_stdout(output), self.assertRaises(StopIteration):
++            self.module.monitor_chainstates(["btx-cli"], poll_secs=3, follow=True)
++        self.assertEqual(sleep.call_args_list, [mock.call(3), mock.call(3)])
++        self.assertEqual(output.getvalue().count("chainstate bootstrap complete"), 1)
++
+     def test_snapshot_from_args_reads_manifest_entry(self):
+         with tempfile.TemporaryDirectory() as tmpdir:
+             root = pathlib.Path(tmpdir)
+diff --git a/contrib/faststart/README.md b/contrib/faststart/README.md
+index 1b8c7e2..7af4931 100644
+--- a/contrib/faststart/README.md
++++ b/contrib/faststart/README.md
+@@ -317,10 +317,13 @@ contrib/faststart/miner-faststart.sh \
+   --snapshot-manifest="$HOME/btx-snapshot-manifest.json"
+ ```
+ 
+-The wrapper will stop only after `loadtxoutset` succeeds and the chainstate
+-poller sees the snapshot chain disappear, unless `--follow` is set. If the
+-daemon reaches a better active chainstate before `loadtxoutset` runs, the
+-wrapper now treats the snapshot as superseded and continues instead of failing.
++The wrapper reports bootstrap completion when `getchainstates` shows one
++chainstate with `validated: true`. It exits immediately on completion unless
++`--follow` is set, in which case it keeps reporting changes. The snapshot
++base hash can remain visible until the next restart. Mining
++readiness also requires catching up to known headers and leaving initial block
++download. If the active chain has already superseded the snapshot when loading
++it, the wrapper continues with that chainstate.
+ Daemon-side RPC connection overrides such as `--daemon-arg=-rpcport=...` are
+ also mirrored into the wrapper's internal `btx-cli` calls automatically.
+ The snapshot base block must be known in the local header chain before

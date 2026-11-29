@@ -1,0 +1,36 @@
+exit=1
+test_documented_entry_point (test_live_market_runner.LiveMarketRunnerTest.test_documented_entry_point) ... FAIL
+test_requests_match_the_market_application (test_live_market_runner.LiveMarketRunnerTest.test_requests_match_the_market_application) ... ERROR
+
+======================================================================
+ERROR: test_requests_match_the_market_application (test_live_market_runner.LiveMarketRunnerTest.test_requests_match_the_market_application)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_runner.py", line 26, in test_requests_match_the_market_application
+    request_for = runpy.run_path(str(RUNNER))["request_for"]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "contrib/swapnet/qualification/live_market.py", line 15, in <module>
+    from swapnet.market_application import MarketApplication  # actual production class
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'MarketApplication' from 'swapnet.market_application' (contrib/swapnet/swapnet/market_application.py)
+
+======================================================================
+FAIL: test_documented_entry_point (test_live_market_runner.LiveMarketRunnerTest.test_documented_entry_point)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_runner.py", line 19, in test_documented_entry_point
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "contrib/swapnet/qualification/live_market.py", line 15, in <module>
+    from swapnet.market_application import MarketApplication  # actual production class
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'MarketApplication' from 'swapnet.market_application' (contrib/swapnet/swapnet/market_application.py)
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.090s
+
+FAILED (failures=1, errors=1)

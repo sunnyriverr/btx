@@ -1,0 +1,32 @@
+✔ asset atoms retain full precision and reject noncanonical numbers (1.056708ms)
+✔ opening an invitation is inert and bounded (0.252ms)
+✔ firm and indicative prices are not mislabeled as guaranteed balances (0.163541ms)
+✔ native preparation sends one request object and does not execute (0.596917ms)
+✖ requester-bound quotes distinguish a provider refusal from waiting for a reply (5.020333ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.221958
+
+✖ failing tests:
+
+test at gui/atlas/tests/swapnet-market.test.mjs:29:1
+✖ requester-bound quotes distinguish a provider refusal from waiting for a reply (5.020333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (gui/atlas/tests/swapnet-market.test.mjs:57:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
