@@ -1,0 +1,18 @@
+Generated include flags in order:
+-isystem <fixture>/prefix-mixed/include
+-isystem /opt/homebrew/Cellar/openssl@3/3.6.3/include
+
+Clang header traces:
+[
+  {
+    "include": "<fixture>/prefix-mixed/include/openssl/opensslv.h",
+    "on_disk": "<fixture>/inputs/openssl4/include/openssl/opensslv.h"
+  },
+  {
+    "include": "<fixture>/prefix-mixed/include/openssl/x509.h",
+    "on_disk": "<fixture>/inputs/openssl4/include/openssl/x509.h"
+  }
+]
+
+Compiler diagnostic:
+<fixture>/fixture/provider_probe.cpp:11:16: error: cannot initialize a variable of type 'X509_NAME *' (aka 'X509_name_st *') with an rvalue of type 'const X509_NAME *' (aka 'const X509_name_st *')

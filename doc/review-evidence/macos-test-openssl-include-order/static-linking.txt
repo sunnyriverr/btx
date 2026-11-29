@@ -1,0 +1,16 @@
+The compiled probe retained the same link arguments in both layouts. The original mixed case stopped before the linker.
+
+Generated candidate link command:
+/Library/Developer/CommandLineTools/usr/bin/clang++  -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/provider_probe.dir/provider_probe.cpp.o -o provider_probe  <fixture>/prefix-mixed/lib/libevent_extra.a /opt/homebrew/Cellar/openssl@3/3.6.3/lib/libssl.a /opt/homebrew/Cellar/openssl@3/3.6.3/lib/libcrypto.a <fixture>/prefix-mixed/lib/libevent_core.a
+
+Static archive SHA-256 values (same before and after):
+{
+  "libssl.a": "a27512485965c2f09089f477ec4046dc5c73dc26a2164e1a6279338948e54a41",
+  "libcrypto.a": "98364074866ff1af72a538d41757b03677befa2b91f075962f921a76beef32d3"
+}
+
+Candidate otool -L:
+otool -L <fixture>/repair-build-mixed/provider_probe
+<fixture>/repair-build-mixed/provider_probe:
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2000.67.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
