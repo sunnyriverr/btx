@@ -1,5 +1,6 @@
 """Run both FastStart versions with local snapshot assets and a harmless CLI stand-in."""
 import hashlib
+import argparse
 import json
 import os
 from pathlib import Path
@@ -7,8 +8,6 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parent
-REL = 'contrib/faststart/btx-faststart.py'
 def run_case(script, root):
     root.mkdir()
     cli = root/'btx-cli'
@@ -37,13 +36,22 @@ print(json.dumps({'getblockcount':0,'loadtxoutset':{},'getchainstates':{'chainst
             service=conf.read_bytes()
         results.append(dict(case=case,exit=r.returncode,unchanged=conf.read_bytes()==service,rpcs=(root/'calls').read_text().splitlines(),settings=[s for s in conf.read_text().splitlines() if s.startswith(('prune=','txindex='))]))
     return results
-with tempfile.TemporaryDirectory() as temp:
-    root=Path(temp)
-    stock=root/'stock.py'
-    stock.write_bytes(subprocess.check_output(['git','-C',str(ROOT/'source'),'show','HEAD:'+REL]))
-    before=run_case(stock,root/'before')
-    after=run_case(ROOT/'source'/REL,root/'after')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stock', required=True, type=Path, help='Released btx-faststart.py')
+    parser.add_argument('--candidate', required=True, type=Path, help='Patched btx-faststart.py')
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as temp:
+        scratch = Path(temp)
+        before = run_case(args.stock.resolve(strict=True), scratch / 'before')
+        after = run_case(args.candidate.resolve(strict=True), scratch / 'after')
     assert [r['exit'] for r in before]==[0,1,1,0]==[r['exit'] for r in after]
     assert [r['unchanged'] for r in before]==[True,False,False,False]
     assert [r['unchanged'] for r in after]==[True,True,True,False]
     print(json.dumps({'before':before,'after':after},indent=2))
+
+
+if __name__ == '__main__':
+    main()

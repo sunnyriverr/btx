@@ -1,0 +1,102 @@
+{
+  "before": [
+    {
+      "case": "service",
+      "exit": 0,
+      "unchanged": true,
+      "rpcs": [
+        "getblockcount",
+        "loadtxoutset",
+        "getchainstates",
+        "getchainstates"
+      ],
+      "settings": [
+        "prune=0",
+        "txindex=1"
+      ]
+    },
+    {
+      "case": "missing",
+      "exit": 1,
+      "unchanged": false,
+      "rpcs": [],
+      "settings": [
+        "prune=4096"
+      ]
+    },
+    {
+      "case": "missing-checksum",
+      "exit": 1,
+      "unchanged": false,
+      "rpcs": [],
+      "settings": [
+        "prune=4096"
+      ]
+    },
+    {
+      "case": "valid",
+      "exit": 0,
+      "unchanged": false,
+      "rpcs": [
+        "getblockcount",
+        "loadtxoutset",
+        "getchainstates",
+        "getchainstates"
+      ],
+      "settings": [
+        "prune=4096"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "case": "service",
+      "exit": 0,
+      "unchanged": true,
+      "rpcs": [
+        "getblockcount",
+        "loadtxoutset",
+        "getchainstates",
+        "getchainstates"
+      ],
+      "settings": [
+        "prune=0",
+        "txindex=1"
+      ]
+    },
+    {
+      "case": "missing",
+      "exit": 1,
+      "unchanged": true,
+      "rpcs": [],
+      "settings": [
+        "prune=0",
+        "txindex=1"
+      ]
+    },
+    {
+      "case": "missing-checksum",
+      "exit": 1,
+      "unchanged": true,
+      "rpcs": [],
+      "settings": [
+        "prune=0",
+        "txindex=1"
+      ]
+    },
+    {
+      "case": "valid",
+      "exit": 0,
+      "unchanged": false,
+      "rpcs": [
+        "getblockcount",
+        "loadtxoutset",
+        "getchainstates",
+        "getchainstates"
+      ],
+      "settings": [
+        "prune=4096"
+      ]
+    }
+  ]
+}
