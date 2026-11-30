@@ -1,0 +1,120 @@
+test_failed_replacement_and_unknown_endpoint_state_refuse (test_live_market_restart.RestartQualificationTest.test_failed_replacement_and_unknown_endpoint_state_refuse) ... FAIL
+test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) ... 
+  test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) (cases=[{'name': 'first'}, {'name': 'later', 'scenario': 'restart'}], restart={'a': ['PYTHON']}) ... FAIL
+  test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) (cases=[{'name': 'first'}, {'name': 'later', 'scenario': 'restart'}], restart={'a': ['PYTHON'], 'b': ['/no/such/fixture-btxd']}) ... FAIL
+  test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) (cases=[{'name': 'first'}, {'name': 'later', 'scenario': 'restart'}], restart={'a': ['PYTHON', None], 'b': ['PYTHON']}) ... FAIL
+  test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) (cases=[{'name': 'first'}, {'name': 'later', 'scenario': 'typo'}], restart={'a': ['PYTHON'], 'b': ['PYTHON']}) ... FAIL
+test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) ... 
+  test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) (later={}) ... FAIL
+  test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) (later={'name': '  '}) ... FAIL
+  test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) (later={'name': 'first'}) ... FAIL
+  test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) (later={'name': 'refund_matrix'}) ... FAIL
+test_new_process_and_daemonizing_launcher (test_live_market_restart.RestartQualificationTest.test_new_process_and_daemonizing_launcher) ... FAIL
+test_slow_old_process_never_counts_as_restarted (test_live_market_restart.RestartQualificationTest.test_slow_old_process_never_counts_as_restarted) ... FAIL
+
+======================================================================
+FAIL: test_failed_replacement_and_unknown_endpoint_state_refuse (test_live_market_restart.RestartQualificationTest.test_failed_replacement_and_unknown_endpoint_state_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 120, in test_failed_replacement_and_unknown_endpoint_state_refuse
+    self.assertIn(reason, result)
+AssertionError: 'exited with status 7' not found in 'PASS'
+
+======================================================================
+FAIL: test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) (cases=[{'name': 'first'}, {'name': 'later', 'scenario': 'restart'}], restart={'a': ['PYTHON']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 49, in test_full_schedule_is_checked_before_maker_mode
+    self.assertNotIn('setswapmode', calls)
+AssertionError: 'setswapmode' unexpectedly found in ['getblockchaininfo', 'getswapnetworkinfo', 'getblockchaininfo', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo']
+
+======================================================================
+FAIL: test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) (cases=[{'name': 'first'}, {'name': 'later', 'scenario': 'restart'}], restart={'a': ['PYTHON'], 'b': ['/no/such/fixture-btxd']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 49, in test_full_schedule_is_checked_before_maker_mode
+    self.assertNotIn('setswapmode', calls)
+AssertionError: 'setswapmode' unexpectedly found in ['getblockchaininfo', 'getswapnetworkinfo', 'getblockchaininfo', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo']
+
+======================================================================
+FAIL: test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) (cases=[{'name': 'first'}, {'name': 'later', 'scenario': 'restart'}], restart={'a': ['PYTHON', None], 'b': ['PYTHON']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 49, in test_full_schedule_is_checked_before_maker_mode
+    self.assertNotIn('setswapmode', calls)
+AssertionError: 'setswapmode' unexpectedly found in ['getblockchaininfo', 'getswapnetworkinfo', 'getblockchaininfo', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo']
+
+======================================================================
+FAIL: test_full_schedule_is_checked_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_full_schedule_is_checked_before_maker_mode) (cases=[{'name': 'first'}, {'name': 'later', 'scenario': 'typo'}], restart={'a': ['PYTHON'], 'b': ['PYTHON']})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 49, in test_full_schedule_is_checked_before_maker_mode
+    self.assertNotIn('setswapmode', calls)
+AssertionError: 'setswapmode' unexpectedly found in ['getblockchaininfo', 'getswapnetworkinfo', 'getblockchaininfo', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo']
+
+======================================================================
+FAIL: test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) (later={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 58, in test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode
+    self.assertNotIn('setswapmode', calls)
+AssertionError: 'setswapmode' unexpectedly found in ['getblockchaininfo', 'getswapnetworkinfo', 'getblockchaininfo', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo']
+
+======================================================================
+FAIL: test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) (later={'name': '  '})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 58, in test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode
+    self.assertNotIn('setswapmode', calls)
+AssertionError: 'setswapmode' unexpectedly found in ['getblockchaininfo', 'getswapnetworkinfo', 'getblockchaininfo', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo']
+
+======================================================================
+FAIL: test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) (later={'name': 'first'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 58, in test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode
+    self.assertNotIn('setswapmode', calls)
+AssertionError: 'setswapmode' unexpectedly found in ['getblockchaininfo', 'getswapnetworkinfo', 'getblockchaininfo', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo']
+
+======================================================================
+FAIL: test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode (test_live_market_restart.RestartQualificationTest.test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode) (later={'name': 'refund_matrix'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 58, in test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode
+    self.assertNotIn('setswapmode', calls)
+AssertionError: 'setswapmode' unexpectedly found in ['getblockchaininfo', 'getswapnetworkinfo', 'getblockchaininfo', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo', 'setswapmode', 'getswapnetworkinfo']
+
+======================================================================
+FAIL: test_new_process_and_daemonizing_launcher (test_live_market_restart.RestartQualificationTest.test_new_process_and_daemonizing_launcher)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 114, in test_new_process_and_daemonizing_launcher
+    self.assertEqual(events, ['up','closed','launch-0','up','closed','launch-1'])
+AssertionError: Lists differ: ['launch-0', 'launch-1'] != ['up', 'closed', 'launch-0', 'up', 'closed', 'launch-1']
+
+First differing element 0:
+'launch-0'
+'up'
+
+Second list contains 4 additional elements.
+First extra element 2:
+'launch-0'
+
+- ['launch-0', 'launch-1']
++ ['up', 'closed', 'launch-0', 'up', 'closed', 'launch-1']
+
+======================================================================
+FAIL: test_slow_old_process_never_counts_as_restarted (test_live_market_restart.RestartQualificationTest.test_slow_old_process_never_counts_as_restarted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_live_market_restart.py", line 107, in test_slow_old_process_never_counts_as_restarted
+    self.assertEqual(result, 'bounded condition not reached')
+AssertionError: 'PASS' != 'bounded condition not reached'
+- PASS
++ bounded condition not reached
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.009s
+
+FAILED (failures=11)
