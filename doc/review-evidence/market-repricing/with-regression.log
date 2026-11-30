@@ -1,0 +1,73 @@
+12d49e6a57db4233223b1e1587ab4bb709ec5969 | Darwin arm64 | Python 3.11.14 | 152 release files verified
+python -B -m pytest -p no:cacheprovider --tb=short -v tests/test_public_market.py tests/test_market_application.py tests/test_marketmaker.py tests/test_trade_preview_review.py tests/test_market_confirmation_recovery.py tests/test_market_repricing.py
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.0.2, pluggy-1.7.0 -- <home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/bin/python3.11
+rootdir: <disposable>/package
+configfile: pyproject.toml
+collecting ... collected 59 items
+
+tests/test_public_market.py::MarketTest::test_capacity_is_not_double_allocated PASSED [  1%]
+tests/test_public_market.py::MarketTest::test_default_mode_has_no_spending_authority PASSED [  3%]
+tests/test_public_market.py::MarketTest::test_exact_quote_transfer_is_atomic PASSED [  5%]
+tests/test_public_market.py::MarketTest::test_expiry_releases_only_uncommitted_capacity PASSED [  6%]
+tests/test_public_market.py::MarketTest::test_indicative_offer_does_not_reserve_inventory PASSED [  8%]
+tests/test_public_market.py::MarketTest::test_invitation_private_scope_and_unsafe_endpoints PASSED [ 10%]
+tests/test_public_market.py::MarketTest::test_invitation_rejects_tamper_and_expiry PASSED [ 11%]
+tests/test_public_market.py::MarketTest::test_nonce_only_cannot_steal_a_capacity_credit PASSED [ 13%]
+tests/test_public_market.py::MarketTest::test_pagination_does_not_stop_at_32 PASSED [ 15%]
+tests/test_public_market.py::MarketTest::test_public_capacity_blocks_unrelated_spending PASSED [ 16%]
+tests/test_public_market.py::MarketTest::test_reopen_retains_allocated_capacity PASSED [ 18%]
+tests/test_public_market.py::MarketTest::test_signature_and_exact_terms PASSED [ 20%]
+tests/test_public_market.py::MarketTest::test_signed_invitation_is_inert_and_chain_bound PASSED [ 22%]
+tests/test_public_market.py::MarketTest::test_startup_recovery_lock_cannot_be_cleared_by_rpc PASSED [ 23%]
+tests/test_public_market.py::MarketTest::test_total_mandate_and_inventory_caps PASSED [ 25%]
+tests/test_public_market.py::MarketTest::test_withdrawal_keeps_requester_bound_quote PASSED [ 27%]
+tests/test_market_application.py::ApplicationTest::test_default_observation_discovers_real_signed_offers PASSED [ 28%]
+tests/test_market_application.py::ApplicationTest::test_network_payload_cannot_grant_rpc_authority PASSED [ 30%]
+tests/test_market_application.py::ApplicationTest::test_pausing_maker_stops_new_public_allocation PASSED [ 32%]
+tests/test_market_application.py::ApplicationTest::test_peer_cannot_invoke_owner_surface PASSED [ 33%]
+tests/test_market_application.py::ApplicationTest::test_preview_never_creates_a_mandate_or_reservation PASSED [ 35%]
+tests/test_market_application.py::ApplicationTest::test_public_offer_becomes_one_requester_bound_quote PASSED [ 37%]
+tests/test_marketmaker.py::test_inventory_reserved_not_overquoted PASSED [ 38%]
+tests/test_marketmaker.py::test_expiry_releases_unaccepted_quote PASSED  [ 40%]
+tests/test_marketmaker.py::test_stale_inventory_blocks PASSED            [ 42%]
+tests/test_marketmaker.py::test_expired_price_blocks PASSED              [ 44%]
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_capabilities_expose_one_owner_scoped_preview_lookup PASSED [ 45%]
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_contradictory_and_malformed_local_terms_are_not_displayed 
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_contradictory_and_malformed_local_terms_are_not_displayed PASSED [ 47%]
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_exact_allowlist_and_read_only_terms PASSED [ 49%]
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_expired_lookup_is_historical_but_new_confirmation_still_refuses PASSED [ 50%]
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_other_host_method_keeps_existing_wallet_binding PASSED [ 52%]
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_owner_principal_wallet_and_request_shape_refusals 
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_owner_principal_wallet_and_request_shape_refusals PASSED [ 54%]
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_started_trade_lost_preview_receipt_reopens_and_retries_after_expiry PASSED [ 55%]
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_unbound_and_bound_host_reads_do_not_bind_probe_or_write 
+tests/test_trade_preview_review.py::TradePreviewReviewTest::test_unbound_and_bound_host_reads_do_not_bind_probe_or_write PASSED [ 57%]
+tests/test_market_confirmation_recovery.py::test_confirmation_recovers_original_proposal[False] PASSED [ 59%]
+tests/test_market_confirmation_recovery.py::test_confirmation_recovers_original_proposal[True] PASSED [ 61%]
+tests/test_market_confirmation_recovery.py::test_confirmation_deduplicates_existing_proposal[normal] PASSED [ 62%]
+tests/test_market_confirmation_recovery.py::test_confirmation_deduplicates_existing_proposal[not_due] PASSED [ 64%]
+tests/test_market_confirmation_recovery.py::test_confirmation_deduplicates_existing_proposal[acknowledged] PASSED [ 66%]
+tests/test_market_confirmation_recovery.py::test_confirmation_deduplicates_existing_proposal[preview_write] PASSED [ 67%]
+tests/test_market_confirmation_recovery.py::test_confirmation_deduplicates_existing_proposal[expired_envelope] PASSED [ 69%]
+tests/test_market_confirmation_recovery.py::test_expired_preview_can_retry_original_live_authority PASSED [ 71%]
+tests/test_market_confirmation_recovery.py::test_missing_proposal_preserves_recovery_fences[quote_expired-QUOTE_EXPIRED] PASSED [ 72%]
+tests/test_market_confirmation_recovery.py::test_missing_proposal_preserves_recovery_fences[revoked-MANDATE_EXPIRED] PASSED [ 74%]
+tests/test_market_confirmation_recovery.py::test_missing_proposal_preserves_recovery_fences[restored-RECOVERY_READ_ONLY] PASSED [ 76%]
+tests/test_market_confirmation_recovery.py::test_missing_proposal_preserves_recovery_fences[financial-RECOVERY_CONFLICT] PASSED [ 77%]
+tests/test_market_confirmation_recovery.py::test_missing_proposal_preserves_recovery_fences[closed-RESERVATION] PASSED [ 79%]
+tests/test_market_confirmation_recovery.py::test_wrong_preview_context_cannot_recover[ctx0] PASSED [ 81%]
+tests/test_market_confirmation_recovery.py::test_wrong_preview_context_cannot_recover[ctx1] PASSED [ 83%]
+tests/test_market_confirmation_recovery.py::test_progressed_confirmation_remains_read_only[committed] PASSED [ 84%]
+tests/test_market_confirmation_recovery.py::test_progressed_confirmation_remains_read_only[funded] PASSED [ 86%]
+tests/test_market_confirmation_recovery.py::test_progressed_confirmation_remains_read_only[complete] PASSED [ 88%]
+tests/test_market_confirmation_recovery.py::test_progressed_confirmation_remains_read_only[refunded] PASSED [ 89%]
+tests/test_market_confirmation_recovery.py::test_progressed_confirmation_remains_read_only[cancelled] PASSED [ 91%]
+tests/test_market_confirmation_recovery.py::test_repeat_failure_then_same_confirmation_recovers[enqueue] PASSED [ 93%]
+tests/test_market_confirmation_recovery.py::test_repeat_failure_then_same_confirmation_recovers[sign] PASSED [ 94%]
+tests/test_market_confirmation_recovery.py::test_conflicting_proposal_is_not_overwritten PASSED [ 96%]
+tests/test_market_repricing.py::test_reprice_after_offer_publication[firm-200-197] PASSED [ 98%]
+tests/test_market_repricing.py::test_reprice_after_offer_publication[indicative-100-97] PASSED [100%]
+
+==================== 59 passed, 18 subtests passed in 5.44s ====================
+Exit 0
