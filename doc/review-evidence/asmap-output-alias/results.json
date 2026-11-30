@@ -1,0 +1,14 @@
+{
+  "workflow_id": "asmap_output_alias",
+  "base": "12d49e6a57db4233223b1e1587ab4bb709ec5969",
+  "code": "41be52b430338b5cd8a0b0aa1f9e3973802b499e",
+  "platform": "macOS 26.5.1 ARM64, Bash 3.2.57, Python 3.12.14",
+  "previous": "Encoding or decoding an ASMap into its own input path empties the input file. A second name for the same file has the same effect.",
+  "comparison": "Stock lost the input bytes in four cases across encode and decode. On the candidate all four cases returned a same-file diagnostic and preserved the original bytes. Both distinct-file and standard-stream round trips returned the original map. A redirected regular input also remained unchanged when the named output referred to it.",
+  "criteria": {
+    "identical path preserves original bytes": "Encode and decode each rejected the identical pathname and preserved the original bytes.",
+    "hard-link alias preserves original bytes": "Both operations rejected a different hard link to the input inode and preserved both names' bytes.",
+    "distinct files and standard streams round trip": "Distinct files and stdin/stdout each round-tripped 10.0.0.0/8 AS64512 through encode and decode."
+  },
+  "limits": "Tests used temporary local files and a synthetic ASMap. Windows, the node's ASMap loader and live peer behavior were outside this test. Shell redirection that truncates a file before launching the program is outside its control."
+}
