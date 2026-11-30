@@ -1,0 +1,88 @@
+test_catalog_order (__main__.CatalogAttributionTest) ... test_target_must_meet_every_original_condition (__main__.CatalogAttributionTest) ... FAIL
+test_unrelated_model_cannot_prove_retrieval (__main__.CatalogAttributionTest) ... 
+======================================================================
+ERROR: test_catalog_order (__main__.CatalogAttributionTest) (models=[{'model_id': 'older', 'bytes': 1, 'seeded': False}, {'model_id': 'wanted', 'bytes': 3, 'seeded': True, 'content_admission': 'BYTES_VERIFIED'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 33, in test_catalog_order
+    self.check(models)
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 23, in check
+    self.assertEqual(0, poll.main())
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/granite_attach_poll.py", line 212, in main
+    raise SystemExit("bytes %s != %s" % (m.get("bytes"), args.expect_bytes))
+SystemExit: bytes 1 != 3
+
+======================================================================
+FAIL: test_catalog_order (__main__.CatalogAttributionTest) (models=[{'model_id': 'wanted', 'bytes': 3, 'seeded': True, 'content_admission': 'BYTES_VERIFIED'}, {'model_id': 'older', 'bytes': 1, 'seeded': False}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 33, in test_catalog_order
+    self.check(models)
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 26, in check
+    self.assertEqual(model_id, json.loads(verdict[1]).get("model_id"))
+AssertionError: 'wanted' != None
+
+======================================================================
+FAIL: test_target_must_meet_every_original_condition (__main__.CatalogAttributionTest) (values={'bytes': 2})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 47, in test_target_must_meet_every_original_condition
+    self.check([other, wanted])
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 26, in check
+    self.assertEqual(model_id, json.loads(verdict[1]).get("model_id"))
+AssertionError: 'wanted' != None
+
+======================================================================
+FAIL: test_target_must_meet_every_original_condition (__main__.CatalogAttributionTest) (values={'seeded': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 47, in test_target_must_meet_every_original_condition
+    self.check([other, wanted])
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 26, in check
+    self.assertEqual(model_id, json.loads(verdict[1]).get("model_id"))
+AssertionError: 'wanted' != None
+
+======================================================================
+FAIL: test_target_must_meet_every_original_condition (__main__.CatalogAttributionTest) (values={'bytes_verified': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 47, in test_target_must_meet_every_original_condition
+    self.check([other, wanted])
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 26, in check
+    self.assertEqual(model_id, json.loads(verdict[1]).get("model_id"))
+AssertionError: 'wanted' != None
+
+======================================================================
+FAIL: test_target_must_meet_every_original_condition (__main__.CatalogAttributionTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 48, in test_target_must_meet_every_original_condition
+    self.check([dict(other, model_id="wanted")])
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 26, in check
+    self.assertEqual(model_id, json.loads(verdict[1]).get("model_id"))
+AssertionError: 'wanted' != None
+
+======================================================================
+FAIL: test_unrelated_model_cannot_prove_retrieval (__main__.CatalogAttributionTest) (target='wanted')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 39, in test_unrelated_model_cannot_prove_retrieval
+    self.check(models, target)
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 26, in check
+    self.assertEqual(model_id, json.loads(verdict[1]).get("model_id"))
+AssertionError: 'wanted' != None
+
+======================================================================
+FAIL: test_unrelated_model_cannot_prove_retrieval (__main__.CatalogAttributionTest) (target='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 39, in test_unrelated_model_cannot_prove_retrieval
+    self.check(models, target)
+  File "<fixture>/granite_retrieval_attribution/before/contrib/modelnet/test_granite_attach_catalog.py", line 26, in check
+    self.assertEqual(model_id, json.loads(verdict[1]).get("model_id"))
+AssertionError: '' != None
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+FAILED (failures=7, errors=1)
