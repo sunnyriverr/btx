@@ -1,0 +1,5 @@
+# Compare only reported numeric values in Atlas Research
+
+The ordinary numeric control passed on stock. The flag comparison returned 1 on stock. With the change both tests pass, including zero in either column, numeric strings, booleans, whitespace, absent fields and text labels. The complete Atlas JavaScript suite on this individual change passed 237/237, with zero skipped tests. The checks used Node 24.13.0 on macOS 26.5.1 ARM64. They exercised local JavaScript with controlled inputs. Native Atlas, operating-system dialogs, a connected node and other platforms were outside this check.
+
+To replay the positive result in a checkout at `bed264b50868a784d5979eb10de5d487892010a0`, run `node --test gui/atlas/tests/research-comparison.test.mjs`. To reproduce the stock result in a disposable checkout of `12d49e6a57db4233223b1e1587ab4bb709ec5969`, copy only `gui/atlas/tests/research-comparison.test.mjs` from the candidate into the matching tests directory and run the same command. Run the complete suite with `node --test gui/atlas/tests/*.test.mjs`. The [recorded counts](results.json) identify the revisions and distinguish the focused checks from the complete suite.
