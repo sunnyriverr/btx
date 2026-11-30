@@ -1,0 +1,64 @@
+diff --git a/contrib/mining/start-live-mining.sh b/contrib/mining/start-live-mining.sh
+--- a/contrib/mining/start-live-mining.sh
++++ b/contrib/mining/start-live-mining.sh
+@@ -188,6 +188,29 @@
+   esac
+ done
+ 
++# Detached supervisors change directory before opening logs and running commands.
++# Keep caller-relative shell paths anchored, but let btxd interpret -conf and
++# -rpccookiefile relative to its datadir as usual.
++caller_path() {
++  case "$1" in
++    ""|/*) printf '%s\n' "$1" ;;
++    *) printf '%s/%s\n' "${PWD}" "$1" ;;
++  esac
++}
++
++if [[ "${FOREGROUND}" == "0" ]]; then
++  DATADIR="$(caller_path "${DATADIR}")"
++  RESULTS_DIR="$(caller_path "${RESULTS_DIR}")"
++  ADDRESS_FILE="$(caller_path "${ADDRESS_FILE}")"
++  NODE_PIDFILE="$(caller_path "${NODE_PIDFILE}")"
++  if [[ "${CLI}" == */* ]]; then
++    CLI="$(caller_path "${CLI}")"
++  fi
++  if [[ "${DAEMON}" == */* ]]; then
++    DAEMON="$(caller_path "${DAEMON}")"
++  fi
++fi
++
+ if [[ -z "${RESULTS_DIR}" ]]; then
+   if [[ -n "${DATADIR}" ]]; then
+     RESULTS_DIR="${DATADIR}/mining-ops"
+diff --git a/contrib/mining/test-live-mining-loop-health.sh b/contrib/mining/test-live-mining-loop-health.sh
+--- a/contrib/mining/test-live-mining-loop-health.sh
++++ b/contrib/mining/test-live-mining-loop-health.sh
+@@ -1035,15 +1035,18 @@
+ EOF
+ chmod +x "${TMPDIR}/fake-cli-launch-cwd"
+ 
+-STATE_DIR="${STATE_DIR}" \
+-BTX_MINING_CLI="${TMPDIR}/fake-cli-launch-cwd" \
+-BTX_MINING_MAX_LOOPS=2 \
+-BTX_MINING_START_VERIFY_SECS=0 \
+-/bin/bash "${SCRIPT_DIR}/start-live-mining.sh" \
+-  --results-dir="${RESULTS_DIR}" \
+-  --address-file="${TMPDIR}/address.txt" \
+-  --sleep=0 \
+-  --launch-cwd="${LAUNCH_CWD}" >/dev/null
++(
++  cd "${TMPDIR}"
++  STATE_DIR="${STATE_DIR}" \
++  BTX_MINING_CLI="./fake-cli-launch-cwd" \
++  BTX_MINING_MAX_LOOPS=2 \
++  BTX_MINING_START_VERIFY_SECS=0 \
++  /bin/bash "${SCRIPT_DIR}/start-live-mining.sh" \
++    --results-dir=results-launch-cwd \
++    --address-file=address.txt \
++    --sleep=0 \
++    --launch-cwd=stable-launch-cwd >/dev/null
++)
+ 
+ for _ in 1 2 3 4 5; do
+   [[ -f "${STATE_DIR}/cwd.txt" ]] && break
