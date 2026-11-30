@@ -1,0 +1,46 @@
+{
+  "candidate": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": "test_final_verdict (__main__.CertificationReportTest) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 1.180s\n\nOK\n"
+  },
+  "candidate_final_output": {
+    "complete": {
+      "exit": 0,
+      "stdout": [
+        "14/14 PASS",
+        "BCP/1 certification PASSED"
+      ],
+      "stderr": ""
+    },
+    "missing": {
+      "exit": 1,
+      "stdout": [
+        "13/14 rows passed",
+        "BCP/1 certification FAILED"
+      ],
+      "stderr": "BCP/1 certification FAIL: missing PASS rows: wallet recovery"
+    },
+    "skipped": {
+      "exit": 77,
+      "stdout": [
+        "0/14 PASS",
+        "BCP/1 certification SKIPPED (RPCs not in this binary, or module missing)"
+      ],
+      "stderr": ""
+    },
+    "late error": {
+      "exit": 1,
+      "stdout": [
+        "14/14 rows passed",
+        "BCP/1 certification FAILED"
+      ],
+      "stderr": "BCP/1 certification FAIL: feature_bcp1.py exited 5"
+    }
+  },
+  "stock": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "test_final_verdict (__main__.CertificationReportTest) ... \n======================================================================\nFAIL: test_final_verdict (__main__.CertificationReportTest) (case='complete')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<fixture>/contrib/bcp1/test_run_certification.py\", line 70, in test_final_verdict\n    self.assertEqual(lines[-1], \"BCP/1 certification \" + verdict, proc)\nAssertionError: '14/14 PASS' != 'BCP/1 certification PASSED'\n- 14/14 PASS\n+ BCP/1 certification PASSED\n : CompletedProcess(args=['bash', PosixPath('<fixture>/scratch/tmp_bnop_q4/contrib/bcp1/run-certification.sh')], returncode=0, stdout='PASS address generation\\nPASS deposit detection\\nPASS 1\u2192N confirmations\\nPASS reorg handling\\nPASS unsigned withdrawal\\nPASS external PQ signature\\nPASS signature import\\nPASS corrupt signature rejection\\nPASS broadcast\\nPASS batch withdrawal\\nPASS UTXO consolidation\\nPASS double-spend rejection\\nPASS node restart\\nPASS wallet recovery\\nTestFramework (INFO): 14/14 PASS\\n\\n=== BCP/1 PASS rows ===\\nPASS address generation\\nPASS deposit detection\\nPASS 1\u2192N confirmations\\nPASS reorg handling\\nPASS unsigned withdrawal\\nPASS external PQ signature\\nPASS signature import\\nPASS corrupt signature rejection\\nPASS broadcast\\nPASS batch withdrawal\\nPASS UTXO consolidation\\nPASS double-spend rejection\\nPASS node restart\\nPASS wallet recovery\\n\\nBTX Exchange Integration Profile v1 (BCP/1)\\n14/14 PASS\\n', stderr='')\n\n======================================================================\nFAIL: test_final_verdict (__main__.CertificationReportTest) (case='missing')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<fixture>/contrib/bcp1/test_run_certification.py\", line 70, in test_final_verdict\n    self.assertEqual(lines[-1], \"BCP/1 certification \" + verdict, proc)\nAssertionError: '13/14 PASS' != 'BCP/1 certification FAILED'\n- 13/14 PASS\n+ BCP/1 certification FAILED\n : CompletedProcess(args=['bash', PosixPath('<fixture>/scratch/tmptd3p0v3p/contrib/bcp1/run-certification.sh')], returncode=1, stdout='PASS address generation\\nPASS deposit detection\\nPASS 1\u2192N confirmations\\nPASS reorg handling\\nPASS unsigned withdrawal\\nPASS external PQ signature\\nPASS signature import\\nPASS corrupt signature rejection\\nPASS broadcast\\nPASS batch withdrawal\\nPASS UTXO consolidation\\nPASS double-spend rejection\\nPASS node restart\\n\\n=== BCP/1 PASS rows ===\\nPASS address generation\\nPASS deposit detection\\nPASS 1\u2192N confirmations\\nPASS reorg handling\\nPASS unsigned withdrawal\\nPASS external PQ signature\\nPASS signature import\\nPASS corrupt signature rejection\\nPASS broadcast\\nPASS batch withdrawal\\nPASS UTXO consolidation\\nPASS double-spend rejection\\nPASS node restart\\nFAIL wallet recovery\\n\\nBTX Exchange Integration Profile v1 (BCP/1)\\n13/14 PASS\\n', stderr='BCP/1 certification FAIL: missing PASS rows: wallet recovery\\n')\n\n======================================================================\nFAIL: test_final_verdict (__main__.CertificationReportTest) (case='late error')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<fixture>/contrib/bcp1/test_run_certification.py\", line 70, in test_final_verdict\n    self.assertEqual(lines[-1], \"BCP/1 certification \" + verdict, proc)\nAssertionError: '14/14 PASS' != 'BCP/1 certification FAILED'\n- 14/14 PASS\n+ BCP/1 certification FAILED\n : CompletedProcess(args=['bash', PosixPath('<fixture>/scratch/tmpdvgponj1/contrib/bcp1/run-certification.sh')], returncode=1, stdout='PASS address generation\\nPASS deposit detection\\nPASS 1\u2192N confirmations\\nPASS reorg handling\\nPASS unsigned withdrawal\\nPASS external PQ signature\\nPASS signature import\\nPASS corrupt signature rejection\\nPASS broadcast\\nPASS batch withdrawal\\nPASS UTXO consolidation\\nPASS double-spend rejection\\nPASS node restart\\nPASS wallet recovery\\nTestFramework (INFO): 14/14 PASS\\n\\n=== BCP/1 PASS rows ===\\nPASS address generation\\nPASS deposit detection\\nPASS 1\u2192N confirmations\\nPASS reorg handling\\nPASS unsigned withdrawal\\nPASS external PQ signature\\nPASS signature import\\nPASS corrupt signature rejection\\nPASS broadcast\\nPASS batch withdrawal\\nPASS UTXO consolidation\\nPASS double-spend rejection\\nPASS node restart\\nPASS wallet recovery\\n\\nBTX Exchange Integration Profile v1 (BCP/1)\\n14/14 PASS\\n', stderr='BCP/1 certification FAIL: feature_bcp1.py exited 5\\n')\n\n----------------------------------------------------------------------\nRan 1 test in 1.140s\n\nFAILED (failures=3)\n"
+  }
+}
