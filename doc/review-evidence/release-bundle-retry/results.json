@@ -1,0 +1,14 @@
+{
+  "workflow_id": "release_bundle_retry",
+  "base": "12d49e6a57db4233223b1e1587ab4bb709ec5969",
+  "code": "ded06531e4b1f8ece154619d2821bddb97407069",
+  "platform": "macOS 26.5.1 ARM64, Bash 3.2.57, Python 3.12.14",
+  "previous": "Collecting an incomplete set of release artifacts can copy some files and then report a missing platform. Correcting the inputs and running the command again on that directory hits the nonempty-output guard.",
+  "comparison": "The stock test left release notes in the output after a missing-platform error. The candidate left it empty. Adding the missing archive and retrying at the same path produced the manifest, checksums and expected archive bytes. A further run preserved a pre-existing file. All 20 release bundle manifest tests passed.",
+  "criteria": {
+    "missing platform leaves destination retryable": "Release notes were copied on stock before the missing Linux platform was reported. The candidate failed with the same diagnostic and left an empty directory.",
+    "corrected inputs succeed at the same destination": "With the synthetic Linux archive added, the candidate returned 0, produced SHA256SUMS and a release manifest naming linux-x86_64, and preserved the archive bytes.",
+    "pre-existing user contents are preserved": "After success a pre-existing operator.txt marker stayed byte-identical when the collector refused a nonempty destination."
+  },
+  "limits": "The retry case uses the existing simulated archive-verifier fixture. No release archives were built or uploaded, and signing and cross-platform execution were outside this check."
+}
