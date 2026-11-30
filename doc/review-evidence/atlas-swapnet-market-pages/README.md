@@ -1,0 +1,9 @@
+# Atlas public offer pages after an interrupted read
+
+The release's real Python SwapNet catalog and a disposable SQLite store produced a page of 64 indicative offers and a next page of one. The producer recorded zero reservations. A controlled bridge returned these pages to the Atlas workspace. With a simulated timeout on page two, stock rendered zero offers. The candidate rendered the 64 offers with an explicit partial warning and displayed all 65 on a healthy retry. A first-page error, an empty market, a successful two-page request and navigation while an old response was pending all kept their expected behavior.
+
+The producer ran Python 3.11.14 on macOS arm64, using 48 source files whose Git blob IDs matched `12d49e6a57db4233223b1e1587ab4bb709ec5969`. It used a deterministic test signer in place of native P2MR. The consumer ran Node 24.13.0 with the repository DOM harness and controlled bridge responses. The fixture did not prepare or execute any operation. Mac packaged Atlas, native RPC transport, native signatures, real peer discovery and settlement were outside the run.
+
+The maintained regression passes 6/6 on the candidate. The full Atlas JavaScript suite passes 241/241, and the two focused suites composed with [#1035](https://github.com/btxchain/btx/pull/1035) at `31c140a2` pass 11/11. [Stock paired log](stock.log) · [Candidate paired log](candidate.log) · [Combined log](combined.log) · [Atlas suite](atlas-suite.log)
+
+To reproduce the producer and consumer boundary from the repository root, run `PYTHONPATH=contrib/swapnet python3 /path/to/catalog.py /tmp/atlas-pages.json`, then `BTX_ATLAS_MARKET_PAGES=/tmp/atlas-pages.json node --test gui/atlas/tests/swapnet-market-pages.test.mjs`. The regression also runs with self-contained page fixtures in the standard Node suite. [Producer](catalog.py) · [Source manifest](source.json)

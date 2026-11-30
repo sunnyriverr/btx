@@ -1,0 +1,51 @@
+Real release catalog: 64 first-page offers, one second-page offer, zero reservations.
+✖ a second-page failure retains valid offers and labels partial coverage (2.809583ms)
+✔ a healthy catalog follows the next cursor and renders both pages (2.293ms)
+✔ a failed first page does not become an empty-market assertion (0.591167ms)
+✖ a failed catalog read with no error detail still reports a partial result (0.702083ms)
+✔ a successfully empty catalog retains its ordinary empty state (0.4595ms)
+✔ an old page error cannot populate another panel (0.501334ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38.284917
+
+✖ failing tests:
+
+test at work/btx-lanes/session-2/swapnet-atlas-market-pages-daily-20261201/stock/gui/atlas/tests/swapnet-market-pages.test.mjs:58:1
+✖ a second-page failure retains valid offers and labels partial coverage (2.809583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 64
+
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/swapnet-atlas-market-pages-daily-20261201/stock/gui/atlas/tests/swapnet-market-pages.test.mjs:67:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 64,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/swapnet-atlas-market-pages-daily-20261201/stock/gui/atlas/tests/swapnet-market-pages.test.mjs:96:1
+✖ a failed catalog read with no error detail still reports a partial result (0.702083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 64
+
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/swapnet-atlas-market-pages-daily-20261201/stock/gui/atlas/tests/swapnet-market-pages.test.mjs:99:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 64,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
