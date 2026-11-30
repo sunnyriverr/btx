@@ -1,0 +1,38 @@
+{
+  "workflow_id": "btx_conf_sample",
+  "base": "12d49e6a57db4233223b1e1587ab4bb709ec5969",
+  "code": "dc865eeb0a04ee9f1f6e8951678a828fcd6e458d",
+  "platform": "macOS 26.5.1 ARM64, Bash 3.2.57, Python 3.12.14",
+  "previous": "A packager can get a successful exit and an incomplete configuration sample when a custom build path contains spaces or the daemon's help command fails. The contributor guide also describes the stdout profile generator as the command for regenerating the full sample.",
+  "comparison": "Stock returned 0 for a spaced build path while omitting the known option, and returned 0 and replaced the previous sample after a child help exit of 9. The candidate wrote the option for the spaced path, propagated exit 9 and kept the previous sample byte-for-byte. Both the sample regression and the existing profile-generator suite passed.",
+  "criteria": {
+    "supported help-derived content from a path with spaces": "The corrected documented generator, pointed at a spaced build directory, wrote the known sample option and existing network section.",
+    "failed help preserves existing sample and exits nonzero": "When the child returned 9 after partial help, the candidate returned 9 and kept the prior sample byte-identical; stock returned 0 and overwrote it.",
+    "stdout profile generator remains separate": "The unchanged stdout profile command still produced prune=4096, and the existing profile selection suite passed."
+  },
+  "limits": "The sample test used a local substitute for the daemon's version/help output. It did not build BTX, compare the full shipped option inventory, or run Windows or Linux.",
+  "before": {
+    "custom build": {
+      "exit": 0,
+      "sample_present": false,
+      "prior_bytes_preserved": false
+    },
+    "failed help": {
+      "exit": 0,
+      "sample_present": true,
+      "prior_bytes_preserved": false
+    }
+  },
+  "after": {
+    "custom build": {
+      "exit": 0,
+      "sample_present": true,
+      "prior_bytes_preserved": false
+    },
+    "failed help": {
+      "exit": 9,
+      "sample_present": false,
+      "prior_bytes_preserved": true
+    }
+  }
+}
