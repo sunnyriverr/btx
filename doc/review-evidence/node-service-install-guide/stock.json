@@ -1,0 +1,246 @@
+{
+  "guide_sha256": "a21f601ba5afcf4f068baad6daa3676c695c0a7653e8cf122db94744d87b2d76",
+  "staged_files": {
+    "systemd/bitcoind.service": {
+      "source": "bitcoind.service",
+      "sha256": "f77cd50f4157af0071067e295b8d88de4f387c7969a29c140dfb13e3ef7b3d9e"
+    },
+    "LaunchAgents/org.bitcoin.bitcoind.plist": {
+      "source": "org.bitcoin.bitcoind.plist",
+      "sha256": "8e6cca7cdcc95436a47b9b788beffff126fd5d9e4ef2d0973533411750822eed"
+    },
+    "openrc/init.d/bitcoind": {
+      "source": "bitcoind.openrc",
+      "sha256": "c1db0462914fb154cf656ff39312e0774cd68b476a4f72f2c0e0b516695c9f78"
+    },
+    "openrc/conf.d/bitcoind": {
+      "source": "bitcoind.openrcconf",
+      "sha256": "d27f4b6e2399d8beeffc7d8832dbee958ba615a77a3be6feb753c52e0dc51bc9"
+    },
+    "upstart/bitcoind.conf": {
+      "source": "bitcoind.conf",
+      "sha256": "1d328ce109c3c41840e3335fa521a92fddb515109b6fa7881299ee0e0d785edc"
+    },
+    "centos/init.d/bitcoind": {
+      "source": "bitcoind.init",
+      "sha256": "173418a9e0be4ce4a4d488acf67b466157dc85e7b95aedc0f82e32a43cb010b0"
+    }
+  },
+  "checks": {
+    "systemd_inventory_and_copy_agree": {
+      "actual": "bitcoind.service",
+      "expected": "bitcoind.service",
+      "pass": true
+    },
+    "systemd_start": {
+      "actual": {
+        "unit": "bitcoind.service",
+        "staged": true
+      },
+      "expected": {
+        "unit": "btxd.service",
+        "staged": true
+      },
+      "pass": false
+    },
+    "systemd_enable": {
+      "actual": {
+        "unit": "bitcoind.service",
+        "staged": true
+      },
+      "expected": {
+        "unit": "btxd.service",
+        "staged": true
+      },
+      "pass": false
+    },
+    "systemd_paths": {
+      "actual": [
+        "/usr/bin/bitcoind",
+        "/etc/bitcoin/bitcoin.conf",
+        "/var/lib/bitcoind",
+        "/run/bitcoind/bitcoind.pid"
+      ],
+      "expected": [
+        "/usr/bin/btxd",
+        "/etc/btx/btx.conf",
+        "/var/lib/btxd",
+        "/run/btxd/btxd.pid"
+      ],
+      "pass": false
+    },
+    "systemd_guide_paths": {
+      "actual": [
+        "/usr/bin/bitcoind",
+        "/etc/bitcoin/bitcoin.conf",
+        "/var/lib/bitcoind",
+        "/run/bitcoind/bitcoind.pid"
+      ],
+      "expected": [
+        "/usr/bin/btxd",
+        "/etc/btx/btx.conf",
+        "/var/lib/btxd",
+        "/run/btxd/btxd.pid"
+      ],
+      "pass": false
+    },
+    "systemd_account": {
+      "actual": [
+        "bitcoin",
+        "bitcoin"
+      ],
+      "expected": [
+        "btx",
+        "btx"
+      ],
+      "pass": false
+    },
+    "systemd_guide_account": {
+      "actual": [
+        "bitcoin",
+        "bitcoin"
+      ],
+      "expected": [
+        "btx",
+        "btx"
+      ],
+      "pass": false
+    },
+    "miner_dependency_control": {
+      "actual": [
+        "btxd.service",
+        "btxd.service"
+      ],
+      "expected": [
+        "btxd.service",
+        "btxd.service"
+      ],
+      "pass": true
+    },
+    "miner_guide_control": {
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    "node_timeout_control": {
+      "actual": [
+        "3600",
+        true
+      ],
+      "expected": [
+        "3600",
+        true
+      ],
+      "pass": true
+    },
+    "mac_loaded_plist": {
+      "actual": "org.bitcoin.bitcoind.plist",
+      "expected": "org.btx.btxd.plist",
+      "pass": false
+    },
+    "mac_loaded_label": {
+      "actual": "org.bitcoin.bitcoind",
+      "expected": "org.btx.btxd",
+      "pass": false
+    },
+    "mac_loaded_program": {
+      "actual": [
+        "/usr/local/bin/bitcoind"
+      ],
+      "expected": [
+        "/usr/local/bin/btxd"
+      ],
+      "pass": false
+    },
+    "mac_login_control": {
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    "openrc_references": {
+      "actual": [
+        "bitcoind.openrc",
+        "bitcoind.openrcconf",
+        "bitcoind",
+        "bitcoind"
+      ],
+      "expected": [
+        "bitcoind.openrc",
+        "bitcoind.openrcconf",
+        "bitcoind",
+        "bitcoind"
+      ],
+      "pass": true
+    },
+    "openrc_selection": {
+      "actual": [
+        "bitcoind.openrc",
+        "bitcoind.openrcconf",
+        "bitcoind",
+        "bitcoind"
+      ],
+      "expected": [
+        "btxd.openrc",
+        "btxd.openrcconf",
+        "btxd",
+        "btxd"
+      ],
+      "pass": false
+    },
+    "openrc_defaults": {
+      "actual": false,
+      "expected": true,
+      "pass": false
+    },
+    "upstart_inventory_and_copy_agree": {
+      "actual": [
+        "bitcoind.conf",
+        "bitcoind.conf"
+      ],
+      "expected": [
+        "bitcoind.conf",
+        "bitcoind.conf"
+      ],
+      "pass": true
+    },
+    "upstart_selection": {
+      "actual": [
+        "bitcoind.conf",
+        "bitcoind.conf"
+      ],
+      "expected": [
+        "btxd.conf",
+        "btxd.conf"
+      ],
+      "pass": false
+    },
+    "upstart_defaults": {
+      "actual": false,
+      "expected": true,
+      "pass": false
+    },
+    "centos_inventory_and_copy_agree": {
+      "actual": "bitcoind.init",
+      "expected": "bitcoind.init",
+      "pass": true
+    },
+    "centos_selection": {
+      "actual": [
+        "bitcoind.init",
+        "bitcoind",
+        "bitcoind"
+      ],
+      "expected": [
+        "btxd.init",
+        "btxd",
+        "btxd"
+      ],
+      "pass": false
+    },
+    "centos_defaults": {
+      "actual": false,
+      "expected": true,
+      "pass": false
+    }
+  }
+}

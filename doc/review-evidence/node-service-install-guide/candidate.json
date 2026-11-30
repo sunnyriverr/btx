@@ -1,0 +1,246 @@
+{
+  "guide_sha256": "7fed27bf5ef8039002a6a3b1ffc33be9edd736c353cd2ac20ed3796269062247",
+  "staged_files": {
+    "systemd/btxd.service": {
+      "source": "btxd.service",
+      "sha256": "d20b391ebdcd8f0d2c7181a6dd2a2f5df7ac619a22c4c106089e1e3f1f6752a3"
+    },
+    "LaunchAgents/org.btx.btxd.plist": {
+      "source": "org.btx.btxd.plist",
+      "sha256": "4b634dc145a29dcd5d7ff49beb0d75a77f41ce59da038b183d3d89560462eb69"
+    },
+    "openrc/init.d/btxd": {
+      "source": "btxd.openrc",
+      "sha256": "cc173cbad60cd0f258ad603fd40e9c3ea42727168c7cb2143dad99a76e7f01a5"
+    },
+    "openrc/conf.d/btxd": {
+      "source": "btxd.openrcconf",
+      "sha256": "0430cdbd8c187fbceefafbd03454d84abd7452cab193b17640db41c45070a068"
+    },
+    "upstart/btxd.conf": {
+      "source": "btxd.conf",
+      "sha256": "d68e87d80912777dc9dbb392a43df9c622d3ef9f46db57dc0a98c47bd1f6c4a3"
+    },
+    "centos/init.d/btxd": {
+      "source": "btxd.init",
+      "sha256": "d84481d477e4f5ba0f79cdb57be1f2fa2389e8511719280385d22ab5cae4807b"
+    }
+  },
+  "checks": {
+    "systemd_inventory_and_copy_agree": {
+      "actual": "btxd.service",
+      "expected": "btxd.service",
+      "pass": true
+    },
+    "systemd_start": {
+      "actual": {
+        "unit": "btxd.service",
+        "staged": true
+      },
+      "expected": {
+        "unit": "btxd.service",
+        "staged": true
+      },
+      "pass": true
+    },
+    "systemd_enable": {
+      "actual": {
+        "unit": "btxd.service",
+        "staged": true
+      },
+      "expected": {
+        "unit": "btxd.service",
+        "staged": true
+      },
+      "pass": true
+    },
+    "systemd_paths": {
+      "actual": [
+        "/usr/bin/btxd",
+        "/etc/btx/btx.conf",
+        "/var/lib/btxd",
+        "/run/btxd/btxd.pid"
+      ],
+      "expected": [
+        "/usr/bin/btxd",
+        "/etc/btx/btx.conf",
+        "/var/lib/btxd",
+        "/run/btxd/btxd.pid"
+      ],
+      "pass": true
+    },
+    "systemd_guide_paths": {
+      "actual": [
+        "/usr/bin/btxd",
+        "/etc/btx/btx.conf",
+        "/var/lib/btxd",
+        "/run/btxd/btxd.pid"
+      ],
+      "expected": [
+        "/usr/bin/btxd",
+        "/etc/btx/btx.conf",
+        "/var/lib/btxd",
+        "/run/btxd/btxd.pid"
+      ],
+      "pass": true
+    },
+    "systemd_account": {
+      "actual": [
+        "btx",
+        "btx"
+      ],
+      "expected": [
+        "btx",
+        "btx"
+      ],
+      "pass": true
+    },
+    "systemd_guide_account": {
+      "actual": [
+        "btx",
+        "btx"
+      ],
+      "expected": [
+        "btx",
+        "btx"
+      ],
+      "pass": true
+    },
+    "miner_dependency_control": {
+      "actual": [
+        "btxd.service",
+        "btxd.service"
+      ],
+      "expected": [
+        "btxd.service",
+        "btxd.service"
+      ],
+      "pass": true
+    },
+    "miner_guide_control": {
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    "node_timeout_control": {
+      "actual": [
+        "3600",
+        true
+      ],
+      "expected": [
+        "3600",
+        true
+      ],
+      "pass": true
+    },
+    "mac_loaded_plist": {
+      "actual": "org.btx.btxd.plist",
+      "expected": "org.btx.btxd.plist",
+      "pass": true
+    },
+    "mac_loaded_label": {
+      "actual": "org.btx.btxd",
+      "expected": "org.btx.btxd",
+      "pass": true
+    },
+    "mac_loaded_program": {
+      "actual": [
+        "/usr/local/bin/btxd"
+      ],
+      "expected": [
+        "/usr/local/bin/btxd"
+      ],
+      "pass": true
+    },
+    "mac_login_control": {
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    "openrc_references": {
+      "actual": [
+        "btxd.openrc",
+        "btxd.openrcconf",
+        "btxd",
+        "btxd"
+      ],
+      "expected": [
+        "btxd.openrc",
+        "btxd.openrcconf",
+        "btxd",
+        "btxd"
+      ],
+      "pass": true
+    },
+    "openrc_selection": {
+      "actual": [
+        "btxd.openrc",
+        "btxd.openrcconf",
+        "btxd",
+        "btxd"
+      ],
+      "expected": [
+        "btxd.openrc",
+        "btxd.openrcconf",
+        "btxd",
+        "btxd"
+      ],
+      "pass": true
+    },
+    "openrc_defaults": {
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    "upstart_inventory_and_copy_agree": {
+      "actual": [
+        "btxd.conf",
+        "btxd.conf"
+      ],
+      "expected": [
+        "btxd.conf",
+        "btxd.conf"
+      ],
+      "pass": true
+    },
+    "upstart_selection": {
+      "actual": [
+        "btxd.conf",
+        "btxd.conf"
+      ],
+      "expected": [
+        "btxd.conf",
+        "btxd.conf"
+      ],
+      "pass": true
+    },
+    "upstart_defaults": {
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    "centos_inventory_and_copy_agree": {
+      "actual": "btxd.init",
+      "expected": "btxd.init",
+      "pass": true
+    },
+    "centos_selection": {
+      "actual": [
+        "btxd.init",
+        "btxd",
+        "btxd"
+      ],
+      "expected": [
+        "btxd.init",
+        "btxd",
+        "btxd"
+      ],
+      "pass": true
+    },
+    "centos_defaults": {
+      "actual": true,
+      "expected": true,
+      "pass": true
+    }
+  }
+}
