@@ -1,9 +1,69 @@
 {
-  "before": "FAILED (failures=3)",
-  "after": "OK",
-  "matrix_matches_original": true,
-  "sha256": {
-    "contrib/linearize/linearize-data.py": "0ce5f1c5df01ca63d1732c2c90f0c4510ae47a7574094c938cdd0d7591dcd35f",
-    "contrib/linearize/test_linearize_data.py": "d4b5e2eeb8b3b3e76e5d1e8bb3b79f924530d1b415a7ed09cfa0d7a955e58e7a"
+  "base": "12d49e6a57db4233223b1e1587ab4bb709ec5969",
+  "head": "2c9d05b4e498a4630aca82607d4d7c0dd3d340b3",
+  "stock_checker_exit": 1,
+  "fixed_checker_exit": 0,
+  "fixed_maintained_exit": 0,
+  "controls": {
+    "unexpected_exception": {
+      "maintained_exit": 1,
+      "evidence_exit": 1,
+      "rejected": [
+        {
+          "case": "truncated_last_block",
+          "status": 1,
+          "bytes_written": 116,
+          "complete_archive": false,
+          "output_sha256": "9b70b8ff7ea8469bc04cf25f20797b87c2abaffba84a6259127ff3f06f515f7d",
+          "expected_output_matches": true,
+          "expected_status_matches": true,
+          "expected_diagnostic_matches": false,
+          "traceback": true,
+          "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpijnbzzij/linearize-data.py\", line 355, in <module>\n    BlockDataCopier(settings, blkindex, blkmap).run()\n  File \"/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpijnbzzij/linearize-data.py\", line 272, in run\n    self.writeBlock(inhdr, blk_hdr, rawblock)\n  File \"/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpijnbzzij/linearize-data.py\", line 137, in writeBlock\n    raise RuntimeError(\"unexpected exception control\")\nRuntimeError: unexpected exception control"
+        },
+        {
+          "case": "truncated_cached_block",
+          "status": 1,
+          "bytes_written": 116,
+          "complete_archive": false,
+          "output_sha256": "9b70b8ff7ea8469bc04cf25f20797b87c2abaffba84a6259127ff3f06f515f7d",
+          "expected_output_matches": true,
+          "expected_status_matches": true,
+          "expected_diagnostic_matches": false,
+          "traceback": true,
+          "stderr": "Traceback (most recent call last):\n  File \"/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpijnbzzij/linearize-data.py\", line 355, in <module>\n    BlockDataCopier(settings, blkindex, blkmap).run()\n  File \"/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpijnbzzij/linearize-data.py\", line 276, in run\n    self.copyOneBlock()\n  File \"/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpijnbzzij/linearize-data.py\", line 219, in copyOneBlock\n    self.writeBlock(extent.inhdr, extent.blkhdr, rawblock)\n  File \"/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpijnbzzij/linearize-data.py\", line 137, in writeBlock\n    raise RuntimeError(\"unexpected exception control\")\nRuntimeError: unexpected exception control"
+        }
+      ]
+    },
+    "altered_output": {
+      "maintained_exit": 1,
+      "evidence_exit": 1,
+      "rejected": [
+        {
+          "case": "truncated_last_block",
+          "status": 1,
+          "bytes_written": 117,
+          "complete_archive": false,
+          "output_sha256": "dd0cc7e3008d3d32144ec3c7185d0431fbb4eaaf4dbc9a5c80e9d8145ff2bebe",
+          "expected_output_matches": false,
+          "expected_status_matches": true,
+          "expected_diagnostic_matches": true,
+          "traceback": false,
+          "stderr": "Incomplete block data at height 1"
+        },
+        {
+          "case": "truncated_cached_block",
+          "status": 1,
+          "bytes_written": 117,
+          "complete_archive": false,
+          "output_sha256": "dd0cc7e3008d3d32144ec3c7185d0431fbb4eaaf4dbc9a5c80e9d8145ff2bebe",
+          "expected_output_matches": false,
+          "expected_status_matches": true,
+          "expected_diagnostic_matches": true,
+          "traceback": false,
+          "stderr": "Incomplete block data at height 1"
+        }
+      ]
+    }
   }
 }
