@@ -1,0 +1,17 @@
+F.F                                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_readiness_includes_a_pair_beyond_first_page _______________
+tests/test_daily_market_readiness.py:48: in test_readiness_includes_a_pair_beyond_first_page
+    assert (readiness['public_offer_count'], (BTC, BTX, True) in pairs) == (101, True)
+E   assert (100, False) == (101, True)
+E     
+E     At index 0 diff: 100 != 101
+E     Use -v to get more diff
+_________ test_more_than_one_hundred_distinct_pairs_reports_truncation _________
+tests/test_daily_market_readiness.py:83: in test_more_than_one_hundred_distinct_pairs_reports_truncation
+    assert readiness['public_offer_count'] == 101
+E   assert 100 == 101
+=========================== short test summary info ============================
+FAILED tests/test_daily_market_readiness.py::test_readiness_includes_a_pair_beyond_first_page
+FAILED tests/test_daily_market_readiness.py::test_more_than_one_hundred_distinct_pairs_reports_truncation
+2 failed, 1 passed in 0.34s

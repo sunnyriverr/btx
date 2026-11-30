@@ -1,0 +1,25 @@
+{
+  "base": "12d49e6a57db4233223b1e1587ab4bb709ec5969",
+  "head": "061202cdc81d3b18f9d5b4e77757b74a17b34cdb",
+  "configuration": "macOS 26.5.1 ARM64, Python 3.11.14, pytest",
+  "before": {
+    "passed": 1,
+    "failed": 2,
+    "skipped": 0,
+    "observed": "With 100 same-pair offers before the only reverse pair, the list returned 100 then one. Readiness returned 100 and the reverse pair was missing."
+  },
+  "after": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "observed": "Readiness and both list pages agreed on 101 offers. The reverse pair was present. With 101 distinct pairs, the total was 101, the summary contained 100 with explicit truncation, and the last pair remained retrievable through the filtered list."
+  },
+  "related": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "control": "The same withdrawn and expired offers stayed excluded, leaving the one expected live pair and a true ready-verifier result.",
+  "scope": "The application, SQLite catalog and Ed25519 fixture signatures were real. Chain drivers were simulated. No native daemon, live peer network, chain settlement or cross-platform run was performed.",
+  "patch_sha256": "19c487f0cd49b4236726e031497b9b79fdec4098f1c43ca57dedb0b7d909b0c1"
+}
