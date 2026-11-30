@@ -1,0 +1,73 @@
+test_absent_published_offer_sends_no_request (test_daily_offer_selection.QualificationTest.test_absent_published_offer_sends_no_request) ... FAIL
+test_exact_published_offer_on_later_page (test_daily_offer_selection.QualificationTest.test_exact_published_offer_on_later_page) ... FAIL
+test_healthy_preflight_validates_before_enabling_each_maker_once (test_daily_offer_selection.QualificationTest.test_healthy_preflight_validates_before_enabling_each_maker_once) ... FAIL
+test_rejected_participant_or_miner_preserves_modes (test_daily_offer_selection.QualificationTest.test_rejected_participant_or_miner_preserves_modes) ... 
+  test_rejected_participant_or_miner_preserves_modes (test_daily_offer_selection.QualificationTest.test_rejected_participant_or_miner_preserves_modes) (invalid='b') ... FAIL
+  test_rejected_participant_or_miner_preserves_modes (test_daily_offer_selection.QualificationTest.test_rejected_participant_or_miner_preserves_modes) (invalid='evm') ... FAIL
+
+======================================================================
+FAIL: test_absent_published_offer_sends_no_request (test_daily_offer_selection.QualificationTest.test_absent_published_offer_sends_no_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_daily_offer_selection.py", line 67, in test_absent_published_offer_sends_no_request
+    self.assertEqual(requests, [])
+AssertionError: Lists differ: [{'provider': 'maker-a', 'offer_id': '4444[69 chars]: 0}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'provider': 'maker-a', 'offer_id': '4444444444444444444444444444444444444444444444444444444444444444', 'tier': 0}
+
++ []
+- [{'offer_id': '4444444444444444444444444444444444444444444444444444444444444444',
+-   'provider': 'maker-a',
+-   'tier': 0}]
+
+======================================================================
+FAIL: test_exact_published_offer_on_later_page (test_daily_offer_selection.QualificationTest.test_exact_published_offer_on_later_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_daily_offer_selection.py", line 61, in test_exact_published_offer_on_later_page
+    self.assertEqual(requests, [{"provider": "maker-b", "offer_id": "4" * 64, "tier": 0}])
+AssertionError: Lists differ: [{'provider': 'maker-a', 'offer_id': '444444444444444444444444[49 chars]: 0}] != [{'provider': 'maker-b', 'offer_id': '444444444444444444444444[49 chars]: 0}]
+
+First differing element 0:
+{'provider': 'maker-a', 'offer_id': '444444444444444444444444[48 chars]': 0}
+{'provider': 'maker-b', 'offer_id': '444444444444444444444444[48 chars]': 0}
+
+  [{'offer_id': '4444444444444444444444444444444444444444444444444444444444444444',
+-   'provider': 'maker-a',
+?                      ^
+
++   'provider': 'maker-b',
+?                      ^
+
+    'tier': 0}]
+
+======================================================================
+FAIL: test_healthy_preflight_validates_before_enabling_each_maker_once (test_daily_offer_selection.QualificationTest.test_healthy_preflight_validates_before_enabling_each_maker_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_daily_offer_selection.py", line 116, in test_healthy_preflight_validates_before_enabling_each_maker_once
+    self.assertLess(calls.index(("evm", "eth_chainId")), calls.index(expected[0]), calls)
+AssertionError: 8 not less than 2 : [('a', 'getblockchaininfo'), ('a', 'getswapnetworkinfo'), ('a', 'setswapmode'), ('a', 'getswapnetworkinfo'), ('b', 'getblockchaininfo'), ('b', 'getswapnetworkinfo'), ('b', 'setswapmode'), ('b', 'getswapnetworkinfo'), ('evm', 'eth_chainId')]
+
+======================================================================
+FAIL: test_rejected_participant_or_miner_preserves_modes (test_daily_offer_selection.QualificationTest.test_rejected_participant_or_miner_preserves_modes) (invalid='b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_daily_offer_selection.py", line 110, in test_rejected_participant_or_miner_preserves_modes
+    self.assertFalse(any(method == "setswapmode" for _, method in calls), calls)
+AssertionError: True is not false : [('a', 'getblockchaininfo'), ('a', 'getswapnetworkinfo'), ('a', 'setswapmode'), ('a', 'getswapnetworkinfo'), ('b', 'getblockchaininfo')]
+
+======================================================================
+FAIL: test_rejected_participant_or_miner_preserves_modes (test_daily_offer_selection.QualificationTest.test_rejected_participant_or_miner_preserves_modes) (invalid='evm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "contrib/swapnet/tests/test_daily_offer_selection.py", line 110, in test_rejected_participant_or_miner_preserves_modes
+    self.assertFalse(any(method == "setswapmode" for _, method in calls), calls)
+AssertionError: True is not false : [('a', 'getblockchaininfo'), ('a', 'getswapnetworkinfo'), ('a', 'setswapmode'), ('a', 'getswapnetworkinfo'), ('b', 'getblockchaininfo'), ('b', 'getswapnetworkinfo'), ('b', 'setswapmode'), ('b', 'getswapnetworkinfo'), ('evm', 'eth_chainId')]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+FAILED (failures=5)
