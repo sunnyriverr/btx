@@ -1,0 +1,8 @@
+[PASS] control_flat_job_input: {"job_class": "REGTEST_DETERMINISTIC", "note": "REGTEST TEST ONLY. This is not production inference.", "output_commitment": "56fd314f6d6d31624253b0848ec627d460cfd0e5432f7a977cfac35640391974", "test_only": true}
+[PASS] control_reject_non_regtest_class: COMPUTE_RECORD_INVALID: only REGTEST_DETERMINISTIC is built in
+[PASS] control_access_gate_denied_then_allowed: denied_rc=1 allowed_rc=0
+[PASS] primary_signed_job_envelope_handoff: {"job_class": "REGTEST_DETERMINISTIC", "job_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "note": "REGTEST TEST ONLY. This is not production inference.", "output_commitment": "c83f6a10b4308ab0fa749931f2ccbf3f57d0ffac4d1da7ae45e3fe7830a28e86", "test_only": true}
+[PASS] primary_envelope_forbidden_and_type_guards: outer_rc=1 inner_rc=1 wrong_type_rc=1
+[PASS] primary_signed_offer_quote_and_rpc_flags: {"estimate_only": true, "settlement_requires_receipts": true, "automatic_spend_atoms": 0, "profile_match": true, "required_p1e_microunits": 3000000}
+[PASS] primary_readme_access_gate_trusted_issuer: python3 contrib/compute/reference-access-gate.py \   --regtest --datadir "$DATADIR" --grant grant.json \   --trusted-issuer "<provider-pubkey>" \   --subject "<subject-pubkey>" --resource "urn:btx:pwc:demo-model" --json
+SUMMARY: 7/7 passed, 0 failed
