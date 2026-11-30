@@ -1,0 +1,5 @@
+# Show the node RPC help text in Atlas Settings
+
+Stock failed the RPC-source control assertion. The same test passes on the change. It exercises a disconnected node, a reply without text, a successful retry with a multiline index and a labeled synthetic reply. The complete Atlas JavaScript suite on this individual change passed 236/236, with zero skipped tests. The checks used Node 24.13.0 on macOS 26.5.1 ARM64. They exercised local JavaScript with controlled inputs. Native Atlas, operating-system dialogs, a connected node and other platforms were outside this check.
+
+To replay the positive result in a checkout at `0898e48a2c03c82d0947835463d740a80484e24a`, run `node --test gui/atlas/tests/settings-help.test.mjs`. To reproduce the stock result in a disposable checkout of `12d49e6a57db4233223b1e1587ab4bb709ec5969`, copy only `gui/atlas/tests/settings-help.test.mjs` from the candidate into the matching tests directory and run the same command. Run the complete suite with `node --test gui/atlas/tests/*.test.mjs`. The [recorded counts](results.json) identify the revisions and distinguish the focused checks from the complete suite.
