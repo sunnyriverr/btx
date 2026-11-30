@@ -1,0 +1,142 @@
+.uuuu.uuuu...{
+  "schema_version": 1,
+  "tests": {
+    "pause": {
+      "status": "PASS",
+      "swap_id": "pause",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "settle": {
+      "status": "PASS",
+      "swap_id": "settle",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution"
+}
+{
+  "schema_version": 1,
+  "tests": {
+    "settle": {
+      "status": "PASS",
+      "swap_id": "settle",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "pause": {
+      "status": "PASS",
+      "swap_id": "pause",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution"
+}
+{
+  "schema_version": 1,
+  "tests": {
+    "settle": {
+      "status": "PASS",
+      "swap_id": "settle",
+      "evidence": "Actual node settlement states and original funding operation records; balance/reorg qualification remains separately required."
+    },
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution"
+}
+{
+  "schema_version": 1,
+  "tests": {
+    "forced-failure": {
+      "status": "FAIL",
+      "error": "fixture failure before trade"
+    },
+    "refund_matrix": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "reorg_before_after_secret": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "exact_four_wallet_balance_reconciliation": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    },
+    "cross_platform": {
+      "status": "NOT_RUN",
+      "reason": "This script does not establish this gate; no success is inferred from settlement."
+    }
+  },
+  "complete": false,
+  "production_authorized": false,
+  "test_driver": "real local RPC; no mocked chain substitution"
+}
+case starts, verdicts, and final modes: [([('pause', 'maker', 'maker'), ('settle', 'maker', 'maker')], ['PASS', 'PASS'], ['maker', 'maker']), ([('settle', 'maker', 'maker'), ('pause', 'maker', 'maker')], ['PASS', 'PASS'], ['recovery', 'recovery']), ([('settle', 'maker', 'maker')], ['PASS'], ['maker', 'maker']), ([('forced-failure', 'maker', 'maker')], ['FAIL', None], ['maker', 'maker'])]
+..uuu....uu.
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED contrib/swapnet/tests/test_live_market_restart.py::RestartQualificationTest::test_failed_replacement_and_unknown_endpoint_state_refuse
+PASSED contrib/swapnet/tests/test_live_market_restart.py::RestartQualificationTest::test_full_schedule_is_checked_before_maker_mode
+PASSED contrib/swapnet/tests/test_live_market_restart.py::RestartQualificationTest::test_missing_duplicate_and_reserved_report_names_refuse_before_maker_mode
+PASSED contrib/swapnet/tests/test_live_market_restart.py::RestartQualificationTest::test_new_process_and_daemonizing_launcher
+PASSED contrib/swapnet/tests/test_live_market_restart.py::RestartQualificationTest::test_slow_old_process_never_counts_as_restarted
+PASSED contrib/swapnet/tests/test_live_market_restart.py::test_pause_does_not_leak_into_the_next_qualification_case
+PASSED contrib/swapnet/tests/test_live_market_runner.py::LiveMarketRunnerTest::test_documented_entry_point
+PASSED contrib/swapnet/tests/test_live_market_runner.py::LiveMarketRunnerTest::test_requests_match_the_market_application
+PASSED contrib/swapnet/tests/test_daily_offer_selection.py::QualificationTest::test_absent_published_offer_sends_no_request
+PASSED contrib/swapnet/tests/test_daily_offer_selection.py::QualificationTest::test_exact_published_offer_on_later_page
+PASSED contrib/swapnet/tests/test_daily_offer_selection.py::QualificationTest::test_healthy_preflight_validates_before_enabling_each_maker_once
+PASSED contrib/swapnet/tests/test_daily_offer_selection.py::QualificationTest::test_rejected_participant_or_miner_preserves_modes
+12 passed, 13 subtests passed in 0.12s
