@@ -1,0 +1,655 @@
+✖ Refresh updates activity in place and preserves the current form (3.537875ms)
+✖ Refresh updates readiness without replacing the open verifier form (5.90475ms)
+✖ a late activity read cannot replace the newest refresh result (1.284834ms)
+✔ late readiness cannot replace a subsequently selected form (0.616833ms)
+✔ Refresh on Markets still reads the current offers (0.571917ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.026417
+
+✖ failing tests:
+
+test at work/btx-lanes/session-2/swapnet-atlas-refresh-daily-20261201/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:48:1
+✖ Refresh updates activity in place and preserves the current form (3.537875ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Swaps and recovery/. Input:
+
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: observe. Discovery: on. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n' +
+    '  "network": {},\n' +
+    '  "readiness": {\n' +
+    '    "ready": true\n' +
+    '  },\n' +
+    '  "caller": {}\n' +
+    '}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.'
+
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/swapnet-atlas-refresh-daily-20261201/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:58:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: observe. Discovery: on. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n  "network": {},\n  "readiness": {\n    "ready": true\n  },\n  "caller": {}\n}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.',
+    expected: /Swaps and recovery/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/swapnet-atlas-refresh-daily-20261201/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:66:1
+✖ Refresh updates readiness without replacing the open verifier form (5.90475ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - <ref *19> FakeElement {
+  -   attributes: Map(3) {
+  -     'aria-label' => 'Bitcoin loopback RPC URL',
+  -     'autocomplete' => 'off',
+  -     'type' => 'text'
+  -   },
+  -   checked: false,
+  -   childNodes: [],
+  -   className: '',
+  -   dataset: {},
+  -   disabled: false,
+  -   hidden: false,
+  -   listeners: [],
+  -   open: false,
+  -   parentNode: <ref *5> FakeElement {
+  -     attributes: Map(0) {},
+  -     checked: false,
+  -     childNodes: [
+  -       FakeText {
+  -         data: 'Bitcoin loopback RPC URL',
+  -         parentNode: [Circular *5]
+  -       },
+  -       [Circular *19]
+  -     ],
+  -     className: 'field',
+  -     dataset: {},
+  -     disabled: false,
+  -     hidden: false,
+  -     listeners: [],
+  -     open: false,
+  -     parentNode: <ref *1> FakeElement {
+  -       attributes: Map(0) {},
+  -       checked: false,
+  -       childNodes: [
+  -         <ref *2> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Independent verification setup',
+  -               parentNode: [Circular *2]
+  -             }
+  -           ],
+  -           className: '',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'H2',
+  -           value: ''
+  -         },
+  -         <ref *3> FakeElement {
+  -           attributes: Map(1) {
+  -             'role' => 'note'
+  -           },
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'SwapNet never obtains verifier endpoints or signing keys from a maker or invitation. Connect your own locally verified chain clients. Discovery remains available while setup is incomplete.',
+  -               parentNode: [Circular *3]
+  -             }
+  -           ],
+  -           className: 'note ',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'DIV',
+  -           value: ''
+  -         },
+  -         <ref *4> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Bitcoin',
+  -               parentNode: [Circular *4]
+  -             }
+  -           ],
+  -           className: '',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'H3',
+  -           value: ''
+  -         },
+  -         [Circular *5],
+  -         <ref *6> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Local Bitcoin cookie path',
+  -               parentNode: [Circular *6]
+  -             },
+  -             FakeElement {
+  -               attributes: Map(3) {
+  -                 'aria-label' => 'Local Bitcoin cookie path',
+  -                 'autocomplete' => 'off',
+  -                 'type' => 'text'
+  -               },
+  -               checked: false,
+  -               childNodes: [],
+  -               className: '',
+  -               dataset: {},
+  -               disabled: false,
+  -               hidden: false,
+  -               listeners: [],
+  -               open: false,
+  -               parentNode: [Circular *6],
+  -               readOnly: false,
+  -               selected: false,
+  -               tagName: 'INPUT',
+  -               value: ''
+  -             }
+  -           ],
+  -           className: 'field',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'LABEL',
+  -           value: ''
+  -         },
+  -         <ref *7> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Loaded Bitcoin funding wallet',
+  -               parentNode: [Circular *7]
+  -             },
+  -             FakeElement {
+  -               attributes: Map(3) {
+  -                 'aria-label' => 'Loaded Bitcoin funding wallet',
+  -                 'autocomplete' => 'off',
+  -                 'type' => 'text'
+  -               },
+  -               checked: false,
+  -               childNodes: [],
+  -               className: '',
+  -               dataset: {},
+  -               disabled: false,
+  -               hidden: false,
+  -               listeners: [],
+  -               open: false,
+  -               parentNode: [Circular *7],
+  -               readOnly: false,
+  -               selected: false,
+  -               tagName: 'INPUT',
+  -               value: ''
+  -             }
+  -           ],
+  -           className: 'field',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'LABEL',
+  -           value: ''
+  -         },
+  -         <ref *8> FakeElement {
+  -           attributes: Map(1) {
+  -             'type' => 'button'
+  -           },
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Review Bitcoin watch-wallet setup',
+  -               parentNode: [Circular *8]
+  -             }
+  -           ],
+  -           className: 'button ',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [
+  -             {
+  -               fn: [Function (anonymous)],
+  -               once: false,
+  -               type: 'click'
+  -             }
+  -           ],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'BUTTON',
+  -           value: ''
+  -         },
+  -         <ref *9> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Ethereum / native ETH',
+  -               parentNode: [Circular *9]
+  -             }
+  -           ],
+  -           className: '',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'H3',
+  -           value: ''
+  -         },
+  -         <ref *10> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Exact EVM asset ID',
+  -               parentNode: [Circular *10]
+  -             },
+  -             FakeElement {
+  -               attributes: Map(3) {
+  -                 'aria-label' => 'Exact EVM asset ID',
+  -                 'autocomplete' => 'off',
+  -                 'type' => 'text'
+  -               },
+  -               checked: false,
+  -               childNodes: [],
+  -               className: '',
+  -               dataset: {},
+  -               disabled: false,
+  -               hidden: false,
+  -               listeners: [],
+  -               open: false,
+  -               parentNode: [Circular *10],
+  -               readOnly: false,
+  -               selected: false,
+  -               tagName: 'INPUT',
+  -               value: ''
+  -             }
+  -           ],
+  -           className: 'field',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'LABEL',
+  -           value: ''
+  -         },
+  -         <ref *11> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'EVM loopback RPC URL',
+  -               parentNode: [Circular *11]
+  -             },
+  -             FakeElement {
+  -               attributes: Map(3) {
+  -                 'aria-label' => 'EVM loopback RPC URL',
+  -                 'autocomplete' => 'off',
+  -                 'type' => 'text'
+  -               },
+  -               checked: false,
+  -               childNodes: [],
+  -               className: '',
+  -               dataset: {},
+  -               disabled: false,
+  -               hidden: false,
+  -               listeners: [],
+  -               open: false,
+  -               parentNode: [Circular *11],
+  -               readOnly: false,
+  -               selected: false,
+  -               tagName: 'INPUT',
+  -               value: 'http://127.0.0.1:8545'
+  -             }
+  -           ],
+  -           className: 'field',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'LABEL',
+  -           value: ''
+  -         },
+  -         <ref *12> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Pinned HTLC contract address',
+  -               parentNode: [Circular *12]
+  -             },
+  -             FakeElement {
+  -               attributes: Map(3) {
+  -                 'aria-label' => 'Pinned HTLC contract address',
+  -                 'autocomplete' => 'off',
+  -                 'type' => 'text'
+  -               },
+  -               checked: false,
+  -               childNodes: [],
+  -               className: '',
+  -               dataset: {},
+  -               disabled: false,
+  -               hidden: false,
+  -               listeners: [],
+  -               open: false,
+  -               parentNode: [Circular *12],
+  -               readOnly: false,
+  -               selected: false,
+  -               tagName: 'INPUT',
+  -               value: ''
+  -             }
+  -           ],
+  -           className: 'field',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'LABEL',
+  -           value: ''
+  -         },
+  -         <ref *13> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Expected runtime Keccak-256',
+  -               parentNode: [Circular *13]
+  -             },
+  -             FakeElement {
+  -               attributes: Map(3) {
+  -                 'aria-label' => 'Expected runtime Keccak-256',
+  -                 'autocomplete' => 'off',
+  -                 'type' => 'text'
+  -               },
+  -               checked: false,
+  -               childNodes: [],
+  -               className: '',
+  -               dataset: {},
+  -               disabled: false,
+  -               hidden: false,
+  -               listeners: [],
+  -               open: false,
+  -               parentNode: [Circular *13],
+  -               readOnly: false,
+  -               selected: false,
+  -               tagName: 'INPUT',
+  -               value: ''
+  -             }
+  -           ],
+  -           className: 'field',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'LABEL',
+  -           value: ''
+  -         },
+  -         <ref *14> FakeElement {
+  -           attributes: Map(0) {},
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Owner-verified deployment manifest JSON',
+  -               parentNode: [Circular *14]
+  -             },
+  -             FakeElement {
+  -               attributes: Map(3) {
+  -                 'aria-label' => 'Owner-verified deployment manifest JSON',
+  -                 'rows' => '4',
+  -                 'spellcheck' => 'false'
+  -               },
+  -               checked: false,
+  -               childNodes: [],
+  -               className: '',
+  -               dataset: {},
+  -               disabled: false,
+  -               hidden: false,
+  -               listeners: [],
+  -               open: false,
+  -               parentNode: [Circular *14],
+  -               readOnly: false,
+  -               selected: false,
+  -               tagName: 'TEXTAREA',
+  -               value: ''
+  -             }
+  -           ],
+  -           className: 'field',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'LABEL',
+  -           value: ''
+  -         },
+  -         <ref *15> FakeElement {
+  -           attributes: Map(1) {
+  -             'type' => 'button'
+  -           },
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Review EVM verifier policy',
+  -               parentNode: [Circular *15]
+  -             }
+  -           ],
+  -           className: 'button ',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [
+  -             {
+  -               fn: [Function (anonymous)],
+  -               once: false,
+  -               type: 'click'
+  -             }
+  -           ],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'BUTTON',
+  -           value: ''
+  -         },
+  -         <ref *16> FakeElement {
+  -           attributes: Map(1) {
+  -             'type' => 'button'
+  -           },
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Enable taker mode (native review)',
+  -               parentNode: [Circular *16]
+  -             }
+  -           ],
+  -           className: 'button ',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [
+  -             {
+  -               fn: [Function (anonymous)],
+  -               once: false,
+  -               type: 'click'
+  -             }
+  -           ],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'BUTTON',
+  -           value: ''
+  -         },
+  -         <ref *17> FakeElement {
+  -           attributes: Map(1) {
+  -             'type' => 'button'
+  -           },
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Observe only; preserve authorized recovery',
+  -               parentNode: [Circular *17]
+  -             }
+  -           ],
+  -           className: 'button ',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [
+  -             {
+  -               fn: [Function (anonymous)],
+  -               once: false,
+  -               type: 'click'
+  -             }
+  -           ],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'BUTTON',
+  -           value: ''
+  -         },
+  -         <ref *18> FakeElement {
+  -           attributes: Map(1) {
+  -             'type' => 'button'
+  -           },
+  -           checked: false,
+  -           childNodes: [
+  -             FakeText {
+  -               data: 'Recovery only; stop new market participation',
+  -               parentNode: [Circular *18]
+  -             }
+  -           ],
+  -           className: 'button ',
+  -           dataset: {},
+  -           disabled: false,
+  -           hidden: false,
+  -           listeners: [
+  -             {
+  -               fn: [Function (anonymous)],
+  -               once: false,
+  -               type: 'click'
+  -             }
+  -           ],
+  -           open: false,
+  -           parentNode: [Circular *1],
+  -           readOnly: false,
+  -           selected: false,
+  -           tagName: 'BUTTON',
+  -           value: ''
+  -         }
+  -       ],
+  -       className: 'panel',
+  -       dataset: {},
+  -       disabled: false,
+  -       hidden: false,
+  -       listeners: [],
+  -       open: false,
+  -       parentNode: null,
+  -       readOnly: false,
+  -       selected: false,
+  -       tagName: 'SECTION',
+  -       value: ''
+  -     },
+  -     readOnly: false,
+  -     selected: false,
+  -     tagName: 'LABEL',
+  -     value: ''
+  -   },
+  -   readOnly: false,
+  -   selected: false,
+  -   tagName: 'INPUT',
+  -   value: 'http://127.0.0.1:18443'
+  - }
+
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/swapnet-atlas-refresh-daily-20261201/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:76:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [FakeElement],
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/swapnet-atlas-refresh-daily-20261201/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:81:1
+✖ a late activity read cannot replace the newest refresh result (1.284834ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /complete · sample-swap/. Input:
+
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: observe. Discovery: on. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n' +
+    '  "network": {},\n' +
+    '  "readiness": {\n' +
+    '    "ready": true\n' +
+    '  },\n' +
+    '  "caller": {}\n' +
+    '}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.'
+
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/swapnet-atlas-refresh-daily-20261201/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:89:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: observe. Discovery: on. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n  "network": {},\n  "readiness": {\n    "ready": true\n  },\n  "caller": {}\n}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.',
+    expected: /complete · sample-swap/,
+    operator: 'match',
+    diff: 'simple'
+  }
