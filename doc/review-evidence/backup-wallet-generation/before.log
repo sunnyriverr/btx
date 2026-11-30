@@ -1,0 +1,58 @@
+test_preexisting_sidecar_and_concurrent_invocations (__main__.BackupWalletTest) ... FAIL
+test_repeated_backups (__main__.BackupWalletTest) ... 
+======================================================================
+FAIL: test_preexisting_sidecar_and_concurrent_invocations (__main__.BackupWalletTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<scratch>/test/util/mining_backup_wallet_test.py", line 103, in test_preexisting_sidecar_and_concurrent_invocations
+    paths = list(pool.map(invoke, range(4)))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
+    yield fs.pop().result()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 445, in result
+    return self.__get_result()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/thread.py", line 52, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/private<scratch>/test/util/mining_backup_wallet_test.py", line 94, in invoke
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<scratch>/tmpdyevmncs/fake-cli", line 9, in <module>
+    out.mkdir(exist_ok=False)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1313, in mkdir
+    self._accessor.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '<scratch>/tmpdyevmncs/backups/miner-20261130-000000.bundle'
+
+
+======================================================================
+FAIL: test_repeated_backups (__main__.BackupWalletTest) (fmt='bundle', advance=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<scratch>/test/util/mining_backup_wallet_test.py", line 111, in test_repeated_backups
+    self.check_repeat(fmt, advance)
+  File "/private<scratch>/test/util/mining_backup_wallet_test.py", line 51, in check_repeat
+    self.assertTrue(outputs[0][1].read_bytes(), "second invocation truncated the first receipt")
+AssertionError: b'' is not true : second invocation truncated the first receipt
+
+======================================================================
+FAIL: test_repeated_backups (__main__.BackupWalletTest) (fmt='legacy', advance=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private<scratch>/test/util/mining_backup_wallet_test.py", line 111, in test_repeated_backups
+    self.check_repeat(fmt, advance)
+  File "/private<scratch>/test/util/mining_backup_wallet_test.py", line 52, in check_repeat
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<scratch>/tmp0g4ivdbb/fake-cli", line 13, in <module>
+    with Path(args[0]).open("x") as file:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileExistsError: [Errno 17] File exists: '<scratch>/tmp0g4ivdbb/backups/miner-20261130-000000.sqlite.bak'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.422s
+
+FAILED (failures=3)
