@@ -1,0 +1,27 @@
+Release 12d49e6a57db4233223b1e1587ab4bb709ec5969; Darwin arm64; Python 3.11.14.
+python -m pytest -q -p no:cacheprovider --tb=short tests/test_client_market_reads.py tests/test_market_application.py tests/test_public_market.py tests/test_service.py
+FF...............................                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_sdk_reads_advertised_offer ________________________
+tests/test_client_market_reads.py:33: in test_sdk_reads_advertised_offer
+    page = client.call('listswappublicoffers', {'sell_asset': BTX, 'limit': 1})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+swapnet/client.py:17: in call
+    require(method in PUBLIC_METHODS,'METHOD_NOT_FOUND','Not a SwapNet API method')
+swapnet/errors.py:11: in require
+    raise SwapError(code, message)
+E   swapnet.errors.SwapError: METHOD_NOT_FOUND: Not a SwapNet API method
+_______________________ test_sdk_reads_market_readiness ________________________
+tests/test_client_market_reads.py:42: in test_sdk_reads_market_readiness
+    readiness = client.call('getswapreadiness')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+swapnet/client.py:17: in call
+    require(method in PUBLIC_METHODS,'METHOD_NOT_FOUND','Not a SwapNet API method')
+swapnet/errors.py:11: in require
+    raise SwapError(code, message)
+E   swapnet.errors.SwapError: METHOD_NOT_FOUND: Not a SwapNet API method
+=========================== short test summary info ============================
+FAILED tests/test_client_market_reads.py::test_sdk_reads_advertised_offer - s...
+FAILED tests/test_client_market_reads.py::test_sdk_reads_market_readiness - s...
+2 failed, 31 passed in 0.50s
+Exit 1
