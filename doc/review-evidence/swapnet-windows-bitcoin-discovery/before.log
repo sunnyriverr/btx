@@ -1,0 +1,53 @@
+Python 3.11.14
+Darwin arm64
+FF.FFFFF......                                                           [100%]
+=================================== FAILURES ===================================
+______________ test_embedded_startup_discovers_fresh_windows_core ______________
+contrib/swapnet/tests/test_windows_bitcoin_discovery.py:60: in test_embedded_startup_discovers_fresh_windows_core
+    assert driver is not None, "Embedded startup did not bind the default Bitcoin Core installation"
+E   AssertionError: Embedded startup did not bind the default Bitcoin Core installation
+E   assert None is not None
+________________ test_roaming_directory_takes_precedence[True] _________________
+contrib/swapnet/tests/test_windows_bitcoin_discovery.py:80: in test_roaming_directory_takes_precedence
+    assert result == expected
+E   AssertionError: assert None == ('http://127.0.0.1:8332', PosixPath('[temp]/test_roaming_directory_takes_p0/redirected roaming/Bitcoin/.cookie'))
+__________ test_fresh_profile_keeps_chain_suffix_and_port[main-8332] ___________
+contrib/swapnet/tests/test_windows_bitcoin_discovery.py:92: in test_fresh_profile_keeps_chain_suffix_and_port
+    assert rpcclient.discover_bitcoin(home, network, "win32") == (
+E   AssertionError: assert None == ('http://127.0.0.1:8332', PosixPath('[temp]/test_fresh_profile_keeps_chain0/redirected local/Bitcoin/.cookie'))
+E    +  where None = <function discover_bitcoin at 0x108c5b100>(PosixPath('[temp]/test_fresh_profile_keeps_chain0/home'), 'main', 'win32')
+E    +    where <function discover_bitcoin at 0x108c5b100> = rpcclient.discover_bitcoin
+________ test_fresh_profile_keeps_chain_suffix_and_port[regtest-18443] _________
+contrib/swapnet/tests/test_windows_bitcoin_discovery.py:92: in test_fresh_profile_keeps_chain_suffix_and_port
+    assert rpcclient.discover_bitcoin(home, network, "win32") == (
+E   AssertionError: assert None == ('http://127.0.0.1:18443', PosixPath('[temp]/test_fresh_profile_keeps_chain1/redirected local/Bitcoin/regtest/.cookie'))
+E    +  where None = <function discover_bitcoin at 0x108c5b100>(PosixPath('[temp]/test_fresh_profile_keeps_chain1/home'), 'regtest', 'win32')
+E    +    where <function discover_bitcoin at 0x108c5b100> = rpcclient.discover_bitcoin
+_________ test_fresh_profile_keeps_chain_suffix_and_port[signet-38332] _________
+contrib/swapnet/tests/test_windows_bitcoin_discovery.py:92: in test_fresh_profile_keeps_chain_suffix_and_port
+    assert rpcclient.discover_bitcoin(home, network, "win32") == (
+E   AssertionError: assert None == ('http://127.0.0.1:38332', PosixPath('[temp]/test_fresh_profile_keeps_chain2/redirected local/Bitcoin/signet/.cookie'))
+E    +  where None = <function discover_bitcoin at 0x108c5b100>(PosixPath('[temp]/test_fresh_profile_keeps_chain2/home'), 'signet', 'win32')
+E    +    where <function discover_bitcoin at 0x108c5b100> = rpcclient.discover_bitcoin
+________ test_fresh_profile_keeps_chain_suffix_and_port[testnet4-48332] ________
+contrib/swapnet/tests/test_windows_bitcoin_discovery.py:92: in test_fresh_profile_keeps_chain_suffix_and_port
+    assert rpcclient.discover_bitcoin(home, network, "win32") == (
+E   AssertionError: assert None == ('http://127.0.0.1:48332', PosixPath('[temp]/test_fresh_profile_keeps_chain3/redirected local/Bitcoin/testnet4/.cookie'))
+E    +  where None = <function discover_bitcoin at 0x108c5b100>(PosixPath('[temp]/test_fresh_profile_keeps_chain3/home'), 'testnet4', 'win32')
+E    +    where <function discover_bitcoin at 0x108c5b100> = rpcclient.discover_bitcoin
+_ test_platform_defaults_without_windows_profile_variables[win32-AppData/Local/Bitcoin] _
+contrib/swapnet/tests/test_windows_bitcoin_discovery.py:105: in test_platform_defaults_without_windows_profile_variables
+    assert rpcclient.bitcoin_cookie_candidates(home, platform=platform) == [
+E   AssertionError: assert [PosixPath('/...oin/.cookie')] == [PosixPath('/...oin/.cookie')]
+E     
+E     At index 0 diff: PosixPath('[temp]/test_platform_defaults_without0/home/AppData/Roaming/Bitcoin/.cookie') != PosixPath('[temp]/test_platform_defaults_without0/home/AppData/Local/Bitcoin/.cookie')
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED contrib/swapnet/tests/test_windows_bitcoin_discovery.py::test_embedded_startup_discovers_fresh_windows_core
+FAILED contrib/swapnet/tests/test_windows_bitcoin_discovery.py::test_roaming_directory_takes_precedence[True]
+FAILED contrib/swapnet/tests/test_windows_bitcoin_discovery.py::test_fresh_profile_keeps_chain_suffix_and_port[main-8332]
+FAILED contrib/swapnet/tests/test_windows_bitcoin_discovery.py::test_fresh_profile_keeps_chain_suffix_and_port[regtest-18443]
+FAILED contrib/swapnet/tests/test_windows_bitcoin_discovery.py::test_fresh_profile_keeps_chain_suffix_and_port[signet-38332]
+FAILED contrib/swapnet/tests/test_windows_bitcoin_discovery.py::test_fresh_profile_keeps_chain_suffix_and_port[testnet4-48332]
+FAILED contrib/swapnet/tests/test_windows_bitcoin_discovery.py::test_platform_defaults_without_windows_profile_variables[win32-AppData/Local/Bitcoin]
+7 failed, 7 passed in 1.17s
