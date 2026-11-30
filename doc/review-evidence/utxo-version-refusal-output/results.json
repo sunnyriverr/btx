@@ -1,0 +1,45 @@
+{
+  "saved_snapshot_sha256": "45392da4550a66ccd4ed949cc0e47cb2197dbf2fd238f79367c921adf8508890",
+  "snapshot_version": 9,
+  "platform": "macOS 26.5.1 ARM64; Python 3.9.6",
+  "checks": {
+    "stock": {
+      "unsupported": {
+        "exit": 1,
+        "output": "Error: provided input file 'saved-snapshot.dat' has unknown UTXO dump version 9 (only version 2 supported)",
+        "destination_exists": true,
+        "destination_bytes": 8192
+      },
+      "supported_retry": {
+        "exit": 1,
+        "output": "Error: provided output file 'TMP/stock.sqlite' already exists.",
+        "destination_exists": true,
+        "destination_bytes": 8192
+      }
+    },
+    "candidate": {
+      "unsupported": {
+        "exit": 1,
+        "output": "Error: provided input file 'saved-snapshot.dat' has unknown UTXO dump version 9 (only version 2 supported)",
+        "destination_exists": false,
+        "destination_bytes": 0
+      },
+      "supported_retry": {
+        "exit": 0,
+        "output": "UTXO Snapshot for Regtest at block hash 00000000000000000000000000000000..., contains 1 coins\nTOTAL: 1 coins written to TMP/candidate.sqlite, snapshot height is 1.",
+        "destination_exists": true,
+        "destination_bytes": 8192
+      },
+      "rows": [
+        [
+          "1111111111111111111111111111111111111111111111111111111111111111",
+          0,
+          1,
+          0,
+          1,
+          "51"
+        ]
+      ]
+    }
+  }
+}
