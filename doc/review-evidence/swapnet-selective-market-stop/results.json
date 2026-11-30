@@ -1,0 +1,25 @@
+{
+  "base": "12d49e6a57db4233223b1e1587ab4bb709ec5969",
+  "head": "03e366465c32dad01b3275500ca4fbeec87c7fc0",
+  "configuration": "macOS 26.5.1 ARM64, Python 3.11.14, pytest",
+  "before": {
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "observed": "The owner call failed with the injected RPC_DOWN error before the requested policy could be removed."
+  },
+  "after": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "observed": "The owner call disabled the selected pair. A new ordinary RFQ received no quote after the verifier recovered. The earlier firm quote remained visible, its quoted slot survived reopening and the reverse market remained installed."
+  },
+  "related": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0
+  },
+  "control": "The same healthy disable and reopen preserved the reverse market, a reader could not disable it, and an offline enable still failed with RPC_DOWN.",
+  "scope": "The verifier outage and inventory were simulated. Existing signed quote and slot records were checked. No funded HTLC, native daemon or other OS was exercised. Existing firm offers still use the separate withdrawal command.",
+  "patch_sha256": "085dfae19dcbff0be84435799176eae2d336b6fb9526f65a2a0ad45c3d142297"
+}
