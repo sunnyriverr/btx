@@ -1,0 +1,23 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_separate_watch_wallet_can_leave_and_return ________________
+
+wallets = (<Mock id='4474725840'>, <function wallets.<locals>.bind at 0x10abc5e40>)
+
+    def test_separate_watch_wallet_can_leave_and_return(wallets):
+        _, bind = wallets
+        watch = Mock(return_value={'descriptors': True, 'private_keys_enabled': False})
+        driver, status = bind(watch)
+        assert status() == (True, None)
+        watch.side_effect = SwapError('CHAIN_RPC', 'Requested wallet is not loaded')
+        assert driver.ready()  # Existing execution readiness remains independent of the status probe.
+>       assert status() == (False, 'WATCH_WALLET')
+E       AssertionError: assert (True, None) == (False, 'WATCH_WALLET')
+E         
+E         At index 0 diff: True != False
+E         Use -v to get more diff
+
+tests/test_bitcoin_watch_readiness.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bitcoin_watch_readiness.py::test_separate_watch_wallet_can_leave_and_return
+1 failed, 2 passed in 0.05s
