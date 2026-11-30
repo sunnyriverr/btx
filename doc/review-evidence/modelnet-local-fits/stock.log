@@ -1,0 +1,25 @@
+test_explicit_json_query_retains_legacy_filters_and_format (__main__.ModelSearchFitsTest) ... ok
+test_fit_is_applied_to_the_limited_local_page (__main__.ModelSearchFitsTest) ... FAIL
+test_no_budget_and_helper_that_ignores_cap_stay_conservative (__main__.ModelSearchFitsTest) ... ok
+test_plain_local_and_remote_fits_keep_the_original_search (__main__.ModelSearchFitsTest) ... ok
+test_stricter_maximum_and_other_filters_still_apply (__main__.ModelSearchFitsTest) ... ok
+
+======================================================================
+FAIL: test_fit_is_applied_to_the_limited_local_page (__main__.ModelSearchFitsTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "fixture/modelnet_cli_search_test.py", line 58, in test_fit_is_applied_to_the_limited_local_page
+    self.assertEqual([row["model_id"] for row in result["results"]], ["small"])
+AssertionError: Lists differ: [] != ['small']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'small'
+
+- []
++ ['small']
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.066s
+
+FAILED (failures=1)

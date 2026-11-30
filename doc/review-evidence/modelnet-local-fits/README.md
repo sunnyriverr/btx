@@ -1,0 +1,5 @@
+# ModelNet local search with a storage limit
+
+At release-0.34.18 commit `12d49e6a57db4233223b1e1587ab4bb709ec5969`, the exact stock source CLI returned no rows for a one-result local search when the first model exceeded the remaining 60 bytes and the second model fit. The candidate returned the 50-byte model. Four controls passed on both: stricter caps, legacy JSON filters, plain and NETWORK search requests, and conservative handling when capacity is unavailable or an RPC reply still includes an oversized row. [Stock log](stock.log) · [Candidate log](candidate.log)
+
+The same Python unittest drove the CLI entry point on macOS arm64 for both runs. An in-process RPC fixture applied the documented helper filtering and page ordering. The pinned helper source applies the size limit before sorting and paging. The helper, network, inference, wallet and full product suite were outside the run. [Helper source](https://github.com/btxchain/btx/blob/12d49e6a57db4233223b1e1587ab4bb709ec5969/src/modelnet/search.cpp#L1310-L1373)
