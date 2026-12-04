@@ -1,0 +1,89 @@
+✔ Refresh updates activity in place and preserves the current form (5.144417ms)
+✔ Refresh updates readiness without replacing the open verifier form (0.660958ms)
+✔ a late activity read cannot replace the newest refresh result (0.529167ms)
+✔ late readiness cannot replace a subsequently selected form (0.593708ms)
+✔ Refresh on Markets still reads the current offers (0.392667ms)
+✔ Refresh still fetches the active swap list when readiness is busy (0.648792ms)
+✔ Markets still loads a known signed offer when a startup diagnostic is busy (5.275417ms)
+✖ wallet choices remain available after navigating while startup reads the wallet list (1.651375ms)
+✖ a single wallet is selected only while the original startup context is current (1.150917ms)
+✔ a wallet list received after disposal cannot update the old workspace (0.614042ms)
+✖ a wallet list received after connection change cannot update the old workspace (0.282834ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 8
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.328959
+
+✖ failing tests:
+
+test at tests/swapnet-refresh-navigation.test.mjs:161:1
+✖ wallet choices remain available after navigating while startup reads the wallet list (1.651375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '',
+  -   'first',
+  -   'second'
+    ]
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-operator-journeys-1205/wallet/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:171:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '' ],
+    expected: [ '', 'first', 'second' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/swapnet-refresh-navigation.test.mjs:189:1
+✖ a single wallet is selected only while the original startup context is current (1.150917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '',
+  -   'only'
+    ]
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-operator-journeys-1205/wallet/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:200:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '' ],
+    expected: [ '', 'only' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/swapnet-refresh-navigation.test.mjs:206:3
+✖ a wallet list received after connection change cannot update the old workspace (0.282834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'listwallets',
+  +   'getswapnetworkinfo',
+  +   'getswapreadiness',
+  +   'getswapmode',
+  +   'getswapauthinfo',
+  +   'listswappublicoffers'
+    ]
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-operator-journeys-1205/wallet/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:214:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'listwallets', 'getswapnetworkinfo', 'getswapreadiness', 'getswapmode', 'getswapauthinfo', 'listswappublicoffers' ],
+    expected: [ 'listwallets' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
