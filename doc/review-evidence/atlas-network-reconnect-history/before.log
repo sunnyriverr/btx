@@ -1,0 +1,46 @@
+✔ one rendered mempool point per delivered observation, including equal readings (11.481958ms)
+✔ the last sixty genuine observations survive unrelated redraws (13.6615ms)
+✖ native connection changes reset Network observations, while polls and navigation preserve them (56.777083ms)
+✔ trafficDelta subtracts canonical getnettotals counters (0.655208ms)
+✔ headerBars keeps at most twelve nonnegative header transaction counts (0.12675ms)
+✔ networkWarnings returns a trimmed node warning and nothing else (0.069791ms)
+✔ banDurationSeconds is setban bantime in seconds (0.237625ms)
+✔ banSubnet gives setban the peer address without its port (0.163708ms)
+✔ disconnectnode takes the address or the node id, never both by default (0.076666ms)
+✔ moneyPeers shows a safe startingheight and ignores synced_headers (0.13ms)
+✔ existing network readers stay exported (0.742375ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.678958
+
+✖ failing tests:
+
+test at tests/mempool-history.test.mjs:46:1
+✖ native connection changes reset Network observations, while polls and navigation preserve them (56.777083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      sampleSizes: [
+  +     '12 transactions',
+        '2 transactions'
+      ],
+  +   traffic: undefined
+  -   traffic: '0 B'
+    }
+  
+      at TestContext.<anonymous> (file:///Users/wildwood/Documents/Playground/work/btx-lanes/session-1/daily-atlas-release-recovery-1204/network/source/gui/atlas/tests/mempool-history.test.mjs:109:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { traffic: undefined, sampleSizes: [ '12 transactions', '2 transactions' ] },
+    expected: { traffic: '0 B', sampleSizes: [ '2 transactions' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
