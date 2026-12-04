@@ -1,0 +1,25 @@
+{"cookie_temporarily_absent": true, "config_fallback": true, "exit": 0, "responses": ["unauthorized", "disconnect", "unauthorized", "unauthorized"], "stdout": []}
+F.{"cookie_temporarily_absent": true, "config_fallback": false, "exit": 0, "responses": ["accepted", "disconnect", "unauthorized", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-4"]}
+.{"cookie_temporarily_absent": false, "config_fallback": false, "exit": 0, "responses": ["accepted", "disconnect", "accepted", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-3", "fixture-reply-4"]}
+.
+======================================================================
+FAIL: test_explicit_cookie_restarts_with_config_credentials_present (__main__.MiningRpcCookieRestartTest.test_explicit_cookie_restarts_with_config_credentials_present)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<comparison>/stock/test/util/mining_rpc_cookie_restart_test.py", line 100, in test_explicit_cookie_restarts_with_config_credentials_present
+    self.run_restart(missing_cookie=True, config_fallback=True)
+  File "<comparison>/stock/test/util/mining_rpc_cookie_restart_test.py", line 86, in run_restart
+    self.assertEqual(actual, ["accepted", "disconnect",
+AssertionError: Lists differ: ['unauthorized', 'disconnect', 'unauthorized', 'unauthorized'] != ['accepted', 'disconnect', 'unauthorized', 'accepted']
+
+First differing element 0:
+'unauthorized'
+'accepted'
+
+- ['unauthorized', 'disconnect', 'unauthorized', 'unauthorized']
++ ['accepted', 'disconnect', 'unauthorized', 'accepted']
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.623s
+
+FAILED (failures=1)
