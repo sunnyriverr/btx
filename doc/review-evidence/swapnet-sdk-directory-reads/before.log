@@ -1,0 +1,26 @@
+Python 3.11.14
+pytest 9.0.2
+..FF.                                                                    [100%]
+=================================== FAILURES ===================================
+_______________________ test_sdk_reads_market_directory ________________________
+tests/test_client_market_reads.py:56: in test_sdk_reads_market_directory
+    assert SwapNetClient(rpc).call('getswapdirectory') == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+swapnet/client.py:17: in call
+    require(method in PUBLIC_METHODS,'METHOD_NOT_FOUND','Not a SwapNet API method')
+swapnet/errors.py:11: in require
+    raise SwapError(code, message)
+E   swapnet.errors.SwapError: METHOD_NOT_FOUND: Not a SwapNet API method
+____________________ test_sdk_reads_filtered_pair_reference ____________________
+tests/test_client_market_reads.py:80: in test_sdk_reads_filtered_pair_reference
+    assert SwapNetClient(rpc).call('getswappairreference', params) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+swapnet/client.py:17: in call
+    require(method in PUBLIC_METHODS,'METHOD_NOT_FOUND','Not a SwapNet API method')
+swapnet/errors.py:11: in require
+    raise SwapError(code, message)
+E   swapnet.errors.SwapError: METHOD_NOT_FOUND: Not a SwapNet API method
+=========================== short test summary info ============================
+FAILED tests/test_client_market_reads.py::test_sdk_reads_market_directory - s...
+FAILED tests/test_client_market_reads.py::test_sdk_reads_filtered_pair_reference
+2 failed, 3 passed in 0.18s
