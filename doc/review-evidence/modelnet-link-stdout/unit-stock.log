@@ -1,0 +1,38 @@
+.FE.
+======================================================================
+ERROR: test_positional_dash_requests_stdout (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-operator-handoffs-20261204/model-stock/test/util/modelnet_cli_link_test.py", line 30, in test_positional_dash_requests_stdout
+    result, calls = self.invoke('-')
+  File "work/btx-lanes/session-2/daily-operator-handoffs-20261204/model-stock/test/util/modelnet_cli_link_test.py", line 26, in invoke
+    cli['main'](['--json', 'link', 'fixture', *args])
+  File "work/btx-lanes/session-2/daily-operator-handoffs-20261204/model-stock/contrib/modelnet/btx-model", line 2859, in main
+    COMMANDS[verb](sock, args)
+  File "work/btx-lanes/session-2/daily-operator-handoffs-20261204/model-stock/contrib/modelnet/btx-model", line 1674, in cmd_link
+    _die(f"link: unknown argument {a!r}", 2)
+  File "work/btx-lanes/session-2/daily-operator-handoffs-20261204/model-stock/contrib/modelnet/btx-model", line 280, in _die
+    raise SystemExit(code)
+SystemExit: 2
+
+======================================================================
+FAIL: test_out_dash_requests_stdout (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-operator-handoffs-20261204/model-stock/test/util/modelnet_cli_link_test.py", line 37, in test_out_dash_requests_stdout
+    self.assertEqual(calls, [('exportmodellink', [['fixture']])])
+AssertionError: Lists differ: [('exportmodellink', [['fixture', '-'], ['fixture']])] != [('exportmodellink', [['fixture']])]
+
+First differing element 0:
+('exportmodellink', [['fixture', '-'], ['fixture']])
+('exportmodellink', [['fixture']])
+
+- [('exportmodellink', [['fixture', '-'], ['fixture']])]
+?                       ------------------
+
++ [('exportmodellink', [['fixture']])]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.054s
+
+FAILED (failures=1, errors=1)
