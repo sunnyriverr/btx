@@ -1,0 +1,23 @@
+...F...
+======================================================================
+FAIL: test_main_resolves_snapshot_path_before_dump (__main__.GenerateAssumeutxoTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/cross/stock/test/util/generate_assumeutxo_test.py", line 55, in test_main_resolves_snapshot_path_before_dump
+    self.module.main(["--snapshot", "stage/snapshot.dat", "--snapshot-type", "latest"]),
+  File "<checkout>/cross/stock/contrib/devtools/generate_assumeutxo.py", line 250, in main
+    dump_result = run_dumptxoutset(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "<checkout>/cross/stock/test/util/generate_assumeutxo_test.py", line 43, in dump
+    self.assertEqual(kwargs["snapshot_path"], output)
+AssertionError: PosixPath('stage/snapshot.dat') != PosixPath('<temporary path>')
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.018s
+
+FAILED (failures=1)
