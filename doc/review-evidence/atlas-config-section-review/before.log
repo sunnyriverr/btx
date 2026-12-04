@@ -1,0 +1,60 @@
+✔ Settings identifies node RPC help and shows the plain index after a failed read (4.331542ms)
+✖ changing config section reviews only the values and digest from the selected section (4.098458ms)
+✖ a late response for another selected config section cannot replace current inputs (1.2635ms)
+✔ the Global config path supplies its original digest and exact changed values (1.4035ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.361042
+
+✖ failing tests:
+
+test at tests/settings-help.test.mjs:94:1
+✖ changing config section reviews only the values and digest from the selected section (4.098458ms)
+  AssertionError [ERR_ASSERTION]: selecting regtest must never submit the old Global snapshot
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'apply',
+  +     edit: {
+  +       expected_hash: 'global-hash',
+  +       section: '',
+  +       values: {
+  +         dbcache: '333'
+  +       }
+  +     },
+  +     section: ''
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/wildwood/Documents/Playground/work/btx-lanes/session-1/daily-atlas-release-recovery-1204/settings/source/gui/atlas/tests/settings-help.test.mjs:104:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { action: 'apply', section: '', edit: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests/settings-help.test.mjs:119:1
+✖ a late response for another selected config section cannot replace current inputs (1.2635ms)
+  AssertionError [ERR_ASSERTION]: the selected file was read for regtest
+      at resolve (file:///Users/wildwood/Documents/Playground/work/btx-lanes/session-1/daily-atlas-release-recovery-1204/settings/source/gui/atlas/tests/settings-help.test.mjs:86:12)
+      at TestContext.<anonymous> (file:///Users/wildwood/Documents/Playground/work/btx-lanes/session-1/daily-atlas-release-recovery-1204/settings/source/gui/atlas/tests/settings-help.test.mjs:124:9)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
