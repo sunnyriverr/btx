@@ -1,0 +1,13 @@
+Python 3.11.14, fixture tree stock, matching production import swapnet/market_receipts.py
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_reobserve_same_receipt_across_verifier_outage ______________
+tests/test_market_receipt_reobservation.py:28: in test_reobserve_same_receipt_across_verifier_outage
+    assert validator.is_valid(request), 'The signed receipt exported by the application must pass the request schema'
+E   AssertionError: The signed receipt exported by the application must pass the request schema
+E   assert False
+E    +  where False = is_valid({'receipt': {'assurance': 'signed account; reobserve with independent chain clients', 'body': {'agreement': {'initiato...09cf43c1e338f313dc10c8bd5474f5090b533ef76c9e26fc9edcf9ea0194a912a088bfe688552e30ec702a219249fb77e350396da66b3e88ca00'}})
+E    +    where is_valid = Draft202012Validator(schema={'$id': 'urn:btx:swap...fyswapreceipt', '$schema': 'https://json...020-12/schema', 'additionalProperties': False, 'properties': {'receipt': {'type': 'string'}}, ...}, format_checker=None).is_valid
+=========================== short test summary info ============================
+FAILED tests/test_market_receipt_reobservation.py::test_reobserve_same_receipt_across_verifier_outage
+1 failed in 0.54s
