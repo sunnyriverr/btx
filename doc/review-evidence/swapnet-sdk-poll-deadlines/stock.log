@@ -1,0 +1,84 @@
+test_quote_no_sleep_after_slow_poll (test_client_poll_deadlines.ClientPollDeadlines.test_quote_no_sleep_after_slow_poll) ... FAIL
+test_quote_normal_interval_and_sorted_results (test_client_poll_deadlines.ClientPollDeadlines.test_quote_normal_interval_and_sorted_results) ... ok
+test_quote_remaining_budget (test_client_poll_deadlines.ClientPollDeadlines.test_quote_remaining_budget) ... FAIL
+test_ready_state_returns_without_delay (test_client_poll_deadlines.ClientPollDeadlines.test_ready_state_returns_without_delay) ... ok
+test_wait_no_sleep_after_slow_poll (test_client_poll_deadlines.ClientPollDeadlines.test_wait_no_sleep_after_slow_poll) ... FAIL
+test_wait_normal_interval_and_terminal_result (test_client_poll_deadlines.ClientPollDeadlines.test_wait_normal_interval_and_terminal_result) ... ok
+test_wait_remaining_budget (test_client_poll_deadlines.ClientPollDeadlines.test_wait_remaining_budget) ... FAIL
+
+======================================================================
+FAIL: test_quote_no_sleep_after_slow_poll (test_client_poll_deadlines.ClientPollDeadlines.test_quote_no_sleep_after_slow_poll)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/poll/stock/contrib/swapnet/tests/test_client_poll_deadlines.py", line 40, in test_quote_no_sleep_after_slow_poll
+    self.assert_pending_timeout('quote', 0.5, [])
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/poll/stock/contrib/swapnet/tests/test_client_poll_deadlines.py", line 56, in assert_pending_timeout
+    self.assertEqual(self.clock.sleeps, expected_sleeps)
+AssertionError: Lists differ: [1] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+1
+
+- [1]
+?  -
+
++ []
+
+======================================================================
+FAIL: test_quote_remaining_budget (test_client_poll_deadlines.ClientPollDeadlines.test_quote_remaining_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/poll/stock/contrib/swapnet/tests/test_client_poll_deadlines.py", line 34, in test_quote_remaining_budget
+    self.assert_pending_timeout('quote', 0.125, [0.125])
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/poll/stock/contrib/swapnet/tests/test_client_poll_deadlines.py", line 56, in assert_pending_timeout
+    self.assertEqual(self.clock.sleeps, expected_sleeps)
+AssertionError: Lists differ: [1] != [0.125]
+
+First differing element 0:
+1
+0.125
+
+- [1]
++ [0.125]
+
+======================================================================
+FAIL: test_wait_no_sleep_after_slow_poll (test_client_poll_deadlines.ClientPollDeadlines.test_wait_no_sleep_after_slow_poll)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/poll/stock/contrib/swapnet/tests/test_client_poll_deadlines.py", line 37, in test_wait_no_sleep_after_slow_poll
+    self.assert_pending_timeout('wait', 0.5, [])
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/poll/stock/contrib/swapnet/tests/test_client_poll_deadlines.py", line 56, in assert_pending_timeout
+    self.assertEqual(self.clock.sleeps, expected_sleeps)
+AssertionError: Lists differ: [2] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+2
+
+- [2]
+?  -
+
++ []
+
+======================================================================
+FAIL: test_wait_remaining_budget (test_client_poll_deadlines.ClientPollDeadlines.test_wait_remaining_budget)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/poll/stock/contrib/swapnet/tests/test_client_poll_deadlines.py", line 31, in test_wait_remaining_budget
+    self.assert_pending_timeout('wait', 0.125, [0.125])
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/poll/stock/contrib/swapnet/tests/test_client_poll_deadlines.py", line 56, in assert_pending_timeout
+    self.assertEqual(self.clock.sleeps, expected_sleeps)
+AssertionError: Lists differ: [2] != [0.125]
+
+First differing element 0:
+2
+0.125
+
+- [2]
++ [0.125]
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=4)
