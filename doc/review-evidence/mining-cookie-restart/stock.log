@@ -1,0 +1,54 @@
+{"cookie_temporarily_absent": true, "exit": 1, "responses": ["accepted", "disconnect"], "stdout": ["fixture-reply-1"]}
+F{"cookie_temporarily_absent": false, "exit": 0, "responses": ["accepted", "disconnect", "accepted", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-3", "fixture-reply-4"]}
+.
+======================================================================
+FAIL: test_recovers_from_cookie_gap (__main__.MiningRpcCookieRestartTest.test_recovers_from_cookie_gap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/stock/test/util/mining_rpc_cookie_restart_test.py", line 90, in test_recovers_from_cookie_gap
+    self.run_restart(missing_cookie=True)
+  File "<checkout>/stock/test/util/mining_rpc_cookie_restart_test.py", line 80, in run_restart
+    self.assertEqual(proc.returncode, 0, proc.stderr.replace(work, "<temporary>"))
+AssertionError: 1 != 0 : [2026-12-04T13:37:11+1000] started pid=85766 addr=fixture-only rpc=127.0.0.1:54376 interval=0.0s auth=cookie require_backend=none
+[2026-12-04T13:37:11+1000] rpc transport error (1): Remote end closed connection without response, reconnecting
+Traceback (most recent call last):
+  File "<checkout>/stock/contrib/mining/live-mining-loop.py", line 421, in main
+    resp_status, data, payload = rpc_post(
+                                 ^^^^^^^^^
+  File "<checkout>/stock/contrib/mining/live-mining-loop.py", line 303, in rpc_post
+    resp = conn.getresponse()
+           ^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/http/client.py", line 1395, in getresponse
+    response.begin()
+  File "<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/http/client.py", line 325, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/http/client.py", line 294, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<checkout>/stock/contrib/mining/live-mining-loop.py", line 475, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ^^^^^^^^^^^^^^^^^^
+  File "<checkout>/stock/contrib/mining/live-mining-loop.py", line 466, in main
+    auth = rpc.auth_header()
+           ^^^^^^^^^^^^^^^^^
+  File "<checkout>/stock/contrib/mining/live-mining-loop.py", line 114, in auth_header
+    token = self.cookie_path.read_text().strip()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temporary>/custom.cookie'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.072s
+
+FAILED (failures=1)
