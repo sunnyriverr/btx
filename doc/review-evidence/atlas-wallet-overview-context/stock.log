@@ -1,0 +1,78 @@
+✔ wallet history displays and exports the most recently selected page (15.80725ms)
+✖ changing wallet clears the previous balance even while the new wallet read fails (13.174375ms)
+✖ a delayed Overview cannot replace a newer balance after switching away and back (2.170125ms)
+✖ an abandoned Overview success or error cannot add panels to Receive (1.395292ms)
+✔ a current balance remains visible when the same wallet changes tabs (1.051916ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.637667
+
+✖ failing tests:
+
+test at baseline/gui/atlas/tests/wallet-overview-navigation.test.mjs:50:1
+✖ changing wallet clears the previous balance even while the new wallet read fails (13.174375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   failureShowsAlpha: true,
+  +   pendingShowsAlpha: true
+  -   failureShowsAlpha: false,
+  -   pendingShowsAlpha: false
+    }
+  
+      at TestContext.<anonymous> (file://baseline/gui/atlas/tests/wallet-overview-navigation.test.mjs:69:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { pendingShowsAlpha: true, failureShowsAlpha: true },
+    expected: { pendingShowsAlpha: false, failureShowsAlpha: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at baseline/gui/atlas/tests/wallet-overview-navigation.test.mjs:74:1
+✖ a delayed Overview cannot replace a newer balance after switching away and back (2.170125ms)
+  AssertionError [ERR_ASSERTION]: the latest Overview balance stays visible
+      at TestContext.<anonymous> (file://baseline/gui/atlas/tests/wallet-overview-navigation.test.mjs:86:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at baseline/gui/atlas/tests/wallet-overview-navigation.test.mjs:92:1
+✖ an abandoned Overview success or error cannot add panels to Receive (1.395292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   lateBalanceRendered: true,
+  +   lateErrorRendered: true,
+  +   lateOverviewRendered: true,
+  -   lateBalanceRendered: false,
+  -   lateErrorRendered: false,
+  -   lateOverviewRendered: false,
+      receiveStillVisible: true
+    }
+  
+      at TestContext.<anonymous> (file://baseline/gui/atlas/tests/wallet-overview-navigation.test.mjs:107:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { receiveStillVisible: true, lateBalanceRendered: true, lateOverviewRendered: true, lateErrorRendered: true },
+    expected: { receiveStillVisible: true, lateBalanceRendered: false, lateOverviewRendered: false, lateErrorRendered: false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
