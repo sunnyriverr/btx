@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.0.2, pluggy-1.7.0 -- work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/cursor/venv/bin/python
+rootdir: work/btx-lanes/session-2/daily-swapnet-operator-journeys-1205/alias/stock/contrib/swapnet
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[btc-path-alias] FAILED [  5%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[btc-explicit-core] PASSED [ 11%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[btc-missing-core] PASSED [ 17%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[ltc-path-alias] PASSED [ 23%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[eth-path-alias] PASSED [ 29%]
+contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[bsc-path-alias] PASSED [ 35%]
+contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[btc] PASSED [ 41%]
+contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[ltc] PASSED [ 47%]
+contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[bsc] PASSED [ 52%]
+contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[eth] PASSED [ 58%]
+contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[btc] PASSED [ 64%]
+contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[ltc] PASSED [ 70%]
+contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[bsc] PASSED [ 76%]
+contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[eth] PASSED [ 82%]
+contrib/swapnet/tests/test_qualification_lab.py::test_an_evm_funder_budget_exceeds_its_refund_cap[bsc] PASSED [ 88%]
+contrib/swapnet/tests/test_qualification_lab.py::test_an_evm_funder_budget_exceeds_its_refund_cap[eth] PASSED [ 94%]
+contrib/swapnet/tests/test_qualification_lab.py::test_ports_are_distinct_and_follow_the_base PASSED [100%]
+
+=================================== FAILURES ===================================
+_____ test_btc_lab_distinguishes_btx_alias_before_startup[btc-path-alias] ______
+contrib/swapnet/tests/test_qualification_lab.py:57: in test_btc_lab_distinguishes_btx_alias_before_startup
+    LAB['main'](args)
+contrib/swapnet/qualification/lab.py:314: in main
+    return up(args)
+           ^^^^^^^^
+contrib/swapnet/qualification/lab.py:200: in up
+    a,b,aa=start_btx(args,d,p);btx_genesis=a.call('getblockhash',[0])
+           ^^^^^^^^^^^^^^^^^^^
+contrib/swapnet/qualification/lab.py:113: in start_btx
+    (d/n).mkdir(parents=True,exist_ok=True);run(btxd_argv(args.btxd,d/n,rpc,p2p,peer))
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+contrib/swapnet/tests/test_qualification_lab.py:52: in record_launch
+    raise RuntimeError('reached first BTX launch')
+E   RuntimeError: reached first BTX launch
+=========================== short test summary info ============================
+FAILED contrib/swapnet/tests/test_qualification_lab.py::test_btc_lab_distinguishes_btx_alias_before_startup[btc-path-alias]
+========================= 1 failed, 16 passed in 0.10s =========================
