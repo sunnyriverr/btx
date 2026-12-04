@@ -1,0 +1,79 @@
+✖ an ordinary wallet switch does not reuse the first wallet’s selected coin (40.28875ms)
+✔ explicit coin selection reaches the same wallet’s composer (2.414708ms)
+✖ a fresh connection does not reuse selection from a different connection with the same wallet name (1.355125ms)
+✖ a late coin list cannot add the previous wallet’s controls to the new wallet (1.306292ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.295084
+
+✖ failing tests:
+
+test at work/btx-lanes/session-2/daily-operator-handoffs-20261204/atlas-stock/gui/atlas/tests/wallet-coin-selection-navigation.test.mjs:69:1
+✖ an ordinary wallet switch does not reuse the first wallet’s selected coin (40.28875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     txid: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +     vout: 1
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-operator-handoffs-20261204/atlas-stock/gui/atlas/tests/wallet-coin-selection-navigation.test.mjs:77:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { txid: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', vout: 1 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/daily-operator-handoffs-20261204/atlas-stock/gui/atlas/tests/wallet-coin-selection-navigation.test.mjs:92:1
+✖ a fresh connection does not reuse selection from a different connection with the same wallet name (1.355125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     txid: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +     vout: 1
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-operator-handoffs-20261204/atlas-stock/gui/atlas/tests/wallet-coin-selection-navigation.test.mjs:100:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { txid: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', vout: 1 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/daily-operator-handoffs-20261204/atlas-stock/gui/atlas/tests/wallet-coin-selection-navigation.test.mjs:103:1
+✖ a late coin list cannot add the previous wallet’s controls to the new wallet (1.306292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-operator-handoffs-20261204/atlas-stock/gui/atlas/tests/wallet-coin-selection-navigation.test.mjs:115:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
