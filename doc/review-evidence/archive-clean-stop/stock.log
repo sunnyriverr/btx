@@ -1,0 +1,26 @@
+test_rpc_silence_while_daemon_is_alive_fails (__main__.StartScriptTest) ... FAIL
+test_waits_for_daemon_after_rpc_stops_answering (__main__.StartScriptTest) ... FAIL
+
+======================================================================
+FAIL: test_rpc_silence_while_daemon_is_alive_fails (__main__.StartScriptTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign>/stock/test/util/verify_archive_clean_start_test.py", line 190, in test_rpc_silence_while_daemon_is_alive_fails
+    self.assertEqual(result.returncode, 25, result.stdout + result.stderr)
+AssertionError: 0 != 25 : gate-ok
+
+
+======================================================================
+FAIL: test_waits_for_daemon_after_rpc_stops_answering (__main__.StartScriptTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign>/stock/test/util/verify_archive_clean_start_test.py", line 195, in test_waits_for_daemon_after_rpc_stops_answering
+    result = self.run_silent_rpc_stop(finishes=True)
+  File "<campaign>/stock/test/util/verify_archive_clean_start_test.py", line 181, in run_silent_rpc_stop
+    self.assertTrue(finished.exists(), "gate returned before shutdown finished")
+AssertionError: False is not true : gate returned before shutdown finished
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.448s
+
+FAILED (failures=2)
