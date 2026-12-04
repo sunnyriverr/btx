@@ -1,0 +1,28 @@
+......F.................
+======================================================================
+FAIL: test_main_anchors_a_relative_datadir_for_daemon_and_rpc (__main__.BTXFaststartTest.test_main_anchors_a_relative_datadir_for_daemon_and_rpc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<comparison>/stock/test/util/btx_faststart_test.py", line 611, in test_main_anchors_a_relative_datadir_for_daemon_and_rpc
+    self.assertEqual(probe.call_args.args[0], [*cli, "getblockcount"])
+AssertionError: Lists differ: ['btx-cli', '-datadir=node', '-conf=node/faststart/faststart.co[57 chars]unt'] != ['btx-cli', '-datadir=<temporary>[195 chars]unt']
+
+First differing element 1:
+'-datadir=node'
+'-datadir=<temporary>[28 chars]node'
+
+  ['btx-cli',
+-  '-datadir=node',
+-  '-conf=node/faststart/faststart.conf',
++  '-datadir=<temporary>/node',
++  '-conf=<temporary>/node/faststart/faststart.conf',
+   '-chain=regtest',
+   '-rpcclienttimeout=0',
+   'getblockcount']
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.086s
+
+FAILED (failures=1)
+waiting for snapshot anchor header: headers=299/299
+waiting for snapshot anchor header: headers=42/299
