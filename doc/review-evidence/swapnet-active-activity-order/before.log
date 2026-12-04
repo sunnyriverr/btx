@@ -1,0 +1,15 @@
+Python 3.11.14
+pytest 9.0.2
+Activity count=100, active in returned results=0
+F.
+=================================== FAILURES ===================================
+___________ test_active_swap_is_visible_among_full_activity_history ____________
+tests/test_swap_activity_order.py:45: in test_active_swap_is_visible_among_full_activity_history
+    assert result == [active_earlier, active_later] + terminal[:98]
+E   AssertionError: assert ['00000000000...0000005', ...] == ['00000000000...0000003', ...]
+E     
+E     At index 0 diff: '0000000000000000000000000000000000000000000000000000000000000000' != '00000000000000000000000000000000000000000000000000000000000000c8'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_swap_activity_order.py::test_active_swap_is_visible_among_full_activity_history
+1 failed, 1 passed in 0.09s
