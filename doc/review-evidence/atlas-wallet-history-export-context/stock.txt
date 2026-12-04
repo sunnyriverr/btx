@@ -1,0 +1,124 @@
+✔ an ordinary wallet switch does not reuse the first wallet’s selected coin (45.290125ms)
+✔ explicit coin selection reaches the same wallet’s composer (2.315333ms)
+✔ a fresh connection does not reuse selection from a different connection with the same wallet name (2.498916ms)
+✔ a late coin list cannot add the previous wallet’s controls to the new wallet (1.3355ms)
+✔ wallet history displays and exports the most recently selected page (52.507125ms)
+✖ switching wallets stops an unfinished full-history export (6.217875ms)
+✖ a full-history export stops on a connection change (5.394875ms)
+✖ a new native response epoch stops an export before the bridge reports the change (4.250667ms)
+✔ an uninterrupted full-history export includes both pages from the selected wallet (4.240125ms)
+✔ changing wallet clears the previous balance even while the new wallet read fails (43.933583ms)
+✔ a delayed Overview cannot replace a newer balance after switching away and back (2.008333ms)
+✔ an abandoned Overview success or error cannot add panels to Receive (2.115375ms)
+✔ a current balance remains visible when the same wallet changes tabs (1.310542ms)
+✔ createwallet draft keeps the eight-argument order (1.623917ms)
+✔ external signer requires disabled private keys and descriptors (0.287083ms)
+✔ createwallet draft refuses a passphrase whose repeat differs (0.10975ms)
+✔ two coins of 0.5 and 0.25 sum exactly (1.011ms)
+✔ receiving address args pass a known type and reject anything else (0.191333ms)
+✔ history walk is a fixed page and the caller owns the cap (0.448917ms)
+✔ history actions allow bump and abandon only for an unconfirmed send (0.119709ms)
+✔ coin tree groups labels and addresses without dropping coins (24.030167ms)
+✔ psbt text is within limit only for a string of at most one million characters (0.093209ms)
+✔ address facts for a valid address this wallet reports as mine (0.210625ms)
+✔ address facts warn when the node does not consider the address valid (0.130166ms)
+✔ address facts warn when the wallet does not report the address as mine (0.079125ms)
+✔ address facts reject a non-object without throwing (0.106583ms)
+✔ address facts ignore a scriptPubKey object and every other key (0.065458ms)
+✔ wallet facts include a non-negative transaction count (0.75125ms)
+✔ wallet facts include descriptors only as yes or no (0.051416ms)
+✔ wallet facts say the wallet is locked when unlock expiry is zero (0.073708ms)
+✔ wallet facts report an unlock expiry for a positive safe integer (0.095625ms)
+✔ wallet facts return an empty list for a non-object (0.087834ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 29
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.328625
+
+✖ failing tests:
+
+test at stock/gui/atlas/tests/wallet-history-navigation.test.mjs:113:1
+✖ switching wallets stops an unfinished full-history export (6.217875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   files: [
+  +     {
+  +       alpha: true,
+  +       beta: true,
+  +       name: 'wallet-history.csv'
+  +     }
+  +   ],
+  -   files: [],
+      reads: [
+        'alpha:0',
+        'alpha:0',
+        'beta:0',
+  +     'beta:100'
+      ]
+    }
+  
+      at TestContext.<anonymous> (stock/gui/atlas/tests/wallet-history-navigation.test.mjs:125:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { reads: [ 'alpha:0', 'alpha:0', 'beta:0', 'beta:100' ], files: [ [Object] ] },
+    expected: { reads: [ 'alpha:0', 'alpha:0', 'beta:0' ], files: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at stock/gui/atlas/tests/wallet-history-navigation.test.mjs:135:1
+✖ a full-history export stops on a connection change (5.394875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   files: [
+  +     'wallet-history.csv'
+  +   ],
+  -   files: [],
+      reads: [
+        'alpha:0',
+        'alpha:0',
+  +     'alpha:100'
+      ]
+    }
+  
+      at TestContext.<anonymous> (stock/gui/atlas/tests/wallet-history-navigation.test.mjs:145:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { reads: [ 'alpha:0', 'alpha:0', 'alpha:100' ], files: [ 'wallet-history.csv' ] },
+    expected: { reads: [ 'alpha:0', 'alpha:0' ], files: [] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at stock/gui/atlas/tests/wallet-history-navigation.test.mjs:151:1
+✖ a new native response epoch stops an export before the bridge reports the change (4.250667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'wallet-history.csv'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (stock/gui/atlas/tests/wallet-history-navigation.test.mjs:163:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'wallet-history.csv' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
