@@ -1,0 +1,20 @@
+F.F..........                                                            [100%]
+=================================== FAILURES ===================================
+_ MarketCLICompletionTest.test_invalid_rpc_port_is_refused_before_any_cli_launch _
+tests/test_daily_market_cli.py:94: in test_invalid_rpc_port_is_refused_before_any_cli_launch
+    self.assertIn("rpcport", err.getvalue())
+E   AssertionError: 'rpcport' not found in "usage: btx_market.py [-h] [--cli CLI] [--datadir DATADIR] [--wallet WALLET]\n                     [--regtest] [--request REQUEST] [--output OUTPUT]\n                     {status,mode,offers,request-public,quotes,preview,confirm,maker-policy,publish,withdraw,invite-create,invite-inspect,invite-connect,receipt-export,receipt-verify,bitcoin-setup,asset-policy,recovery-export,swaps,refund,resume,cancel}\nbtx_market.py: error: argument command: invalid choice: '0' (choose from 'status', 'mode', 'offers', 'request-public', 'quotes', 'preview', 'confirm', 'maker-policy', 'publish', 'withdraw', 'invite-create', 'invite-inspect', 'invite-connect', 'receipt-export', 'receipt-verify', 'bitcoin-setup', 'asset-policy', 'recovery-export', 'swaps', 'refund', 'resume', 'cancel')\n"
+______ MarketCLICompletionTest.test_status_uses_explicit_native_rpc_port _______
+tests/test_daily_market_cli.py:77: in test_status_uses_explicit_native_rpc_port
+    self.assertEqual((exit_status.exception.code, err.getvalue()), (0, ""))
+E   AssertionError: Tuples differ: (2, "usage: btx_market.py [-h] [--cli CLI][735 chars])\n") != (0, '')
+E   
+E   First differing element 0:
+E   2
+E   0
+E   
+E   Diff is 852 characters long. Set self.maxDiff to None to see it.
+=========================== short test summary info ============================
+FAILED tests/test_daily_market_cli.py::MarketCLICompletionTest::test_invalid_rpc_port_is_refused_before_any_cli_launch
+FAILED tests/test_daily_market_cli.py::MarketCLICompletionTest::test_status_uses_explicit_native_rpc_port
+2 failed, 11 passed in 2.16s
