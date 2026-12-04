@@ -1,0 +1,55 @@
+test_main_packages_collects_smokes_and_publishes (__main__.CutLocalReleaseTest) ... ok
+test_parse_platform_spec_rejects_invalid_shape (__main__.CutLocalReleaseTest) ... ok
+test_resolve_platform_specs_rejects_duplicate_platforms (__main__.CutLocalReleaseTest) ... ok
+test_failed_writer_leaves_final_archive_unchanged (__main__.PackageOutputRetryTest) ... test_healthy_same_path_retry_writes_real_archive_and_report (__main__.PackageOutputRetryTest) ... ok
+
+======================================================================
+FAIL: test_failed_writer_leaves_final_archive_unchanged (__main__.PackageOutputRetryTest) (platform='linux-x86_64', existing=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/util/cut_local_release_test.py", line 123, in test_failed_writer_leaves_final_archive_unchanged
+    self.assertEqual(sorted(item.name for item in output_dir.iterdir()), expected_names)
+AssertionError: Lists differ: ['btx-0.34.18-x86_64-linux-gnu.tar.gz'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'btx-0.34.18-x86_64-linux-gnu.tar.gz'
+
+- ['btx-0.34.18-x86_64-linux-gnu.tar.gz']
++ []
+
+======================================================================
+FAIL: test_failed_writer_leaves_final_archive_unchanged (__main__.PackageOutputRetryTest) (platform='linux-x86_64', existing=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/util/cut_local_release_test.py", line 125, in test_failed_writer_leaves_final_archive_unchanged
+    self.assertEqual(path.read_bytes(), original_bytes)
+AssertionError: b'\x1[26 chars]2\xffK*\xa9\xd05\xd036\xd13\xb4\xd0g\xa0\x110\[288 chars]\x00' != b'\x1[26 chars]2\xff\xed\xd5M\x0e\x820\x14F\xd1.\x85\r\x08\xb[510 chars]\x00'
+
+======================================================================
+FAIL: test_failed_writer_leaves_final_archive_unchanged (__main__.PackageOutputRetryTest) (platform='windows-x86_64', existing=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/util/cut_local_release_test.py", line 123, in test_failed_writer_leaves_final_archive_unchanged
+    self.assertEqual(sorted(item.name for item in output_dir.iterdir()), expected_names)
+AssertionError: Lists differ: ['btx-0.34.18-x86_64-w64-mingw32.zip'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'btx-0.34.18-x86_64-w64-mingw32.zip'
+
+- ['btx-0.34.18-x86_64-w64-mingw32.zip']
++ []
+
+======================================================================
+FAIL: test_failed_writer_leaves_final_archive_unchanged (__main__.PackageOutputRetryTest) (platform='windows-x86_64', existing=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test/util/cut_local_release_test.py", line 125, in test_failed_writer_leaves_final_archive_unchanged
+    self.assertEqual(path.read_bytes(), original_bytes)
+AssertionError: b'PK\[158 chars]PK\x01\x02\x14\x03\x14\x00\x00\x00\x08\x00\x00[220 chars]\x00' != b'PK\[158 chars]PK\x03\x04\x14\x00\x00\x00\x08\x00\x00\x00!\x0[610 chars]\x00'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.040s
+
+FAILED (failures=4)
