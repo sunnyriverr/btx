@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "case": "two-way-inventory",
+  "stage": "two-way maker inventory and restore verified",
+  "versions": {
+    "buyer-btx": "/BTX:0.34.18/",
+    "maker-btx": "/BTX:0.34.18/",
+    "buyer-btc": "/Satoshi:30.4.0/",
+    "maker-btc": "/Satoshi:30.4.0/"
+  },
+  "before_atoms": {
+    "buyer-btx": 6000000000,
+    "maker-btx": 0,
+    "buyer-btc": 0,
+    "maker-btc": 15000000000
+  },
+  "depleted_offer": {
+    "spendable_btx_atoms": 0,
+    "refusal": "maker-btx.publishswapoffer: {'code': -1, 'message': 'INSUFFICIENT_LIQUIDITY: Public capacity exceeds verified local inventory'}"
+  },
+  "reverse_preview_with_zero_btx": {
+    "sell_atoms": "40000000",
+    "buy_atoms": "20000000",
+    "funds_reserved": false,
+    "requires_confirmation": true
+  },
+  "topup": {
+    "txid": "76e4c87dcca8d201cacff691cac67eeaf3b18b73acbf700e440a29d46d6da6e2",
+    "confirmations": 6,
+    "spendable_btx_atoms": 100000000
+  },
+  "forward_automatically_advertised_at_confirmation": false,
+  "under_confirmed_offer": {
+    "confirmations": 6,
+    "refusal": "maker-btx.publishswapoffer: {'code': -1, 'message': 'INSUFFICIENT_LIQUIDITY: Public capacity exceeds verified local inventory'}"
+  },
+  "eligible_topup": {
+    "txid": "76e4c87dcca8d201cacff691cac67eeaf3b18b73acbf700e440a29d46d6da6e2",
+    "confirmations": 20,
+    "eligible_btx_atoms": 100000000
+  },
+  "forward_preview_after_btx_topup": {
+    "sell_atoms": "20000000",
+    "buy_atoms": "40000000",
+    "funds_reserved": false,
+    "requires_confirmation": true
+  },
+  "same_market_and_mandate": true,
+  "maker_mode": "maker",
+  "swap_counts": {
+    "buyer-btx": 0,
+    "maker-btx": 0
+  },
+  "transfer_only_wallet_deltas": {
+    "buyer-btx": 0,
+    "maker-btx": 0,
+    "buyer-btc": 0,
+    "maker-btc": 0
+  },
+  "cleanup_errors": [],
+  "process_exit_codes": {
+    "buyer-btx": 0,
+    "maker-btx": 0,
+    "buyer-btc": 0,
+    "maker-btc": 0
+  }
+}
