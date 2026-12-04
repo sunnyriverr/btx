@@ -1,0 +1,37 @@
+..E....F....E.
+======================================================================
+ERROR: test_inserting_between_heights_keeps_following_comment_with_its_entry (__main__.ApplyAssumeutxoReportTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/cross/stock/test/util/apply_assumeutxo_report_test.py", line 146, in test_inserting_between_heights_keeps_following_comment_with_its_entry
+    source = self.module.replace_assumeutxo_block(source, "main", first, replace_existing=False)
+  File "<checkout>/cross/stock/scripts/apply_assumeutxo_report.py", line 345, in replace_assumeutxo_block
+    existing_entries = parse_existing_assumeutxo_entries(existing_assignment, chain)
+  File "<checkout>/cross/stock/scripts/apply_assumeutxo_report.py", line 272, in parse_existing_assumeutxo_entries
+    raise AssumeutxoApplyError("unable to parse existing m_assumeutxo_data entries")
+apply_assumeutxo_report.AssumeutxoApplyError: unable to parse existing m_assumeutxo_data entries
+
+======================================================================
+ERROR: test_retains_wrapped_pin_and_preserves_existing_source (__main__.ApplyAssumeutxoReportTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/cross/stock/test/util/apply_assumeutxo_report_test.py", line 130, in test_retains_wrapped_pin_and_preserves_existing_source
+    updated = self.module.replace_assumeutxo_block(wrapped, "main", snapshot, replace_existing=False)
+  File "<checkout>/cross/stock/scripts/apply_assumeutxo_report.py", line 345, in replace_assumeutxo_block
+    existing_entries = parse_existing_assumeutxo_entries(existing_assignment, chain)
+  File "<checkout>/cross/stock/scripts/apply_assumeutxo_report.py", line 272, in parse_existing_assumeutxo_entries
+    raise AssumeutxoApplyError("unable to parse existing m_assumeutxo_data entries")
+apply_assumeutxo_report.AssumeutxoApplyError: unable to parse existing m_assumeutxo_data entries
+
+======================================================================
+FAIL: test_refuses_to_skip_an_unrecognized_entry_when_another_matches (__main__.ApplyAssumeutxoReportTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/cross/stock/test/util/apply_assumeutxo_report_test.py", line 165, in test_refuses_to_skip_an_unrecognized_entry_when_another_matches
+    self.module.replace_assumeutxo_block(
+AssertionError: AssumeutxoApplyError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.054s
+
+FAILED (failures=1, errors=2)
