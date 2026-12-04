@@ -1,0 +1,54 @@
+✔ Refresh updates activity in place and preserves the current form (3.970208ms)
+✔ Refresh updates readiness without replacing the open verifier form (0.93075ms)
+✔ a late activity read cannot replace the newest refresh result (0.834458ms)
+✔ late readiness cannot replace a subsequently selected form (0.675208ms)
+✔ Refresh on Markets still reads the current offers (0.457916ms)
+✖ Refresh still fetches the active swap list when readiness is busy (1.149ms)
+✖ Markets still loads a known signed offer when a startup diagnostic is busy (1.054ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.984042
+
+✖ failing tests:
+
+test at tests/swapnet-refresh-navigation.test.mjs:124:1
+✖ Refresh still fetches the active swap list when readiness is busy (1.149ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /complete · sample-swap/. Input:
+  
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshNative readiness is temporarily busy.Swaps and recoveryPausing new activity does not revoke already authorized swaps. They may still complete reserved funding, claims, or refunds. Keep both verifiers available.committed · sample-swapExact source result{\n' +
+    '  "swap_id": "sample-swap",\n' +
+    '  "stage": "committed"\n' +
+    '}resumeswaprefundswapcancelswapexportswapreceiptRecovery export passphraseConfirm recovery passphraseReview encrypted recovery exportBack up the native BTX wallet separately. The recovery bundle must not be restored while its original owner is still active.'
+  
+      at TestContext.<anonymous> (gui/atlas/tests/swapnet-refresh-navigation.test.mjs:140:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshNative readiness is temporarily busy.Swaps and recoveryPausing new activity does not revoke already authorized swaps. They may still complete reserved funding, claims, or refunds. Keep both verifiers available.committed · sample-swapExact source result{\n  "swap_id": "sample-swap",\n  "stage": "committed"\n}resumeswaprefundswapcancelswapexportswapreceiptRecovery export passphraseConfirm recovery passphraseReview encrypted recovery exportBack up the native BTX wallet separately. The recovery bundle must not be restored while its original owner is still active.',
+    expected: /complete · sample-swap/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests/swapnet-refresh-navigation.test.mjs:145:1
+✖ Markets still loads a known signed offer when a startup diagnostic is busy (1.054ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Provider: test-maker/. Input:
+  
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshNative readiness is temporarily busy.'
+  
+      at TestContext.<anonymous> (gui/atlas/tests/swapnet-refresh-navigation.test.mjs:157:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshNative readiness is temporarily busy.',
+    expected: /Provider: test-maker/,
+    operator: 'match',
+    diff: 'simple'
+  }
