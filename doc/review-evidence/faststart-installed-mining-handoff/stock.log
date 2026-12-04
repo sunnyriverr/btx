@@ -1,0 +1,24 @@
+test_standalone_miner_uses_installed_supervisor_pair (__main__.BTXAgentSetupTest) ... FAIL
+
+======================================================================
+FAIL: test_standalone_miner_uses_installed_supervisor_pair (__main__.BTXAgentSetupTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign>/source/test/util/btx_agent_setup_test.py", line 782, in test_standalone_miner_uses_installed_supervisor_pair
+    self.assertEqual(self.module.main([
+  File "<campaign>/source/contrib/faststart/btx-agent-setup.py", line 956, in main
+    run_logged_subprocess(summary["start_live_mining_command"], json_mode=args.json)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "<campaign>/source/test/util/btx_agent_setup_test.py", line 771, in launch
+    self.assertTrue(script.is_file(), f"missing handoff script: {script.name}")
+AssertionError: False is not true : missing handoff script: start-live-mining.sh
+
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+FAILED (failures=1)
