@@ -1,0 +1,55 @@
+test_explicit_help_uses_no_socket (__main__.ModelCliArgvTest) ... ok
+test_help_can_be_used_as_a_model_reference (__main__.ModelCliArgvTest) ... FAIL
+test_help_is_a_literal_alias_with_a_positional_socket (__main__.ModelCliArgvTest) ... FAIL
+test_help_is_a_literal_search_term_in_json_mode (__main__.ModelCliArgvTest) ... FAIL
+test_normal_search_is_unchanged (__main__.ModelCliArgvTest) ... ok
+
+======================================================================
+FAIL: test_help_can_be_used_as_a_model_reference (__main__.ModelCliArgvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "baseline/test/util/modelnet_cli_argv_test.py", line 40, in test_help_can_be_used_as_a_model_reference
+    self.assertEqual(calls, [("./test.sock", "showmodel", ["help"])])
+AssertionError: Lists differ: [] != [('./test.sock', 'showmodel', ['help'])]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('./test.sock', 'showmodel', ['help'])
+
+- []
++ [('./test.sock', 'showmodel', ['help'])]
+
+======================================================================
+FAIL: test_help_is_a_literal_alias_with_a_positional_socket (__main__.ModelCliArgvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "baseline/test/util/modelnet_cli_argv_test.py", line 35, in test_help_is_a_literal_alias_with_a_positional_socket
+    self.assertEqual(calls, [("./test.sock", "setmodelalias", ["fixture", "help"])])
+AssertionError: Lists differ: [] != [('./test.sock', 'setmodelalias', ['fixture', 'help'])]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('./test.sock', 'setmodelalias', ['fixture', 'help'])
+
+- []
++ [('./test.sock', 'setmodelalias', ['fixture', 'help'])]
+
+======================================================================
+FAIL: test_help_is_a_literal_search_term_in_json_mode (__main__.ModelCliArgvTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "baseline/test/util/modelnet_cli_argv_test.py", line 30, in test_help_is_a_literal_search_term_in_json_mode
+    self.assertEqual(calls, [("./test.sock", "searchmodels", [{"scope": "LOCAL", "text": "help"}])])
+AssertionError: Lists differ: [] != [('./test.sock', 'searchmodels', [{'scope': 'LOCAL', 'text': 'help'}])]
+
+Second list contains 1 additional elements.
+First extra element 0:
+('./test.sock', 'searchmodels', [{'scope': 'LOCAL', 'text': 'help'}])
+
+- []
++ [('./test.sock', 'searchmodels', [{'scope': 'LOCAL', 'text': 'help'}])]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.091s
+
+FAILED (failures=3)
