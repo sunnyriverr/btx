@@ -1,0 +1,30 @@
+✖ bounded maker mandate can be reviewed before quoting a price (8.90825ms)
+✔ mandate review still requires positive canonical payout and fee limits (1.69125ms)
+✔ maker policy still requires its own price and uses the chosen lifetime (0.837458ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.63475
+
+✖ failing tests:
+
+test at tests/swapnet-maker-mandate.test.mjs:50:1
+✖ bounded maker mandate can be reviewed before quoting a price (8.90825ms)
+  AssertionError [ERR_ASSERTION]: expected one bounded mandate ready for native review
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-maker-setup-1205/mandate/stock/gui/atlas/tests/swapnet-maker-mandate.test.mjs:53:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
