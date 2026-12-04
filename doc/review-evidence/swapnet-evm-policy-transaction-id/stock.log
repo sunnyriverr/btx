@@ -1,0 +1,44 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_deployment_receipt_hash_in_asset_policy[policy] _____________
+tests/test_evm_manifest_request_schema.py:62: in test_deployment_receipt_hash_in_asset_policy
+    assert validator.is_valid(value), f'{form} rejected the verified transaction ID {spelling}'
+E   AssertionError: policy rejected the verified transaction ID 0xabababababababababababababababababababababababababababababababab
+E   assert False
+E    +  where False = is_valid({'asset': 'evm:1111111111111111111111111111111111111111111111111111111111111111:31337:native', 'contract': '0x23232323...on_id': '0xabababababababababababababababababababababababababababababababab'}, 'rpc_url': 'http://127.0.0.1:8545', ...})
+E    +    where is_valid = Draft202012Validator(schema={'$schema': 'https://json...020-12/schema', 'additionalProperties': False, 'properties': {...cookie_path': {'maxLength': 4096, 'type': 'string'}, ...}, 'required': ['asset', 'rpc_url'], ...}, format_checker=None).is_valid
+____________ test_deployment_receipt_hash_in_asset_policy[catalog] _____________
+tests/test_evm_manifest_request_schema.py:62: in test_deployment_receipt_hash_in_asset_policy
+    assert validator.is_valid(value), f'{form} rejected the verified transaction ID {spelling}'
+E   AssertionError: catalog rejected the verified transaction ID 0xabababababababababababababababababababababababababababababababab
+E   assert False
+E    +  where False = is_valid({'policy': {'asset': 'evm:1111111111111111111111111111111111111111111111111111111111111111:31337:native', 'contract': ...n_id': '0xabababababababababababababababababababababababababababababababab'}, 'rpc_url': 'http://127.0.0.1:8545', ...}})
+E    +    where is_valid = Draft202012Validator(schema={'additionalProperties': False, 'properties': {'policy': {'additionalProperties': False, '..., 'required': ['asset', 'rpc_url'], 'type': 'object'}}, 'required': ['policy'], 'type': 'object'}, format_checker=None).is_valid
+_____________ test_deployment_receipt_hash_in_asset_policy[local] ______________
+tests/test_evm_manifest_request_schema.py:62: in test_deployment_receipt_hash_in_asset_policy
+    assert validator.is_valid(value), f'{form} rejected the verified transaction ID {spelling}'
+E   AssertionError: local rejected the verified transaction ID 0xabababababababababababababababababababababababababababababababab
+E   assert False
+E    +  where False = is_valid({'id': 1, 'method': 'setswapassetpolicy', 'params': {'policy': {'asset': 'evm:1111111111111111111111111111111111111111..._id': '0xabababababababababababababababababababababababababababababababab'}, 'rpc_url': 'http://127.0.0.1:8545', ...}}})
+E    +    where is_valid = Draft202012Validator(schema={'$schema': 'https://json...020-12/schema', 'oneOf': [{'additionalProperties': False, 'pro...t'}}, 'required': ['id', 'method'], 'type': 'object'}, ...], 'title': 'SwapNet v2 local request'}, format_checker=None).is_valid
+___________ test_deployment_receipt_hash_in_asset_policy[positional] ___________
+tests/test_evm_manifest_request_schema.py:62: in test_deployment_receipt_hash_in_asset_policy
+    assert validator.is_valid(value), f'{form} rejected the verified transaction ID {spelling}'
+E   AssertionError: positional rejected the verified transaction ID 0xabababababababababababababababababababababababababababababababab
+E   assert False
+E    +  where False = is_valid({'id': 1, 'jsonrpc': '2.0', 'method': 'setswapassetpolicy', 'params': [{'policy': {'asset': 'evm:111111111111111111111...id': '0xabababababababababababababababababababababababababababababababab'}, 'rpc_url': 'http://127.0.0.1:8545', ...}}]})
+E    +    where is_valid = Draft202012Validator(schema={'$schema': 'https://json...020-12/schema', 'oneOf': [{'additionalProperties': False, 'pro...quired': ['jsonrpc', 'method'], 'type': 'object'}, ...], 'title': 'Native JSON-... HTTP request'}, format_checker=None).is_valid
+_____________ test_deployment_receipt_hash_in_asset_policy[named] ______________
+tests/test_evm_manifest_request_schema.py:62: in test_deployment_receipt_hash_in_asset_policy
+    assert validator.is_valid(value), f'{form} rejected the verified transaction ID {spelling}'
+E   AssertionError: named rejected the verified transaction ID 0xabababababababababababababababababababababababababababababababab
+E   assert False
+E    +  where False = is_valid({'id': 1, 'jsonrpc': '2.0', 'method': 'setswapassetpolicy', 'params': {'request': {'policy': {'asset': 'evm:1111111111...id': '0xabababababababababababababababababababababababababababababababab'}, 'rpc_url': 'http://127.0.0.1:8545', ...}}}})
+E    +    where is_valid = Draft202012Validator(schema={'$schema': 'https://json...020-12/schema', 'oneOf': [{'additionalProperties': False, 'pro...quired': ['jsonrpc', 'method'], 'type': 'object'}, ...], 'title': 'Native JSON-... HTTP request'}, format_checker=None).is_valid
+=========================== short test summary info ============================
+FAILED tests/test_evm_manifest_request_schema.py::test_deployment_receipt_hash_in_asset_policy[policy]
+FAILED tests/test_evm_manifest_request_schema.py::test_deployment_receipt_hash_in_asset_policy[catalog]
+FAILED tests/test_evm_manifest_request_schema.py::test_deployment_receipt_hash_in_asset_policy[local]
+FAILED tests/test_evm_manifest_request_schema.py::test_deployment_receipt_hash_in_asset_policy[positional]
+FAILED tests/test_evm_manifest_request_schema.py::test_deployment_receipt_hash_in_asset_policy[named]
+5 failed in 0.06s
