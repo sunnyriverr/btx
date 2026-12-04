@@ -1,0 +1,85 @@
+✖ Litecoin setup prepares an exact policy for native review without executing (4.58825ms)
+✖ Litecoin setup rejects a different asset family or a reused wallet before review (1.155167ms)
+✖ A preparation failure remains visible and offers no native confirmation (0.632375ms)
+✖ A node-style refusal after Continue is visible with no automatic retry (0.427333ms)
+✔ Bitcoin setup keeps its discovery-specific reviewed action (1.057708ms)
+✔ EVM setup keeps the reviewed policy and deployment object (1.05025ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53.862875
+
+✖ failing tests:
+
+test at baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:63:1
+✖ Litecoin setup prepares an exact policy for native review without executing (4.58825ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Litecoin uses manual configuration/. Input:
+  
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingtest-btxMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: undefined. Discovery: off. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n' +
+    '  "network": {},\n' +
+    '  "readiness": {},\n' +
+    '  "caller": {}\n' +
+    '}Independent verification setupSwapNet never obtains verifier endpoints or signing keys from a maker or invitation. Connect your own locally verified chain clients. Discovery remains available while setup is incomplete.BitcoinBitcoin loopback RPC URLLocal Bitcoin cookie pathLoaded Bitcoin funding walletReview Bitcoin watch-wallet setupEthereum / native ETHExact EVM asset IDEVM loopback RPC URLPinned HTLC contract addressExpected runtime Keccak-256Owner-verified deployment manifest JSONReview EVM verifier policyEnable taker mode (native review)Observe only; preserve authorized recoveryRecovery only; stop new market participation'
+  
+      at TestContext.<anonymous> (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:65:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingtest-btxMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: undefined. Discovery: off. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n  "network": {},\n  "readiness": {},\n  "caller": {}\n}Independent verification setupSwapNet never obtains verifier endpoints or signing keys from a maker or invitation. Connect your own locally verified chain clients. Discovery remains available while setup is incomplete.BitcoinBitcoin loopback RPC URLLocal Bitcoin cookie pathLoaded Bitcoin funding walletReview Bitcoin watch-wallet setupEthereum / native ETHExact EVM asset IDEVM loopback RPC URLPinned HTLC contract addressExpected runtime Keccak-256Owner-verified deployment manifest JSONReview EVM verifier policyEnable taker mode (native review)Observe only; preserve authorized recoveryRecovery only; stop new market participation',
+    expected: /Litecoin uses manual configuration/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:73:1
+✖ Litecoin setup rejects a different asset family or a reused wallet before review (1.155167ms)
+  AssertionError [ERR_ASSERTION]: Exact Litecoin asset ID
+      at Object.set (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:47:12)
+      at fillLitecoin (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:56:6)
+      at TestContext.<anonymous> (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:75:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:84:1
+✖ A preparation failure remains visible and offers no native confirmation (0.632375ms)
+  AssertionError [ERR_ASSERTION]: Exact Litecoin asset ID
+      at Object.set (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:47:12)
+      at fillLitecoin (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:56:6)
+      at TestContext.<anonymous> (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:86:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:92:1
+✖ A node-style refusal after Continue is visible with no automatic retry (0.427333ms)
+  AssertionError [ERR_ASSERTION]: Exact Litecoin asset ID
+      at Object.set (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:47:12)
+      at fillLitecoin (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:56:6)
+      at TestContext.<anonymous> (file://baseline/gui/atlas/tests/swapnet-verifier-setup.test.mjs:94:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
