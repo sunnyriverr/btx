@@ -1,0 +1,36 @@
+test_late_success_still_times_out (__main__.AttachDeadlineTest) ... FAIL
+test_timely_success_still_checks_the_catalog (__main__.AttachDeadlineTest) ... ok
+test_unfinished_job_does_not_wait_a_full_poll_interval (__main__.AttachDeadlineTest) ... ERROR
+
+======================================================================
+ERROR: test_unfinished_job_does_not_wait_a_full_poll_interval (__main__.AttachDeadlineTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "baseline/contrib/modelnet/test_granite_attach_deadline.py", line 75, in test_unfinished_job_does_not_wait_a_full_poll_interval
+    result, calls, _ = self.run_poller(status="running")
+  File "baseline/contrib/modelnet/test_granite_attach_deadline.py", line 49, in run_poller
+    result = subprocess.run(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/Library/Developer/CommandLineTools/usr/bin/python3', 'baseline/contrib/modelnet/granite_attach_poll.py', '--sock', '/tmp/disposable/helper.sock', '--job-id', 'wanted', '--expect-bytes', '3', '--timeout', '0.2']' timed out after 1.5 seconds
+
+======================================================================
+FAIL: test_late_success_still_times_out (__main__.AttachDeadlineTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "baseline/contrib/modelnet/test_granite_attach_deadline.py", line 62, in test_late_success_still_times_out
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+AssertionError: 0 != 1 : job wanted done elapsed 0 used_bytes None bytes_committed None pieces None file None piece None inflight None retries None last_err None created_ms None
+GRANITE_ATTACH PASS {"bytes": 3, "seeded": true, "content_admission": null, "elapsed_poll_s": 0, "job_id": "wanted", "model_id": "model"}
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.142s
+
+FAILED (failures=1, errors=1)
