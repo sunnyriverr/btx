@@ -1,0 +1,19 @@
+page 1 returned 32 offers with a string cursor: True
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/cursor/paging_rpc.py", line 32, in <module>
+    second = client.call('listswappublicoffers', {'after': first['next_cursor']})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/cursor/stock/contrib/swapnet/swapnet/client.py", line 18, in call
+    return self.rpc(method,params or {})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/cursor/paging_rpc.py", line 25, in request
+    validator.validate(params)
+  File "work/btx-lanes/session-2/daily-swapnet-client-contracts-1204/cursor/venv/lib/python3.11/site-packages/jsonschema/validators.py", line 450, in validate
+    raise error
+jsonschema.exceptions.ValidationError: 'maker|ba3da6d3764648ad7c61914dfd3f56880b546c958d91fffca82c14b9c05f7b28' is not of type 'integer'
+
+Failed validating 'type' in schema['properties']['after']:
+    {'type': 'integer', 'default': ''}
+
+On instance['after']:
+    'maker|ba3da6d3764648ad7c61914dfd3f56880b546c958d91fffca82c14b9c05f7b28'
