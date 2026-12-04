@@ -1,0 +1,65 @@
+test_absolute_and_literal_uri_are_unchanged (__main__.ModelCliPathsTest) ... ok
+test_path_spelling_and_empty_input_are_preserved_for_the_helper (__main__.ModelCliPathsTest) ... FAIL
+test_preview_and_host_use_the_callers_directory (__main__.ModelCliPathsTest) ... FAIL
+test_rejected_suffix_stops_before_rpc (__main__.ModelCliPathsTest) ... ok
+test_relative_card_uses_its_local_path_and_free_only (__main__.ModelCliPathsTest) ... FAIL
+
+======================================================================
+FAIL: test_path_spelling_and_empty_input_are_preserved_for_the_helper (__main__.ModelCliPathsTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "baseline/test/util/modelnet_cli_paths_test.py", line 58, in test_path_spelling_and_empty_input_are_preserved_for_the_helper
+    self.assertEqual(self.calls[0], ("previewmodelimport", [os.path.join(self.cwd, "linked/../model.safetensors")]))
+AssertionError: Tuples differ: ('pre[15 chars]', ['linked/../model.safetensors']) != ('pre[15 chars]', ['/private/var/folders/zc/pcyzf8ms0lscq667g[53 chars]rs'])
+
+First differing element 1:
+['linked/../model.safetensors']
+['/private/var/folders/zc/pcyzf8ms0lscq667g[52 chars]ors']
+
+- ('previewmodelimport', ['linked/../model.safetensors'])
++ ('previewmodelimport',
++  ['/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpvytqmj92/linked/../model.safetensors'])
+
+======================================================================
+FAIL: test_preview_and_host_use_the_callers_directory (__main__.ModelCliPathsTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "baseline/test/util/modelnet_cli_paths_test.py", line 37, in test_preview_and_host_use_the_callers_directory
+    self.assertEqual(self.calls, [
+AssertionError: Lists differ: [('pr[16 chars]', ['./model inputs']), ('hostmodel', ['./mode[41 chars]e}])] != [('pr[16 chars]', ['/private/var/folders/zc/pcyzf8ms0lscq667g[179 chars]e}])]
+
+First differing element 0:
+('pre[15 chars]', ['./model inputs'])
+('pre[15 chars]', ['/private/var/folders/zc/pcyzf8ms0lscq667g[40 chars]ts'])
+
+- [('previewmodelimport', ['./model inputs']),
+-  ('hostmodel', ['./model inputs', {'pin': False, 'publish': False}])]
++ [('previewmodelimport',
++   ['/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpiez6kreq/./model '
++    'inputs']),
++  ('hostmodel',
++   ['/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpiez6kreq/./model '
++    'inputs',
++    {'pin': False, 'publish': False}])]
+
+======================================================================
+FAIL: test_relative_card_uses_its_local_path_and_free_only (__main__.ModelCliPathsTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "baseline/test/util/modelnet_cli_paths_test.py", line 45, in test_relative_card_uses_its_local_path_and_free_only
+    self.assertEqual(self.calls, [("getmodel", [os.path.join(self.cwd, "local.btx"), "FREE_ONLY"])])
+AssertionError: Lists differ: [('getmodel', ['local.btx', 'FREE_ONLY'])] != [('getmodel', ['/private/var/folders/zc/pcyzf8ms0lscq667g[49 chars]Y'])]
+
+First differing element 0:
+('getmodel', ['local.btx', 'FREE_ONLY'])
+('getmodel', ['/private/var/folders/zc/pcyzf8ms0lscq667g[48 chars]LY'])
+
+- [('getmodel', ['local.btx', 'FREE_ONLY'])]
++ [('getmodel',
++   ['/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/tmpqxmfujlo/local.btx',
++    'FREE_ONLY'])]
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.059s
+
+FAILED (failures=3)
