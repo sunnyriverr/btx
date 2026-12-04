@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.0.2, pluggy-1.7.0
+rootdir: contrib/swapnet
+configfile: pyproject.toml
+collecting ... collected 15 items
+
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_down_reports_an_unconfirmed_node FAILED [  6%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_down_reports_completed_shutdown PASSED [ 13%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_quiet_cleanup_preserves_setup_error[True] PASSED [ 20%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_quiet_cleanup_preserves_setup_error[False] FAILED [ 26%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[btc] PASSED [ 33%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[ltc] PASSED [ 40%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[bsc] PASSED [ 46%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_runner_accepts_the_lab_for_every_pair[eth] PASSED [ 53%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[btc] PASSED [ 60%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[ltc] PASSED [ 66%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[bsc] PASSED [ 73%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_both_directions_trade_half_a_coin_for_five_btx[eth] PASSED [ 80%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_an_evm_funder_budget_exceeds_its_refund_cap[bsc] PASSED [ 86%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_an_evm_funder_budget_exceeds_its_refund_cap[eth] PASSED [ 93%]
+test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_ports_are_distinct_and_follow_the_base PASSED [100%]
+
+=================================== FAILURES ===================================
+____________________ test_down_reports_an_unconfirmed_node _____________________
+test-stock/contrib/swapnet/tests/test_qualification_lab.py:80: in test_down_reports_an_unconfirmed_node
+    assert exit_code == 1, output.out.strip()
+E   AssertionError: Lab stopped: TMP/test_down_reports_an_unconfirm0
+E   assert None == 1
+_______________ test_quiet_cleanup_preserves_setup_error[False] ________________
+test-stock/contrib/swapnet/tests/test_qualification_lab.py:128: in test_quiet_cleanup_preserves_setup_error
+    assert 'Shutdown not confirmed for lab node(s): a' in output.err
+E   AssertionError: assert 'Shutdown not confirmed for lab node(s): a' in ''
+E    +  where '' = CaptureResult(out='', err='').err
+=========================== short test summary info ============================
+FAILED test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_down_reports_an_unconfirmed_node
+FAILED test-stock/contrib/swapnet/tests/test_qualification_lab.py::test_quiet_cleanup_preserves_setup_error[False]
+========================= 2 failed, 13 passed in 0.10s =========================
