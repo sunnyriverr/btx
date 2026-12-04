@@ -1,0 +1,41 @@
+✖ a completed diagnostic is visible before the next serial read resolves (4.439416ms)
+✖ a slow failing final diagnostic leaves earlier observations readable and finishes once (1.137375ms)
+✔ a healthy diagnostics refresh completes twice without duplicating panels (1.199209ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.384083
+
+✖ failing tests:
+
+test at work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-diagnostic-progress.test.mjs:43:1
+✖ a completed diagnostic is visible before the next serial read resolves (4.439416ms)
+  AssertionError [ERR_ASSERTION]: the operator can already read completed network status
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-diagnostic-progress.test.mjs:52:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-diagnostic-progress.test.mjs:58:1
+✖ a slow failing final diagnostic leaves earlier observations readable and finishes once (1.137375ms)
+  AssertionError [ERR_ASSERTION]: completed native readiness is visible while the last check is pending
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-diagnostic-progress.test.mjs:65:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
