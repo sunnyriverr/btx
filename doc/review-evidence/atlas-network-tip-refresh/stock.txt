@@ -1,0 +1,38 @@
+✔ one rendered mempool point per delivered observation, including equal readings (36.973916ms)
+✔ the last sixty genuine observations survive unrelated redraws (23.795708ms)
+✔ native connection changes reset Network observations, while polls and navigation preserve them (66.047875ms)
+✔ trafficDelta subtracts canonical getnettotals counters (2.410833ms)
+✔ headerBars keeps at most twelve nonnegative header transaction counts (0.16125ms)
+✔ networkWarnings returns a trimmed node warning and nothing else (0.079917ms)
+✔ banDurationSeconds is setban bantime in seconds (0.21075ms)
+✔ banSubnet gives setban the peer address without its port (0.141333ms)
+✔ disconnectnode takes the address or the node id, never both by default (0.058792ms)
+✔ moneyPeers shows a safe startingheight and ignores synced_headers (0.124959ms)
+✔ existing network readers stay exported (1.357667ms)
+✖ Recent blocks updates after a same-height tip replacement (29.498125ms)
+✔ Recent blocks does not reread an unchanged tip (1.3335ms)
+✔ Recent blocks still updates when the height advances (1.071792ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 203.905708
+
+✖ failing tests:
+
+test at network/stock/gui/atlas/tests/network-tip-refresh.test.mjs:48:1
+✖ Recent blocks updates after a same-height tip replacement (29.498125ms)
+  AssertionError [ERR_ASSERTION]: replacement tip must be rendered
+      at TestContext.<anonymous> (file://network/stock/gui/atlas/tests/network-tip-refresh.test.mjs:56:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
