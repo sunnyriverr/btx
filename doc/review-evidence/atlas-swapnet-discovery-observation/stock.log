@@ -1,0 +1,96 @@
+✖ an empty market reports paused discovery while the node is in recovery (3.392125ms)
+✔ an empty market retains its active discovery guidance in observe mode (0.946375ms)
+✖ mode changes and unavailable observations update the already open Markets tab (0.705917ms)
+✔ a failed catalog read keeps the catalog error, even while discovery is paused (0.4115ms)
+✖ a node missing the discovery flag is shown as unknown in both places (0.317333ms)
+✖ a detached catalog reply cannot reclaim the visible caption during a failed refresh (0.721583ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.82425
+
+✖ failing tests:
+
+test at work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:59:1
+✖ an empty market reports paused discovery while the node is in recovery (3.392125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Public discovery is paused/. Input:
+  
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: recovery. Discovery: off. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n' +
+    '  "network": {},\n' +
+    '  "readiness": {},\n' +
+    '  "caller": {}\n' +
+    '}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.'
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:63:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: recovery. Discovery: off. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n  "network": {},\n  "readiness": {},\n  "caller": {}\n}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.',
+    expected: /Public discovery is paused/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:74:1
+✖ mode changes and unavailable observations update the already open Markets tab (0.705917ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Public discovery is paused/. Input:
+  
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: recovery. Discovery: off. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n' +
+    '  "network": {},\n' +
+    '  "readiness": {},\n' +
+    '  "caller": {}\n' +
+    '}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.'
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:79:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: recovery. Discovery: off. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n  "network": {},\n  "readiness": {},\n  "caller": {}\n}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.',
+    expected: /Public discovery is paused/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:97:1
+✖ a node missing the discovery flag is shown as unknown in both places (0.317333ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Mode: observe\. Discovery: unknown/. Input:
+  
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: observe. Discovery: off. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n' +
+    '  "network": {},\n' +
+    '  "readiness": {},\n' +
+    '  "caller": {}\n' +
+    '}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.'
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:100:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshParticipation and readinessMode: observe. Discovery: off. Existing authorized swaps continue recovery.A local full verifier is required for each chain before settlement. Advertised liquidity is not a proof of reserves.Native observations{\n  "network": {},\n  "readiness": {},\n  "caller": {}\n}Public maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.',
+    expected: /Mode: observe\. Discovery: unknown/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:105:1
+✖ a detached catalog reply cannot reclaim the visible caption during a failed refresh (0.721583ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Discovery status is unavailable/. Input:
+  
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshMode read unavailablePublic maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.'
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-atlas-observations-20261204/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:117:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshMode read unavailablePublic maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery remains active. No liquidity is invented. Connect an invitation or use a private request for a known pair.',
+    expected: /Discovery status is unavailable/,
+    operator: 'match',
+    diff: 'simple'
+  }
