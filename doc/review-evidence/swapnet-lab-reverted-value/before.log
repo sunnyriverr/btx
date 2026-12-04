@@ -1,0 +1,66 @@
+Python 3.11.14
+pytest 9.0.2
+.............FF{
+ "contract_balance": 0,
+ "a": {
+  "locked": 120000,
+  "gas": 7,
+  "received": 70000
+ },
+ "b": {
+  "locked": 0,
+  "gas": 3,
+  "received": 50000
+ },
+ "value_conserved": true
+}
+F{
+ "contract_balance": 0,
+ "a": {
+  "locked": 120000,
+  "gas": 7,
+  "received": 70000
+ },
+ "b": {
+  "locked": 0,
+  "gas": 3,
+  "received": 50000
+ },
+ "value_conserved": true
+}
+F
+=================================== FAILURES ===================================
+________ test_balance_report_accounts_for_receipt_status[reverted-eth] _________
+tests/test_qualification_lab.py:125: in test_balance_report_accounts_for_receipt_status
+    assert report['a'] == {'locked': amount, 'gas': gas_a, 'received': 0}
+E   AssertionError: assert {'gas': 7, 'l...eived': 70000} == {'gas': 7, 'l...'received': 0}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'received': 70000} != {'received': 0}
+E     {'locked': 120000} != {'locked': 50000}
+E     Use -v to get more diff
+________ test_balance_report_accounts_for_receipt_status[reverted-bsc] _________
+tests/test_qualification_lab.py:125: in test_balance_report_accounts_for_receipt_status
+    assert report['a'] == {'locked': amount, 'gas': gas_a, 'received': 0}
+E   AssertionError: assert {'gas': 7, 'l...eived': 70000} == {'gas': 7, 'l...'received': 0}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'received': 70000} != {'received': 0}
+E     {'locked': 120000} != {'locked': 50000}
+E     Use -v to get more diff
+_____ test_balance_report_accounts_for_receipt_status[missing-status-eth] ______
+tests/test_qualification_lab.py:116: in test_balance_report_accounts_for_receipt_status
+    with pytest.raises(RuntimeError, match='receipt status'):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+_____ test_balance_report_accounts_for_receipt_status[missing-status-bsc] ______
+tests/test_qualification_lab.py:116: in test_balance_report_accounts_for_receipt_status
+    with pytest.raises(RuntimeError, match='receipt status'):
+E   Failed: DID NOT RAISE <class 'RuntimeError'>
+=========================== short test summary info ============================
+FAILED tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[reverted-eth]
+FAILED tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[reverted-bsc]
+FAILED tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[missing-status-eth]
+FAILED tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[missing-status-bsc]
+4 failed, 13 passed in 0.09s
