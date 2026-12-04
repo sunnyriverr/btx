@@ -1,0 +1,180 @@
+TAP version 13
+# Subtest: mining automatically loads observations after mounting
+not ok 1 - mining automatically loads observations after mounting
+  ---
+  duration_ms: 3.994
+  type: 'test'
+  location: '<comparison>/atlas/stock/gui/atlas/tests/observations-refresh-help.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'getmininginfo',
+    -   'getblockchaininfo',
+    -   'getmempoolinfo',
+    -   'getnettotals'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'getmininginfo'
+    1: 'getblockchaininfo'
+    2: 'getmempoolinfo'
+    3: 'getnettotals'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<comparison>/atlas/stock/gui/atlas/tests/observations-refresh-help.test.mjs:54:12)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: compute automatically loads observations after mounting
+not ok 2 - compute automatically loads observations after mounting
+  ---
+  duration_ms: 0.9205
+  type: 'test'
+  location: '<comparison>/atlas/stock/gui/atlas/tests/observations-refresh-help.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'getmodelhostprofile',
+    -   'getsetupstatus',
+    -   'getmodelnetworkinfo',
+    -   'getmemoryinfo'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'getmodelhostprofile'
+    1: 'getsetupstatus'
+    2: 'getmodelnetworkinfo'
+    3: 'getmemoryinfo'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<comparison>/atlas/stock/gui/atlas/tests/observations-refresh-help.test.mjs:54:12)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: economy automatically loads observations after mounting
+not ok 3 - economy automatically loads observations after mounting
+  ---
+  duration_ms: 0.626292
+  type: 'test'
+  location: '<comparison>/atlas/stock/gui/atlas/tests/observations-refresh-help.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'getmodelfeed',
+    -   'getfundablemodels',
+    -   'getrecentreleases',
+    -   'searchbounties'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'getmodelfeed'
+    1: 'getfundablemodels'
+    2: 'getrecentreleases'
+    3: 'searchbounties'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<comparison>/atlas/stock/gui/atlas/tests/observations-refresh-help.test.mjs:54:12)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: swarms automatically loads observations after mounting
+not ok 4 - swarms automatically loads observations after mounting
+  ---
+  duration_ms: 0.989292
+  type: 'test'
+  location: '<comparison>/atlas/stock/gui/atlas/tests/observations-refresh-help.test.mjs:44:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'getmodelnetworkinfo',
+    -   'getmodelpeers',
+    -   'listmodels',
+    -   'getnetworkmodelstats',
+    -   'getmodellandiscovery',
+    -   'getmodelfeedstatus',
+    -   'getsearchpeers',
+    -   'listmodelsearchrecords'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'getmodelnetworkinfo'
+    1: 'getmodelpeers'
+    2: 'listmodels'
+    3: 'getnetworkmodelstats'
+    4: 'getmodellandiscovery'
+    5: 'getmodelfeedstatus'
+    6: 'getsearchpeers'
+    7: 'listmodelsearchrecords'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file://<comparison>/atlas/stock/gui/atlas/tests/observations-refresh-help.test.mjs:54:12)
+    async Test.run (node:internal/test_runner/test:1113:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: observationView does not read after the page has already been removed
+ok 5 - observationView does not read after the page has already been removed
+  ---
+  duration_ms: 0.842708
+  type: 'test'
+  ...
+# Subtest: a same-turn refresh supplies the first render without a duplicate read
+ok 6 - a same-turn refresh supplies the first render without a duplicate read
+  ---
+  duration_ms: 1.193416
+  type: 'test'
+  ...
+# Subtest: observationView discards superseded refreshes without duplicating panels or sync banners
+ok 7 - observationView discards superseded refreshes without duplicating panels or sync banners
+  ---
+  duration_ms: 0.870417
+  type: 'test'
+  ...
+# Subtest: activityView keeps the newest audit reply when an earlier refresh finishes late
+ok 8 - activityView keeps the newest audit reply when an earlier refresh finishes late
+  ---
+  duration_ms: 26.833542
+  type: 'test'
+  ...
+# Subtest: toolsView Help fails closed on missing or non-string result and ignores superseded replies
+ok 9 - toolsView Help fails closed on missing or non-string result and ignores superseded replies
+  ---
+  duration_ms: 1.400583
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 5
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.53825
