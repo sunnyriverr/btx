@@ -1,0 +1,16 @@
+Python 3.11.14
+pytest 9.0.2
+.uu.uu.uuu.
+=================================== FAILURES ===================================
+_ LiveMarketRunnerTest.test_report_carries_build_identity_after_passing_or_failing_cases (case_fails=False) _
+tests/test_live_market_runner.py:128: in test_report_carries_build_identity_after_passing_or_failing_cases
+    self.assertEqual(report.get("candidate_build"), identity)
+E   AssertionError: None != {'binary_sha256': '1d4bfed4415e5d547becaf[224 chars]99b'}
+_ LiveMarketRunnerTest.test_report_carries_build_identity_after_passing_or_failing_cases (case_fails=True) _
+tests/test_live_market_runner.py:128: in test_report_carries_build_identity_after_passing_or_failing_cases
+    self.assertEqual(report.get("candidate_build"), identity)
+E   AssertionError: None != {'binary_sha256': '1d4bfed4415e5d547becaf[224 chars]99b'}
+=========================== short test summary info ============================
+SUBFAILED(case_fails=False) tests/test_live_market_runner.py::LiveMarketRunnerTest::test_report_carries_build_identity_after_passing_or_failing_cases
+SUBFAILED(case_fails=True) tests/test_live_market_runner.py::LiveMarketRunnerTest::test_report_carries_build_identity_after_passing_or_failing_cases
+2 failed, 4 passed, 5 subtests passed in 0.14s
