@@ -1,0 +1,81 @@
+✖ Sending shows only send-purpose addresses that share a receiving label (34.277875ms)
+✔ a normal saved recipient and a receiving address stay in their respective lists (1.274875ms)
+✖ a failed sending-label read does not substitute wallet-owned addresses (1.219ms)
+✔ an ordinary wallet switch does not reuse the first wallet’s selected coin (34.174458ms)
+✔ explicit coin selection reaches the same wallet’s composer (2.1585ms)
+✔ a fresh connection does not reuse selection from a different connection with the same wallet name (1.586292ms)
+✔ a late coin list cannot add the previous wallet’s controls to the new wallet (1.951125ms)
+✔ wallet history displays and exports the most recently selected page (39.313291ms)
+✔ changing wallet clears the previous balance even while the new wallet read fails (33.945416ms)
+✔ a delayed Overview cannot replace a newer balance after switching away and back (1.571166ms)
+✔ an abandoned Overview success or error cannot add panels to Receive (1.776666ms)
+✔ a current balance remains visible when the same wallet changes tabs (1.586125ms)
+✔ createwallet draft keeps the eight-argument order (2.310958ms)
+✔ external signer requires disabled private keys and descriptors (0.524958ms)
+✔ createwallet draft refuses a passphrase whose repeat differs (0.129208ms)
+✔ two coins of 0.5 and 0.25 sum exactly (0.64075ms)
+✔ receiving address args pass a known type and reject anything else (0.145792ms)
+✔ history walk is a fixed page and the caller owns the cap (0.252917ms)
+✔ history actions allow bump and abandon only for an unconfirmed send (0.116417ms)
+✔ coin tree groups labels and addresses without dropping coins (18.97375ms)
+✔ psbt text is within limit only for a string of at most one million characters (0.099583ms)
+✔ address facts for a valid address this wallet reports as mine (0.399875ms)
+✔ address facts warn when the node does not consider the address valid (0.067667ms)
+✔ address facts warn when the wallet does not report the address as mine (0.063625ms)
+✔ address facts reject a non-object without throwing (0.595042ms)
+✔ address facts ignore a scriptPubKey object and every other key (0.1345ms)
+✔ wallet facts include a non-negative transaction count (1.131792ms)
+✔ wallet facts include descriptors only as yes or no (0.1345ms)
+✔ wallet facts say the wallet is locked when unlock expiry is zero (0.066333ms)
+✔ wallet facts report an unlock expiry for a positive safe integer (0.101333ms)
+✔ wallet facts return an empty list for a non-object (0.075ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 29
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.933417
+
+✖ failing tests:
+
+test at stock/gui/atlas/tests/wallet-address-book.test.mjs:54:1
+✖ Sending shows only send-purpose addresses that share a receiving label (34.277875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'fixture-recipient',
+  +   'fixture-receiving',
+  +   'fixture-unknown-purpose',
+  +   'fixture-missing-purpose'
+    ]
+  
+      at TestContext.<anonymous> (stock/gui/atlas/tests/wallet-address-book.test.mjs:64:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'fixture-recipient', 'fixture-receiving', 'fixture-unknown-purpose', 'fixture-missing-purpose' ],
+    expected: [ 'fixture-recipient' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at stock/gui/atlas/tests/wallet-address-book.test.mjs:77:1
+✖ a failed sending-label read does not substitute wallet-owned addresses (1.219ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /fixture-wallet-group/. Input:
+  
+  'WalletSelf-custody remains in btxd. Signing and broadcasting have independent native reviews.Loaded walletSelect a loaded wallettestCreateOpenRestoreOverviewSendReceiveHistoryCoinsAddress bookAddressesSign / VerifyPSBTManageReceivingThese are receiving addresses from the wallet. Private keys are not exported.LabelAddressAmountconfirmationsEditsharedfixture-receiving0.00000000 BTX0Edit label1–1 of 1 shown within the loaded scopePreviousNextSendingA sending entry is a label stored by the wallet. Clearing the label removes that book entry and does not delete a key.LabelAddressAmountEditownedfixture-wallet-group0.00000000 BTXEdit label1–1 of 1 shown within the loaded scopePreviousNextAddressLabelSave sending labelClear labelsending labels unavailable'
+  
+      at TestContext.<anonymous> (stock/gui/atlas/tests/wallet-address-book.test.mjs:82:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'WalletSelf-custody remains in btxd. Signing and broadcasting have independent native reviews.Loaded walletSelect a loaded wallettestCreateOpenRestoreOverviewSendReceiveHistoryCoinsAddress bookAddressesSign / VerifyPSBTManageReceivingThese are receiving addresses from the wallet. Private keys are not exported.LabelAddressAmountconfirmationsEditsharedfixture-receiving0.00000000 BTX0Edit label1–1 of 1 shown within the loaded scopePreviousNextSendingA sending entry is a label stored by the wallet. Clearing the label removes that book entry and does not delete a key.LabelAddressAmountEditownedfixture-wallet-group0.00000000 BTXEdit label1–1 of 1 shown within the loaded scopePreviousNextAddressLabelSave sending labelClear labelsending labels unavailable',
+    expected: /fixture-wallet-group/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
