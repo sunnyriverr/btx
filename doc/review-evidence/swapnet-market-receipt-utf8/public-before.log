@@ -1,0 +1,32 @@
+test_native_refusal_removes_incomplete_receipt (__main__.MarketReplyEncodingTest.test_native_refusal_removes_incomplete_receipt) ... ok
+test_saved_receipt_write_failure_removes_incomplete_receipt (__main__.MarketReplyEncodingTest.test_saved_receipt_write_failure_removes_incomplete_receipt) ... ok
+test_saves_ascii_reply (__main__.MarketReplyEncodingTest.test_saves_ascii_reply) ... ok
+test_saves_unicode_reply_exactly (__main__.MarketReplyEncodingTest.test_saves_unicode_reply_exactly) ... FAIL
+
+======================================================================
+FAIL: test_saves_unicode_reply_exactly (__main__.MarketReplyEncodingTest.test_saves_unicode_reply_exactly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/contrib/swapnet/tests/test_market_cli_reply_encoding.py", line 82, in test_saves_unicode_reply_exactly
+    self.assert_saved_response("unicode", "/example/caf\u00e9-\u00c1/recovery.snr")
+  File "<checkout>/contrib/swapnet/tests/test_market_cli_reply_encoding.py", line 76, in assert_saved_response
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Wrapper locale: US-ASCII
+'ascii' codec can't decode byte 0xc3 in position 22: ordinal not in range(128)
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.256s
+
+FAILED (failures=1)
+Wrapper locale: US-ASCII
+fixture refused export
+refusal: exit=9, dispatches=1, saved=False
+Wrapper locale: US-ASCII
+Native operation succeeded, but its result could not be saved at the requested path: fixture disk full. Check the node state before retrying.
+disk-full: exit=1, dispatches=1, saved=False
+Wrapper locale: US-ASCII
+ascii: exit=0, dispatches=1, saved=True
+Wrapper locale: US-ASCII
+'ascii' codec can't decode byte 0xc3 in position 22: ordinal not in range(128)
+unicode: exit=1, dispatches=1, saved=False
