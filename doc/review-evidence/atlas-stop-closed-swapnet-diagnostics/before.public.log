@@ -1,0 +1,67 @@
+✔ healthy actual market workspace preserves quote identity, exact amounts and fees through final preparation (12.624791ms)
+✔ changing wallet after completed preview removes the old authorization control (1.292875ms)
+✔ wallet change while preview execution is pending must not resurrect old-wallet trade authorization (1.320917ms)
+✔ wallet change while preview preparation is pending must not restore old-wallet Continue (1.81175ms)
+✔ context control: returned unused approval is cancelled exactly once on wallet change (1.193292ms)
+✔ context control: late preparation is cancelled once and cannot execute (1.004875ms)
+✔ context control: a new review wins over an older pending preparation (1.320959ms)
+✔ context control: stale preparation rejection does not overwrite the current wallet view (1.029ms)
+✔ context control: changing connection rejects an old Continue without execute (1.437791ms)
+✔ context control: disposal retires ready approval and late completion cannot restore controls (1.013959ms)
+✔ context control: pending execution remains pending after wallet change, never falsely cancelled or retried (1.085084ms)
+✔ context control: ordinary status refresh does not cancel a valid prepared review (1.033792ms)
+✔ context control: explicit cancellation retires one approval without execution (0.779209ms)
+✔ context control: late read rejection cannot overwrite the new wallet review (1.284875ms)
+✔ context control: disposal cancels a late prepared approval once (1.295625ms)
+✔ context control: SwapNet view cleanup disposes its workspace through the existing application hook (2.495875ms)
+✖ the SwapNet status gallery stops reading after view cleanup (0.9605ms)
+✖ the SwapNet status gallery stops reading after a node change (1.243292ms)
+✔ the current SwapNet status gallery completes and isolates a failed diagnostic (0.721792ms)
+✔ context control: the newest quote refresh wins over an older response (4.088541ms)
+✔ row context control: an old quote action cannot prepare while a new wallet refresh is pending (1.259458ms)
+✔ row context control: an old activity refund action cannot prepare under the new wallet (1.155375ms)
+✔ row context control: a pending inspection error cannot overwrite a newer prepared review (1.167459ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 21
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.295083
+
+✖ failing tests:
+
+test at tests/swapnet-workflow.test.mjs:173:2
+✖ the SwapNet status gallery stops reading after view cleanup (0.9605ms)
+  AssertionError [ERR_ASSERTION]: The departed status gallery made another native read
+  
+  17 !== 7
+  
+      at TestContext.<anonymous> (file:///gui/atlas/tests/swapnet-workflow.test.mjs:185:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 17,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/swapnet-workflow.test.mjs:173:2
+✖ the SwapNet status gallery stops reading after a node change (1.243292ms)
+  AssertionError [ERR_ASSERTION]: The departed status gallery made another native read
+  
+  17 !== 7
+  
+      at TestContext.<anonymous> (file:///gui/atlas/tests/swapnet-workflow.test.mjs:185:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 17,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
