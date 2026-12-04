@@ -1,0 +1,28 @@
+test_ascii_request_remains_supported (__main__.MarketRequestEncodingTest.test_ascii_request_remains_supported) ... ok
+test_malformed_utf8_is_rejected_before_dispatch (__main__.MarketRequestEncodingTest.test_malformed_utf8_is_rejected_before_dispatch) ... ok
+test_unicode_cookie_path_survives_legacy_locale (__main__.MarketRequestEncodingTest.test_unicode_cookie_path_survives_legacy_locale) ... FAIL
+
+======================================================================
+FAIL: test_unicode_cookie_path_survives_legacy_locale (__main__.MarketRequestEncodingTest.test_unicode_cookie_path_survives_legacy_locale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "~/cli/source/contrib/swapnet/tests/test_market_cli_request_encoding.py", line 69, in test_unicode_cookie_path_survives_legacy_locale
+    self.assert_request_is_forwarded("/example/café/bitcoin.cookie")
+  File "~/cli/source/contrib/swapnet/tests/test_market_cli_request_encoding.py", line 64, in assert_request_is_forwarded
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : Python default text encoding: US-ASCII
+'ascii' codec can't decode byte 0xc3 in position 167: ordinal not in range(128)
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.128s
+
+FAILED (failures=1)
+Python default text encoding: US-ASCII
+wrapper_exit=0 fixture_dispatches=1
+Python default text encoding: US-ASCII
+'ascii' codec can't decode byte 0xff in position 26: ordinal not in range(128)
+wrapper_exit=1 fixture_dispatches=0
+Python default text encoding: US-ASCII
+'ascii' codec can't decode byte 0xc3 in position 167: ordinal not in range(128)
+wrapper_exit=1 fixture_dispatches=0
