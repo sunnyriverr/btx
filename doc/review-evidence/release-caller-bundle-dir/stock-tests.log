@@ -1,0 +1,34 @@
+test_relative_bundle_dir_is_shared_by_release_steps (__main__.CutReleaseTest) ... FAIL
+
+======================================================================
+FAIL: test_relative_bundle_dir_is_shared_by_release_steps (__main__.CutReleaseTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign>/stock/test/util/cut_release_test.py", line 313, in test_relative_bundle_dir_is_shared_by_release_steps
+    self.assertEqual(command[command.index(flag) + 1], str(expected), name)
+AssertionError: 'staged bundle' != '<caller>/staged bundle'
+- staged bundle
++ <temporary directory>/operator/staged bundle
+ : collect_release_assets.py
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=1)
+test_relative_bundle_dir_is_shared_by_release_steps (__main__.CutLocalReleaseTest) ... FAIL
+
+======================================================================
+FAIL: test_relative_bundle_dir_is_shared_by_release_steps (__main__.CutLocalReleaseTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign>/stock/test/util/cut_local_release_test.py", line 147, in test_relative_bundle_dir_is_shared_by_release_steps
+    self.assertEqual(command[command.index(flag) + 1], str(expected), name)
+AssertionError: 'staged bundle' != '<caller>/staged bundle'
+- staged bundle
++ <temporary directory>/operator/staged bundle
+ : collect_release_assets.py
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=1)
