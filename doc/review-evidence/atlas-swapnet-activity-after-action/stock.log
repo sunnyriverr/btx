@@ -1,0 +1,73 @@
+✔ Refresh updates activity in place and preserves the current form (4.366167ms)
+✖ cancelswap reloads the Activity list after successful execution (4.424833ms)
+✖ refundswap reloads the Activity list after successful execution (1.537625ms)
+✖ resumeswap reloads the Activity list after successful execution (1.182708ms)
+✔ receipt export and a rejected operation leave Activity untouched (1.004083ms)
+✔ a late operation result cannot reload Activity after a wallet change (0.474791ms)
+✔ Refresh updates readiness without replacing the open verifier form (0.713167ms)
+✔ a late activity read cannot replace the newest refresh result (0.363334ms)
+✔ late readiness cannot replace a subsequently selected form (0.332667ms)
+✔ Refresh on Markets still reads the current offers (0.261125ms)
+✔ Refresh still fetches the active swap list when readiness is busy (0.328208ms)
+✔ Markets still loads a known signed offer when a startup diagnostic is busy (3.81975ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 9
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65.178291
+
+✖ failing tests:
+
+test at tests/swapnet-refresh-navigation.test.mjs:90:3
+✖ cancelswap reloads the Activity list after successful execution (4.424833ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(ui.root.textContent.includes(`${stage} · sample-swap`))
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-receipt-handoffs-1205/activity/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:99:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/swapnet-refresh-navigation.test.mjs:90:3
+✖ refundswap reloads the Activity list after successful execution (1.537625ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(ui.root.textContent.includes(`${stage} · sample-swap`))
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-receipt-handoffs-1205/activity/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:99:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/swapnet-refresh-navigation.test.mjs:90:3
+✖ resumeswap reloads the Activity list after successful execution (1.182708ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(ui.root.textContent.includes(`${stage} · sample-swap`))
+  
+      at TestContext.<anonymous> (file://work/btx-lanes/session-2/daily-swapnet-receipt-handoffs-1205/activity/stock/gui/atlas/tests/swapnet-refresh-navigation.test.mjs:99:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
