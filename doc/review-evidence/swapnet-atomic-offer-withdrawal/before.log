@@ -1,0 +1,15 @@
+....F.....................                                               [100%]
+=================================== FAILURES ===================================
+_____ MarketTest.test_failed_withdrawal_keeps_offer_and_capacity_together ______
+tests/test_public_market.py:112: in test_failed_withdrawal_keeps_offer_and_capacity_together
+    self.assertEqual(self.book.page(NOW + 2)['offers'], [offer])
+E   AssertionError: Lists differ: [] != [{'body': {'version': 1, 'network': '11111[683 chars]=='}]
+E   
+E   Second list contains 1 additional elements.
+E   First extra element 0:
+E   {'body': {'version': 1, 'network': '1111111111111111111111111111111111111111111111111111111111111111', 'provider': 'maker', 'offer_id': '2cd6f131054819a67f2728dfa0026bc3289b13f7d248fb9d43182326856d100c', 'sequence': 1, 'issued_at': 1700000000, 'expires_at': 1700000120, 'kind': 'firm', 'sell_asset': 'btx:1111111111111111111111111111111111111111111111111111111111111111:0:native', 'buy_asset': 'btc:2222222222222222222222222222222222222222222222222222222222222222:0:native', 'tiers': [{'sell_atoms': '100', 'buy_atoms': '200', 'maker_fee_atoms': '1', 'max_receive_network_fee_atoms': '2', 'slots': 1}], 'withdrawn': False}, 'signature': '+x6ibr6UYfUgIC8/Ga/N2EN3EJBL+yzxctlFOwxW+zAtKvR4Z0G/Q/DQwyk01pY2hvvqViI/5sLB45rDtXlXAQ=='}
+E   
+E   Diff is 981 characters long. Set self.maxDiff to None to see it.
+=========================== short test summary info ============================
+FAILED tests/test_public_market.py::MarketTest::test_failed_withdrawal_keeps_offer_and_capacity_together
+1 failed, 25 passed in 0.63s
