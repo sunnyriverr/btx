@@ -1,0 +1,33 @@
+.......
+======================================================================
+FAIL: test_dump_sends_path_as_a_named_argument (__main__.GenerateAssumeutxoTest) (snapshot_type='latest')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/cross/stock/test/util/generate_assumeutxo_test.py", line 70, in test_dump_sends_path_as_a_named_argument
+    run.assert_called_once_with(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 919, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 907, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: check_output(['btx-cli', '-rpcclienttimeout=0', '-named', 'dumptxoutset', 'path=stage=regtest/snapshot.dat', 'type=latest'], text=True)
+Actual: check_output(['btx-cli', '-rpcclienttimeout=0', '-named', 'dumptxoutset', 'stage=regtest/snapshot.dat', 'type=latest'], text=True)
+
+======================================================================
+FAIL: test_dump_sends_path_as_a_named_argument (__main__.GenerateAssumeutxoTest) (snapshot_type='rollback')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<checkout>/cross/stock/test/util/generate_assumeutxo_test.py", line 70, in test_dump_sends_path_as_a_named_argument
+    run.assert_called_once_with(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 919, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 907, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: check_output(['btx-cli', '-rpcclienttimeout=0', '-named', 'dumptxoutset', 'path=stage=regtest/snapshot.dat', 'rollback=1'], text=True)
+Actual: check_output(['btx-cli', '-rpcclienttimeout=0', '-named', 'dumptxoutset', 'stage=regtest/snapshot.dat', 'rollback=1'], text=True)
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.020s
+
+FAILED (failures=2)
