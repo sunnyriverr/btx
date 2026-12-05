@@ -1,0 +1,24 @@
+.FFFF                                                                    [100%]
+=================================== FAILURES ===================================
+_ ApplicationTest.test_offer_paging_limits_retries_and_allows_periodic_refresh _
+tests/test_market_application.py:164: in test_offer_paging_limits_retries_and_allows_periodic_refresh
+    self.assertTrue(all(request['after'] == cursor for _, request in requests[1:]))
+E   AssertionError: False is not true
+____ ApplicationTest.test_offer_paging_recovers_after_a_local_queue_refusal ____
+tests/test_market_application.py:150: in test_offer_paging_recovers_after_a_local_queue_refusal
+    self.assertEqual(len(self.apps[1].rpc(self.owner, 'listswappublicoffers', {})['offers']), 9)
+E   AssertionError: 8 != 9
+_ ApplicationTest.test_offer_paging_retries_the_same_cursor_before_full_refresh _
+tests/test_market_application.py:128: in test_offer_paging_retries_the_same_cursor_before_full_refresh
+    self.assertEqual(len(actual), 9, 'Continuation must recover before the full refresh')
+E   AssertionError: 8 != 9 : Continuation must recover before the full refresh
+____________ ApplicationTest.test_offer_paging_spaces_healthy_pages ____________
+tests/test_market_application.py:141: in test_offer_paging_spaces_healthy_pages
+    self.assertEqual(len(requests), 1, 'Continuation must wait for a later tick')
+E   AssertionError: 2 != 1 : Continuation must wait for a later tick
+=========================== short test summary info ============================
+FAILED tests/test_market_application.py::ApplicationTest::test_offer_paging_limits_retries_and_allows_periodic_refresh
+FAILED tests/test_market_application.py::ApplicationTest::test_offer_paging_recovers_after_a_local_queue_refusal
+FAILED tests/test_market_application.py::ApplicationTest::test_offer_paging_retries_the_same_cursor_before_full_refresh
+FAILED tests/test_market_application.py::ApplicationTest::test_offer_paging_spaces_healthy_pages
+4 failed, 1 passed, 6 deselected in 0.79s
