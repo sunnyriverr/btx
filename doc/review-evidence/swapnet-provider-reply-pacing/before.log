@@ -1,0 +1,66 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_catalog_reply_retries_the_unsent_provider_in_order ____________
+
+catalog = (<swapnet.market_application.Application object at 0x10b2fae10>, [1700000000])
+
+    def test_catalog_reply_retries_the_unsent_provider_in_order(catalog):
+        app, now = catalog
+        attempts = []
+        accepted = []
+    
+        def send(peer, command, raw):
+            assert (peer, command) == (1, 'swprov')
+            envelope = loads(raw)
+            name = envelope['body']['identity']
+            attempts.append(name)
+            if len(attempts) == 1:
+                return False
+            accepted.append(name)
+            return True
+    
+        app.send = send
+        request(app, after='alpha')
+        app.tick()
+>       assert attempts == ['bravo']
+E       AssertionError: assert ['bravo', 'charlie'] == ['bravo']
+E         
+E         Left contains one more item: 'charlie'
+E         Use -v to get more diff
+
+tests/test_provider_catalog_reply.py:54: AssertionError
+________ test_catalog_reply_preserves_request_limit_and_clears_on_close ________
+
+catalog = (<swapnet.market_application.Application object at 0x10b2b0390>, [1700000010])
+
+    def test_catalog_reply_preserves_request_limit_and_clears_on_close(catalog):
+        app, now = catalog
+        accepted = []
+    
+        def send(peer, command, raw):
+            if command == 'swprov':
+                accepted.append(loads(raw)['body']['identity'])
+            return True
+    
+        app.send = send
+        request(app, limit=1)
+        app.tick()
+        now[0] += 5
+        app.tick()
+        assert accepted == ['alpha']
+    
+        request(app, after='alpha')
+        app.peer_disconnected(1)
+        now[0] += 5
+        app.tick()
+>       assert accepted == ['alpha']
+E       AssertionError: assert ['alpha', 'bravo', 'charlie'] == ['alpha']
+E         
+E         Left contains 2 more items, first extra item: 'bravo'
+E         Use -v to get more diff
+
+tests/test_provider_catalog_reply.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_provider_catalog_reply.py::test_catalog_reply_retries_the_unsent_provider_in_order
+FAILED tests/test_provider_catalog_reply.py::test_catalog_reply_preserves_request_limit_and_clears_on_close
+2 failed in 0.29s
