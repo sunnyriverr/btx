@@ -1,0 +1,226 @@
+FFFFFFFF..................                                               [100%]
+=================================== FAILURES ===================================
+__________ test_finalized_evm_refund_releases_capacity_after_restart ___________
+
+evm_pair = <test_execution_v2.Pair object at 0x1069afa10>
+
+    def test_finalized_evm_refund_releases_capacity_after_restart(evm_pair):
+>       p=evm_pair;m=refunded_remote(p);m.tick_one(p.sid);before=accounting(p)
+                     ^^^^^^^^^^^^^^^^^^
+
+tests/test_timestamp_capacity.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_timestamp_capacity.py:42: in refunded_remote
+    maker.receive_reference('alice',p.sid,{'agreement_id':state['agreement_id'],'leg':'a','reference':ref})
+swapnet/coordinator.py:302: in receive_reference
+    require(obs.present and obs.exact_terms and obs.canonical and not obs.conflicting
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FUNDING_UNVERIFIED'
+message = 'Funding receipt does not match the agreed output'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FUNDING_UNVERIFIED: Funding receipt does not match the agreed output
+
+swapnet/errors.py:11: SwapError
+___________ test_nonfinal_or_durable_local_funding_stays_held[False] ___________
+
+evm_pair = <test_execution_v2.Pair object at 0x1068cab10>, funded = False
+
+    @pytest.mark.parametrize('funded',[False,True])
+    def test_nonfinal_or_durable_local_funding_stays_held(evm_pair,funded):
+>       p=evm_pair;m=refunded_remote(p,finalized=funded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_timestamp_capacity.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_timestamp_capacity.py:42: in refunded_remote
+    maker.receive_reference('alice',p.sid,{'agreement_id':state['agreement_id'],'leg':'a','reference':ref})
+swapnet/coordinator.py:302: in receive_reference
+    require(obs.present and obs.exact_terms and obs.canonical and not obs.conflicting
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FUNDING_UNVERIFIED'
+message = 'Funding receipt does not match the agreed output'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FUNDING_UNVERIFIED: Funding receipt does not match the agreed output
+
+swapnet/errors.py:11: SwapError
+___________ test_nonfinal_or_durable_local_funding_stays_held[True] ____________
+
+evm_pair = <test_execution_v2.Pair object at 0x1068e07d0>, funded = True
+
+    @pytest.mark.parametrize('funded',[False,True])
+    def test_nonfinal_or_durable_local_funding_stays_held(evm_pair,funded):
+>       p=evm_pair;m=refunded_remote(p,finalized=funded)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_timestamp_capacity.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_timestamp_capacity.py:42: in refunded_remote
+    maker.receive_reference('alice',p.sid,{'agreement_id':state['agreement_id'],'leg':'a','reference':ref})
+swapnet/coordinator.py:302: in receive_reference
+    require(obs.present and obs.exact_terms and obs.canonical and not obs.conflicting
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FUNDING_UNVERIFIED'
+message = 'Funding receipt does not match the agreed output'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FUNDING_UNVERIFIED: Funding receipt does not match the agreed output
+
+swapnet/errors.py:11: SwapError
+___________ test_invalid_refund_observation_keeps_position[change0] ____________
+
+evm_pair = <test_execution_v2.Pair object at 0x106884c10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106885950>
+change = {'canonical': False}
+
+    @pytest.mark.parametrize('change',[{'canonical':False},{'exact_terms':False},{'conflicting':True},{'observed_at':0}])
+    def test_invalid_refund_observation_keeps_position(evm_pair,monkeypatch,change):
+>       p=evm_pair;m=refunded_remote(p)
+                     ^^^^^^^^^^^^^^^^^^
+
+tests/test_timestamp_capacity.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_timestamp_capacity.py:42: in refunded_remote
+    maker.receive_reference('alice',p.sid,{'agreement_id':state['agreement_id'],'leg':'a','reference':ref})
+swapnet/coordinator.py:302: in receive_reference
+    require(obs.present and obs.exact_terms and obs.canonical and not obs.conflicting
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FUNDING_UNVERIFIED'
+message = 'Funding receipt does not match the agreed output'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FUNDING_UNVERIFIED: Funding receipt does not match the agreed output
+
+swapnet/errors.py:11: SwapError
+___________ test_invalid_refund_observation_keeps_position[change1] ____________
+
+evm_pair = <test_execution_v2.Pair object at 0x10689e610>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10689dd10>
+change = {'exact_terms': False}
+
+    @pytest.mark.parametrize('change',[{'canonical':False},{'exact_terms':False},{'conflicting':True},{'observed_at':0}])
+    def test_invalid_refund_observation_keeps_position(evm_pair,monkeypatch,change):
+>       p=evm_pair;m=refunded_remote(p)
+                     ^^^^^^^^^^^^^^^^^^
+
+tests/test_timestamp_capacity.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_timestamp_capacity.py:42: in refunded_remote
+    maker.receive_reference('alice',p.sid,{'agreement_id':state['agreement_id'],'leg':'a','reference':ref})
+swapnet/coordinator.py:302: in receive_reference
+    require(obs.present and obs.exact_terms and obs.canonical and not obs.conflicting
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FUNDING_UNVERIFIED'
+message = 'Funding receipt does not match the agreed output'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FUNDING_UNVERIFIED: Funding receipt does not match the agreed output
+
+swapnet/errors.py:11: SwapError
+___________ test_invalid_refund_observation_keeps_position[change2] ____________
+
+evm_pair = <test_execution_v2.Pair object at 0x106959a50>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106958510>
+change = {'conflicting': True}
+
+    @pytest.mark.parametrize('change',[{'canonical':False},{'exact_terms':False},{'conflicting':True},{'observed_at':0}])
+    def test_invalid_refund_observation_keeps_position(evm_pair,monkeypatch,change):
+>       p=evm_pair;m=refunded_remote(p)
+                     ^^^^^^^^^^^^^^^^^^
+
+tests/test_timestamp_capacity.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_timestamp_capacity.py:42: in refunded_remote
+    maker.receive_reference('alice',p.sid,{'agreement_id':state['agreement_id'],'leg':'a','reference':ref})
+swapnet/coordinator.py:302: in receive_reference
+    require(obs.present and obs.exact_terms and obs.canonical and not obs.conflicting
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FUNDING_UNVERIFIED'
+message = 'Funding receipt does not match the agreed output'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FUNDING_UNVERIFIED: Funding receipt does not match the agreed output
+
+swapnet/errors.py:11: SwapError
+___________ test_invalid_refund_observation_keeps_position[change3] ____________
+
+evm_pair = <test_execution_v2.Pair object at 0x106b60410>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106b60ad0>
+change = {'observed_at': 0}
+
+    @pytest.mark.parametrize('change',[{'canonical':False},{'exact_terms':False},{'conflicting':True},{'observed_at':0}])
+    def test_invalid_refund_observation_keeps_position(evm_pair,monkeypatch,change):
+>       p=evm_pair;m=refunded_remote(p)
+                     ^^^^^^^^^^^^^^^^^^
+
+tests/test_timestamp_capacity.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_timestamp_capacity.py:42: in refunded_remote
+    maker.receive_reference('alice',p.sid,{'agreement_id':state['agreement_id'],'leg':'a','reference':ref})
+swapnet/coordinator.py:302: in receive_reference
+    require(obs.present and obs.exact_terms and obs.canonical and not obs.conflicting
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FUNDING_UNVERIFIED'
+message = 'Funding receipt does not match the agreed output'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FUNDING_UNVERIFIED: Funding receipt does not match the agreed output
+
+swapnet/errors.py:11: SwapError
+__________ test_later_remote_reorg_cannot_reauthorize_cancelled_maker __________
+
+evm_pair = <test_execution_v2.Pair object at 0x10692ead0>
+
+    def test_later_remote_reorg_cannot_reauthorize_cancelled_maker(evm_pair):
+>       p=evm_pair;m=refunded_remote(p);m.tick_one(p.sid)
+                     ^^^^^^^^^^^^^^^^^^
+
+tests/test_timestamp_capacity.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_timestamp_capacity.py:42: in refunded_remote
+    maker.receive_reference('alice',p.sid,{'agreement_id':state['agreement_id'],'leg':'a','reference':ref})
+swapnet/coordinator.py:302: in receive_reference
+    require(obs.present and obs.exact_terms and obs.canonical and not obs.conflicting
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'FUNDING_UNVERIFIED'
+message = 'Funding receipt does not match the agreed output'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: FUNDING_UNVERIFIED: Funding receipt does not match the agreed output
+
+swapnet/errors.py:11: SwapError
+=========================== short test summary info ============================
+FAILED tests/test_timestamp_capacity.py::test_finalized_evm_refund_releases_capacity_after_restart
+FAILED tests/test_timestamp_capacity.py::test_nonfinal_or_durable_local_funding_stays_held[False]
+FAILED tests/test_timestamp_capacity.py::test_nonfinal_or_durable_local_funding_stays_held[True]
+FAILED tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change0]
+FAILED tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change1]
+FAILED tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change2]
+FAILED tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change3]
+FAILED tests/test_timestamp_capacity.py::test_later_remote_reorg_cannot_reauthorize_cancelled_maker
+8 failed, 18 passed in 14.23s
