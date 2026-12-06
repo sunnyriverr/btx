@@ -1,0 +1,25 @@
+2026-12-06T00:18:43.697000Z TestFramework (INFO): PRNG seed is: 4314607923344724843
+2026-12-06T00:18:43.697000Z TestFramework (INFO): Initializing test directory <home>/Documents/Playground/work/btx-lanes/session-1/jpp-swapnet-closeout-1206/wallet/regtest-stock
+2026-12-06T00:18:44.519000Z TestFramework (ERROR): Unexpected exception
+Traceback (most recent call last):
+  File "<checkout>/test/functional/test_framework/test_framework.py", line 153, in main
+    self.run_test()
+  File "<checkout>/test/functional/feature_swapnet_unnamed_wallet.py", line 41, in run_test
+    quote = node.requestswapquote(request)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/test/functional/test_framework/coverage.py", line 50, in __call__
+    return_val = self.auth_service_proxy_instance.__call__(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/test/functional/test_framework/authproxy.py", line 151, in __call__
+    raise JSONRPCException(response['error'], status)
+test_framework.authproxy.JSONRPCException: NATIVE_RPC: Native chain/wallet operation failed; inspect the node status (-1)
+2026-12-06T00:18:44.571000Z TestFramework (INFO): Not stopping nodes as test failed. The dangling processes will be cleaned up later.
+2026-12-06T00:18:44.571000Z TestFramework (WARNING): Not cleaning up dir <home>/Documents/Playground/work/btx-lanes/session-1/jpp-swapnet-closeout-1206/wallet/regtest-stock
+2026-12-06T00:18:44.571000Z TestFramework (ERROR): Test failed. Test logging available at <home>/Documents/Playground/work/btx-lanes/session-1/jpp-swapnet-closeout-1206/wallet/regtest-stock/test_framework.log
+2026-12-06T00:18:44.571000Z TestFramework (ERROR): 
+2026-12-06T00:18:44.571000Z TestFramework (ERROR): Hint: Call <checkout>/test/functional/combine_logs.py '<home>/Documents/Playground/work/btx-lanes/session-1/jpp-swapnet-closeout-1206/wallet/regtest-stock' to consolidate all logs
+2026-12-06T00:18:44.571000Z TestFramework (ERROR): 
+2026-12-06T00:18:44.571000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-12-06T00:18:44.571000Z TestFramework (ERROR): https://github.com/btxchain/btx/issues
+2026-12-06T00:18:44.571000Z TestFramework (ERROR): 
+[node 0] Cleaning up leftover process
