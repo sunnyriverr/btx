@@ -1,0 +1,21 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_swap_health_counts_every_retained_session ________________
+
+tmp_path = PosixPath('/private/var/folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/pytest-of-wildwood/pytest-52/test_swap_health_counts_every_0')
+
+    def test_swap_health_counts_every_retained_session(tmp_path):
+        with _book(tmp_path / 'state.sqlite') as book:
+            app = SimpleNamespace(store=book.store, journal=book, last_tick_error=None)
+            assert Application.rpc_getswaphealth(app, OWNER)['sessions'] == 0
+    
+            _session(book, HIGH)
+            _add_history(book, 'cancelled', 520)
+            assert len(book.all()) == 512
+>           assert Application.rpc_getswaphealth(app, OWNER)['sessions'] == 521
+E           assert 512 == 521
+
+tests/test_journal_reader_completeness.py:360: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_journal_reader_completeness.py::test_swap_health_counts_every_retained_session
+1 failed, 14 deselected in 0.08s
