@@ -1,0 +1,36 @@
+✔ one rendered mempool point per delivered observation, including equal readings (12.332125ms)
+✔ the last sixty genuine observations survive unrelated redraws (13.394666ms)
+✖ native connection changes reset Network observations, while polls and navigation preserve them (54.88575ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.457542
+
+✖ failing tests:
+
+test at badge/stock/gui/atlas/tests/mempool-history.test.mjs:46:1
+✖ native connection changes reset Network observations, while polls and navigation preserve them (54.88575ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   text: 'LIVE LOCAL',
+  +   warning: false
+  -   text: 'NODE UNAVAILABLE',
+  -   warning: true
+    }
+  
+      at TestContext.<anonymous> (file://badge/stock/gui/atlas/tests/mempool-history.test.mjs:142:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { text: 'LIVE LOCAL', warning: false },
+    expected: { text: 'NODE UNAVAILABLE', warning: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
