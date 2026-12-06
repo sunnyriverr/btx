@@ -1,6 +1,6 @@
 # swapnet: document directory RPC request schemas
 
-Base `6cec29758fc9388515a1fa90d6c9cd4992d5aae9`. Candidate `2b36d7561a17d207b6812353411b0e4e9d18e664`.
+Base `6cec29758fc9388515a1fa90d6c9cd4992d5aae9`. Candidate `64b6f03d9722d0ab56a7dc1bd68b1ab8eef00dd4`.
 
 macOS ARM64, Python 3.11.14. All four schema tests failed on stock because the files were absent. The candidate passed all four and 47 adjacent market and RPC catalog cases. The tests check empty requests, independent filters, positive decimal strings, and unexpected fields.
 
