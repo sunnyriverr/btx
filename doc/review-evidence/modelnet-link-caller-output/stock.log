@@ -1,0 +1,58 @@
+test_absolute_output_keeps_its_path (__main__.ModelCliLinkTest) ... ok
+test_legacy_output_expands_tilde (__main__.ModelCliLinkTest) ... ok
+test_legacy_output_stays_local_and_requires_force_to_replace (__main__.ModelCliLinkTest) ... ok
+test_literal_tilde_in_native_operand_remains_literal (__main__.ModelCliLinkTest) ... FAIL
+test_no_output_operand_uses_native_stdout (__main__.ModelCliLinkTest) ... ok
+test_out_dash_requests_stdout (__main__.ModelCliLinkTest) ... ok
+test_out_equals_dash_requests_stdout (__main__.ModelCliLinkTest) ... ok
+test_out_equals_path_writes_in_caller_directory (__main__.ModelCliLinkTest) ... FAIL
+test_out_path_writes_in_caller_directory (__main__.ModelCliLinkTest) ... FAIL
+test_positional_dash_requests_stdout (__main__.ModelCliLinkTest) ... ok
+test_positional_path_writes_in_caller_directory (__main__.ModelCliLinkTest) ... FAIL
+test_stdout_flag_is_unchanged (__main__.ModelCliLinkTest) ... ok
+test_stdout_flag_overrides_explicit_file (__main__.ModelCliLinkTest) ... ok
+
+======================================================================
+FAIL: test_literal_tilde_in_native_operand_remains_literal (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-caller-output-paths-1206/link/stock/test/util/modelnet_cli_link_test.py", line 124, in test_literal_tilde_in_native_operand_remains_literal
+    self.assert_export(path, path)
+  File "work/btx-lanes/session-2/daily-caller-output-paths-1206/link/stock/test/util/modelnet_cli_link_test.py", line 83, in assert_export
+    self.assertTrue(expected.is_file(),
+AssertionError: False is not true : Caller card missing. Helper reported '~/fixture.btx'; card in helper directory: True.
+
+======================================================================
+FAIL: test_out_equals_path_writes_in_caller_directory (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-caller-output-paths-1206/link/stock/test/util/modelnet_cli_link_test.py", line 120, in test_out_equals_path_writes_in_caller_directory
+    self.assert_export(path, f'--out={path}')
+  File "work/btx-lanes/session-2/daily-caller-output-paths-1206/link/stock/test/util/modelnet_cli_link_test.py", line 83, in assert_export
+    self.assertTrue(expected.is_file(),
+AssertionError: False is not true : Caller card missing. Helper reported 'cards/fixture.btx'; card in helper directory: True.
+
+======================================================================
+FAIL: test_out_path_writes_in_caller_directory (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-caller-output-paths-1206/link/stock/test/util/modelnet_cli_link_test.py", line 116, in test_out_path_writes_in_caller_directory
+    self.assert_export(path, '--out', path)
+  File "work/btx-lanes/session-2/daily-caller-output-paths-1206/link/stock/test/util/modelnet_cli_link_test.py", line 83, in assert_export
+    self.assertTrue(expected.is_file(),
+AssertionError: False is not true : Caller card missing. Helper reported 'cards/fixture.btx'; card in helper directory: True.
+
+======================================================================
+FAIL: test_positional_path_writes_in_caller_directory (__main__.ModelCliLinkTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-caller-output-paths-1206/link/stock/test/util/modelnet_cli_link_test.py", line 112, in test_positional_path_writes_in_caller_directory
+    self.assert_export(path, path)
+  File "work/btx-lanes/session-2/daily-caller-output-paths-1206/link/stock/test/util/modelnet_cli_link_test.py", line 83, in assert_export
+    self.assertTrue(expected.is_file(),
+AssertionError: False is not true : Caller card missing. Helper reported './cards/fixture card.btx'; card in helper directory: True.
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.234s
+
+FAILED (failures=4)
