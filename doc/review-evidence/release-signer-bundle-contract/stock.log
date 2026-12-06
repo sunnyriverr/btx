@@ -1,0 +1,27 @@
+test_signer_mismatch_restores_unsigned_bundle (__main__.SignReleaseBundleTest) ... ERROR
+test_signs_rechecks_and_pins_fingerprint (__main__.SignReleaseBundleTest) ... ERROR
+
+======================================================================
+ERROR: test_signer_mismatch_restores_unsigned_bundle (__main__.SignReleaseBundleTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-release-signer-handoff-1206/signer/stock/test/util/sign_release_bundle_test.py", line 84, in test_signer_mismatch_restores_unsigned_bundle
+    self.module.main([
+  File "work/btx-lanes/session-2/daily-release-signer-handoff-1206/signer/stock/scripts/release/sign_release_bundle.py", line 32, in main
+    _, manifest = publisher.ensure_bundle(bundle_dir)
+ValueError: too many values to unpack (expected 2)
+
+======================================================================
+ERROR: test_signs_rechecks_and_pins_fingerprint (__main__.SignReleaseBundleTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-release-signer-handoff-1206/signer/stock/test/util/sign_release_bundle_test.py", line 60, in test_signs_rechecks_and_pins_fingerprint
+    exit_code = self.module.main([
+  File "work/btx-lanes/session-2/daily-release-signer-handoff-1206/signer/stock/scripts/release/sign_release_bundle.py", line 32, in main
+    _, manifest = publisher.ensure_bundle(bundle_dir)
+ValueError: too many values to unpack (expected 2)
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.022s
+
+FAILED (errors=2)
