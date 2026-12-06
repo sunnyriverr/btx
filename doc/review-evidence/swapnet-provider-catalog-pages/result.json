@@ -1,0 +1,52 @@
+{
+  "scope": "ordinary signed provider catalogs on loopback regtest",
+  "base": "6cec29758fc9388515a1fa90d6c9cd4992d5aae9",
+  "candidate": "0e08c00c7533bdfb44f4e4aae69851c257345783",
+  "binaries": {
+    "btxd": "07c5d56dc0abcaae6985083cdfd270856e0c9e8279af34678129aafedac9f531",
+    "btx-cli": "10242217f7f8994d829c0630417362dd92c04550982e2cb65587a0c9fbe18f71"
+  },
+  "cases": [
+    {
+      "case": "upgraded-peers",
+      "expected": 36,
+      "observed": 36,
+      "exact_signed_records": true,
+      "cli_matches_rpc": true,
+      "seconds_to_readback": 38.51,
+      "node_state_unchanged": true,
+      "no_swaps": true
+    },
+    {
+      "case": "older-requester",
+      "expected": 2,
+      "observed": 2,
+      "exact_signed_records": true,
+      "cli_matches_rpc": true,
+      "seconds_to_readback": 0.26,
+      "node_state_unchanged": true,
+      "no_swaps": true
+    },
+    {
+      "case": "older-responder",
+      "expected": 2,
+      "observed": 2,
+      "exact_signed_records": true,
+      "cli_matches_rpc": true,
+      "seconds_to_readback": 3.82,
+      "node_state_unchanged": true,
+      "no_swaps": true
+    }
+  ],
+  "status": "PASS",
+  "stage": "finished",
+  "exit_codes": {
+    "older-responder-observer": 0,
+    "older-responder-relay": 0,
+    "older-requester-observer": 0,
+    "older-requester-relay": 0,
+    "upgraded-peers-observer": 0,
+    "upgraded-peers-relay": 0,
+    "signer": 0
+  }
+}

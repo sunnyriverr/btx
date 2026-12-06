@@ -1,0 +1,56 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_catalog_reply_retries_the_unsent_provider_in_order ____________
+
+catalog = (<swapnet.market_application.Application object at 0x1015d1e50>, [1700000005])
+
+    def test_catalog_reply_retries_the_unsent_provider_in_order(catalog):
+        app, now = catalog
+        attempts = []
+        accepted = []
+    
+        def send(peer, command, raw):
+            assert (peer, command) == (1, 'swprov')
+            envelope = loads(raw)
+            name = envelope['body']['identity']
+            attempts.append(name)
+            if len(attempts) == 1:
+                return False
+            accepted.append(name)
+            return True
+    
+        app.send = send
+        request(app, after='alpha')
+        app.tick()
+        assert attempts == ['bravo']
+        assert accepted == []
+    
+        # A second tick without elapsed time neither retries nor passes the cursor.
+        app.tick()
+        assert attempts == ['bravo']
+    
+        now[0] += 5
+>       app.tick()
+
+tests/test_provider_catalog_reply.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+swapnet/market_application.py:728: in tick
+    self.provider_pages.tick(self.now(), self.send)
+swapnet/provider_pages.py:64: in tick
+    state.legacy_sent = bool(send(peer, 'swget', dumps({'after': '', 'limit': 32}).decode()))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+peer = 1, command = 'swget', raw = '{"after":"","limit":32}'
+
+    def send(peer, command, raw):
+>       assert (peer, command) == (1, 'swprov')
+E       AssertionError: assert (1, 'swget') == (1, 'swprov')
+E         
+E         At index 1 diff: 'swget' != 'swprov'
+E         Use -v to get more diff
+
+tests/test_provider_catalog_reply.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_provider_catalog_reply.py::test_catalog_reply_retries_the_unsent_provider_in_order
+1 failed, 1 deselected in 0.15s

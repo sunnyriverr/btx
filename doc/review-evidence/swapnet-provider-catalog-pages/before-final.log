@@ -1,0 +1,27 @@
+<home>/Documents/Playground/work/btx-lanes/session-1/swapnet-discovery-completeness-1206/native-preflight/source/contrib/swapnet/swapnet/market_application.py
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_provider_catalog_converges[36] ______________________
+
+network = ({0: <swapnet.market_application.Application object at 0x10b2b9410>, 1: <swapnet.market_application.Application object...nature': '/HMTNSAW168KMrKwhm02ET7z/5OCtt/pkxcD4NnPhexmVWx/Q5YKE49zHWvuypHcNN1bAGqBgd8UslzPscFVBQ=='}), ...], [], set())
+count = 36
+
+    @pytest.mark.parametrize('count', [2, 16, 36])
+    def test_provider_catalog_converges(network, count):
+        apps, seed, step, seen, _, _ = network
+        expected = seed(count)
+        for peer in (0, 1):
+            apps[peer].peer_connected(1 - peer)
+        step(80)
+        observed = read(apps[0])
+>       assert observed == expected, (len(observed), len(expected), sorted(set(expected)-set(observed)))
+E       AssertionError: (32, 36, ['provider-032', 'provider-033', 'provider-034', 'provider-035'])
+E       assert ['provider-00...der-005', ...] == ['provider-00...der-005', ...]
+E         
+E         Right contains 4 more items, first extra item: 'provider-032'
+E         Use -v to get more diff
+
+test_provider_pages.py:84: AssertionError
+=========================== short test summary info ============================
+FAILED test_provider_pages.py::test_provider_catalog_converges[36] - Assertio...
+1 failed, 8 deselected in 0.21s

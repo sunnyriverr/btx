@@ -1,0 +1,41 @@
+{
+  "candidate": "0e08c00c7533bdfb44f4e4aae69851c257345783",
+  "baseline": "6cec29758fc9388515a1fa90d6c9cd4992d5aae9",
+  "suite": {
+    "passes": 753,
+    "failures": 55,
+    "skips": 1,
+    "passed_subtests": 52
+  },
+  "loopback": {
+    "modules": [
+      "test_refused_connection_controls",
+      "test_refused_connection_recovery",
+      "test_timeout_refund_recovery"
+    ],
+    "initial_socket_permission_failures": 47,
+    "passed_after_loopback_enabled": 58
+  },
+  "timestamp_capacity": {
+    "identical_stock_and_candidate_failures": [
+      "FAILED tests/test_timestamp_capacity.py::test_finalized_evm_refund_releases_capacity_after_restart",
+      "FAILED tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change0]",
+      "FAILED tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change1]",
+      "FAILED tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change2]",
+      "FAILED tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change3]",
+      "FAILED tests/test_timestamp_capacity.py::test_later_remote_reorg_cannot_reauthorize_cancelled_maker",
+      "FAILED tests/test_timestamp_capacity.py::test_nonfinal_or_durable_local_funding_stays_held[False]",
+      "FAILED tests/test_timestamp_capacity.py::test_nonfinal_or_durable_local_funding_stays_held[True]"
+    ],
+    "reason": "FUNDING_UNVERIFIED: Funding receipt does not match the agreed output"
+  },
+  "bounded_composition": {
+    "related_prs": [
+      1182,
+      1175,
+      1183
+    ],
+    "tests_passed": 23,
+    "test_only_adjustment": "Existing #1182 callback ignores the independently scheduled legacy swget frame."
+  }
+}

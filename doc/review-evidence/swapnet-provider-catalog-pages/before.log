@@ -1,0 +1,26 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ test_provider_catalog_converges[36] ______________________
+
+network = ({0: <swapnet.market_application.Application object at 0x10933f510>, 1: <swapnet.market_application.Application object...}, 'signature': 'AKaZcqkjbr5zMMRyYFUxuVAQKNe8VpO+sKm4pwAD+4d+cL/tbVR3h99CpBjvgEnAB+Av4+iS75ULsH0Y22RtDg=='}), ...], [])
+count = 36
+
+    @pytest.mark.parametrize('count', [2, 36])
+    def test_provider_catalog_converges(network, count):
+        apps, seed, step, _, _ = network
+        expected = seed(count)
+        for peer, app in apps.items():
+            app.peer_connected(1 - peer)
+        step(80)
+        observed = read(apps[0])
+>       assert observed == expected, (len(observed), len(expected), sorted(set(expected)-set(observed)))
+E       AssertionError: (32, 36, ['provider-032', 'provider-033', 'provider-034', 'provider-035'])
+E       assert ['provider-00...der-005', ...] == ['provider-00...der-005', ...]
+E         
+E         Right contains 4 more items, first extra item: 'provider-032'
+E         Use -v to get more diff
+
+tests/test_provider_pages.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_provider_pages.py::test_provider_catalog_converges[36] - As...
+1 failed, 1 passed in 0.41s
