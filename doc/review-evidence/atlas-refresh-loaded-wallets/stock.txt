@@ -1,0 +1,94 @@
+✖ confirmed Open adds the new wallet without losing the current selection (51.680125ms)
+✖ confirmed Close removes a closed selection and its balance (2.471625ms)
+✔ a declined native confirmation leaves the loaded list and wallet untouched (0.916833ms)
+✔ a native result after leaving the Wallet workspace does not reload the abandoned view (1.581ms)
+✖ a refreshed list from a different connection cannot replace the active wallet (0.804ms)
+✖ a failed list refresh keeps the current wallet and reports the read failure (0.775125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 115.098208
+
+✖ failing tests:
+
+test at wallets/stock/atlas/tests/wallet-loaded-list.test.mjs:69:1
+✖ confirmed Open adds the new wallet without losing the current selection (51.680125ms)
+  AssertionError [ERR_ASSERTION]: the open wallet is selectable without navigating
+  + actual - expected
+  
+    [
+      '',
+      'alpha',
+  -   'beta'
+    ]
+  
+      at TestContext.<anonymous> (wallets/stock/atlas/tests/wallet-loaded-list.test.mjs:75:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '', 'alpha' ],
+    expected: [ '', 'alpha', 'beta' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at wallets/stock/atlas/tests/wallet-loaded-list.test.mjs:81:1
+✖ confirmed Close removes a closed selection and its balance (2.471625ms)
+  AssertionError [ERR_ASSERTION]: the closed wallet disappears without navigating
+  + actual - expected
+  
+    [
+      '',
+  +   'alpha'
+  -   'beta'
+    ]
+  
+      at TestContext.<anonymous> (wallets/stock/atlas/tests/wallet-loaded-list.test.mjs:88:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '', 'alpha' ],
+    expected: [ '', 'beta' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at wallets/stock/atlas/tests/wallet-loaded-list.test.mjs:117:1
+✖ a refreshed list from a different connection cannot replace the active wallet (0.804ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (wallets/stock/atlas/tests/wallet-loaded-list.test.mjs:120:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at wallets/stock/atlas/tests/wallet-loaded-list.test.mjs:127:1
+✖ a failed list refresh keeps the current wallet and reports the read failure (0.775125ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Could not refresh loaded wallets: Wallet list unavailable/. Input:
+  
+  'WalletSelf-custody remains in btxd. Signing and broadcasting have independent native reviews.Loaded walletSelect a loaded walletalphaCreateOpenRestoreAvailable17.00000000 BTXSpendable on this nodePending—Not confirmedImmature—Not yet spendableOverviewSendReceiveHistoryCoinsAddress bookAddressesSign / VerifyPSBTManagealphaWatch-only / external signing wallet. The node still owns the watch.SendReceiveTransactionsPeers holding this chainTimeCategoryAmountAddressconfirmationsNo recent transactions in this wallet.0–0 of 0 shown within the loaded scopePreviousNextMore wallet operationsWallet and recovery functions49 templates · 49 displayed · Availability follows native helpWallet stategetwalletinforeadExact wallet balancesgetbalancesreadAddress book groupslistaddressgroupingsreadLocked coinslistlockunspentreadTransaction historylisttransactionsreadCoin controllistunspentreadWallet transactiongettransactionreadAddress detailsgetaddressinforeadReceived addresseslistreceivedbyaddressreadLabelslistlabelsreadAddresses for labelgetaddressesbylabelreadDecode PSBTdecodepsbtreadAnalyze PSBTanalyzepsbtreadDecode transactiondecoderawtransactionreadVerify signed messageverifymessagereadWatch-only balancegetbalancewatchreadHistorical balancegetbalanceatheightreadCreate walletcreatewalletwriteOpen walletloadwalletwriteClose walletunloadwalletwriteRestore backuprestorewalletwriteMigrate legacy walletmigratewalletwriteBack up walletbackupwalletwriteEncrypt walletencryptwalletwriteUnlock wallet temporarilywalletpassphrasewriteChange passphrasewalletpassphrasechangewriteLock walletwalletlockwriteNew receiving addressgetnewaddresswriteSet address labelsetlabelwriteLock/unlock selected coinslockunspentwriteSet default feesettxfeewriteReplace transaction feebumpfeefinancialCreate fee-bump PSBTpsbtbumpfeewriteAbandon eligible transactionabandontransactionwriteRescan walletrescanblockchainwriteSign messagesignmessagewritePrepare funded PSBTwalletcreatefundedpsbtwriteSign/process PSBTwalletprocesspsbtfinancialFinalize PSBTfinalizepsbtwriteBroadcast reviewed transactionsendrawtransactionfinancialCombine PSBTscombinepsbtwriteJoin PSBTsjoinpsbtswriteUpdate PSBT UTXOsutxoupdatepsbtwriteImport descriptorsimportdescriptorswriteInspect wallet descriptorslistdescriptorswriteAdvanced direct sendsendtoaddressfinancialAdvanced multi-recipient sendsendmanyfinancialEnumerate signersenumeratesignersreadDisplay address on devicewalletdisplayaddresswrite'
+  
+      at TestContext.<anonymous> (wallets/stock/atlas/tests/wallet-loaded-list.test.mjs:130:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'WalletSelf-custody remains in btxd. Signing and broadcasting have independent native reviews.Loaded walletSelect a loaded walletalphaCreateOpenRestoreAvailable17.00000000 BTXSpendable on this nodePending—Not confirmedImmature—Not yet spendableOverviewSendReceiveHistoryCoinsAddress bookAddressesSign / VerifyPSBTManagealphaWatch-only / external signing wallet. The node still owns the watch.SendReceiveTransactionsPeers holding this chainTimeCategoryAmountAddressconfirmationsNo recent transactions in this wallet.0–0 of 0 shown within the loaded scopePreviousNextMore wallet operationsWallet and recovery functions49 templates · 49 displayed · Availability follows native helpWallet stategetwalletinforeadExact wallet balancesgetbalancesreadAddress book groupslistaddressgroupingsreadLocked coinslistlockunspentreadTransaction historylisttransactionsreadCoin controllistunspentreadWallet transactiongettransactionreadAddress detailsgetaddressinforeadReceived addresseslistreceivedbyaddressreadLabelslistlabelsreadAddresses for labelgetaddressesbylabelreadDecode PSBTdecodepsbtreadAnalyze PSBTanalyzepsbtreadDecode transactiondecoderawtransactionreadVerify signed messageverifymessagereadWatch-only balancegetbalancewatchreadHistorical balancegetbalanceatheightreadCreate walletcreatewalletwriteOpen walletloadwalletwriteClose walletunloadwalletwriteRestore backuprestorewalletwriteMigrate legacy walletmigratewalletwriteBack up walletbackupwalletwriteEncrypt walletencryptwalletwriteUnlock wallet temporarilywalletpassphrasewriteChange passphrasewalletpassphrasechangewriteLock walletwalletlockwriteNew receiving addressgetnewaddresswriteSet address labelsetlabelwriteLock/unlock selected coinslockunspentwriteSet default feesettxfeewriteReplace transaction feebumpfeefinancialCreate fee-bump PSBTpsbtbumpfeewriteAbandon eligible transactionabandontransactionwriteRescan walletrescanblockchainwriteSign messagesignmessagewritePrepare funded PSBTwalletcreatefundedpsbtwriteSign/process PSBTwalletprocesspsbtfinancialFinalize PSBTfinalizepsbtwriteBroadcast reviewed transactionsendrawtransactionfinancialCombine PSBTscombinepsbtwriteJoin PSBTsjoinpsbtswriteUpdate PSBT UTXOsutxoupdatepsbtwriteImport descriptorsimportdescriptorswriteInspect wallet descriptorslistdescriptorswriteAdvanced direct sendsendtoaddressfinancialAdvanced multi-recipient sendsendmanyfinancialEnumerate signersenumeratesignersreadDisplay address on devicewalletdisplayaddresswrite',
+    expected: /Could not refresh loaded wallets: Wallet list unavailable/,
+    operator: 'match',
+    diff: 'simple'
+  }
