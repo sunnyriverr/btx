@@ -1,0 +1,46 @@
+test_main_reuses_verified_download_after_header_timeout (__main__.BTXFaststartTest) ... ERROR
+test_download_snapshot_does_not_reuse_invalid_or_unpinned_bytes (__main__.BTXFaststartTest) ... ok
+
+======================================================================
+ERROR: test_main_reuses_verified_download_after_header_timeout (__main__.BTXFaststartTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1503, in open_local_file
+    stats = os.stat(localfile)
+FileNotFoundError: [Errno 2] No such file or directory: '<temporary-root>/tmpdnfq_a3c/snapshot.dat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<home>/Documents/Playground/work/btx-lanes/session-1/daily-qualification-handoffs-1207/snapshot/baseline-control/test/util/btx_faststart_test.py", line 703, in test_main_reuses_verified_download_after_header_timeout
+    self.assertEqual(self.module.main(args), 0)
+  File "<home>/Documents/Playground/work/btx-lanes/session-1/daily-qualification-handoffs-1207/snapshot/baseline-control/contrib/faststart/btx-faststart.py", line 893, in main
+    download_snapshot(snapshot_url, snapshot_path, snapshot_sha256)
+  File "<home>/Documents/Playground/work/btx-lanes/session-1/daily-qualification-handoffs-1207/snapshot/baseline-control/contrib/faststart/btx-faststart.py", line 438, in download_snapshot
+    with open_url(resolved_url, headers=headers) as response, tmp_path.open("wb") as handle:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1167, in _execute_mock_call
+    return self._mock_wraps(*args, **kwargs)
+  File "<home>/Documents/Playground/work/btx-lanes/session-1/daily-qualification-handoffs-1207/snapshot/baseline-control/contrib/faststart/btx-faststart.py", line 120, in open_url
+    return urllib.request.urlopen(source)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 214, in urlopen
+    return opener.open(url, data, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 517, in open
+    response = self._open(req, data)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 534, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 494, in _call_chain
+    result = func(*args)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1481, in file_open
+    return self.open_local_file(req)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/urllib/request.py", line 1520, in open_local_file
+    raise URLError(exp)
+urllib.error.URLError: <urlopen error [Errno 2] No such file or directory: '<temporary-root>/tmpdnfq_a3c/snapshot.dat'>
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.023s
+
+FAILED (errors=1)
