@@ -1,0 +1,33 @@
+test_failed_later_page_keeps_the_previous_set_and_allows_retry (__main__.GenManpagesTest) ... FAIL
+test_missing_binary_without_opt_in_still_refuses_before_generation (__main__.GenManpagesTest) ... ok
+test_missing_generated_page_keeps_the_previous_set (__main__.GenManpagesTest) ... FAIL
+test_opted_in_partial_build_generates_only_available_pages (__main__.GenManpagesTest) ... ok
+
+======================================================================
+FAIL: test_failed_later_page_keeps_the_previous_set_and_allows_retry (__main__.GenManpagesTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-release-output-isolation-1207/man/stock/test/util/gen_manpages_test.py", line 69, in test_failed_later_page_keeps_the_previous_set_and_allows_retry
+    self.assertEqual(self.read_pages(), before)
+AssertionError: {'btxd.1': b'updated btxd\n', 'unrelated.1': b'preserv[41 chars]i\n'} != {'btxd.1': b'old btxd\n', 'unrelated.1': b'preserve th[37 chars]i\n'}
+  {'btx-cli.1': b'old btx-cli\n',
+-  'btxd.1': b'updated btxd\n',
+?              ^^ ----
+
++  'btxd.1': b'old btxd\n',
+?              ^^
+
+   'unrelated.1': b'preserve this page\n'}
+
+======================================================================
+FAIL: test_missing_generated_page_keeps_the_previous_set (__main__.GenManpagesTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-release-output-isolation-1207/man/stock/test/util/gen_manpages_test.py", line 89, in test_missing_generated_page_keeps_the_previous_set
+    self.assertNotEqual(result.returncode, 0)
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.109s
+
+FAILED (failures=2)
