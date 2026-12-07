@@ -1,0 +1,162 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- <home>/Documents/Playground/work/btx-lanes/session-1/swapnet-mode-transitions-1201/.venv/bin/python
+rootdir: <checkout>/contrib/swapnet
+configfile: pyproject.toml
+collecting ... collected 32 items / 30 deselected / 2 selected
+
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[advanced-tip-eth] FAILED [ 50%]
+contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[advanced-tip-bsc] FAILED [100%]
+
+=================================== FAILURES ===================================
+______ test_balance_report_accounts_for_receipt_status[advanced-tip-eth] _______
+
+pair = 'eth', outcome = 'advanced-tip'
+tmp_path = PosixPath('<temporary-root>/pytest-of-wildwood/pytest-83/test_balance_report_accounts_f0')
+capsys = <_pytest.capture.CaptureFixture object at 0x106a1f390>
+
+    @pytest.mark.parametrize('pair', ['eth', 'bsc'])
+    @pytest.mark.parametrize('outcome', ['success', 'reverted', 'missing-status', 'advanced-tip', 'unbalanced'])
+    def test_balance_report_accounts_for_receipt_status(pair, outcome, tmp_path, capsys):
+        cfg = config(pair, tmp_path)
+        (tmp_path / 'lab.json').write_text(json.dumps(cfg))
+        a, b = '0x' + '11' * 20, '0x' + '22' * 20
+        initial = 100 * LAB['PAIRS'][pair]['coin']
+        amount = 50_000
+        locked = {'hash': 'lock', 'from': a, 'value': hex(amount)}
+        withdrawal = {'hash': 'withdrawal', 'from': b, 'value': '0x0'}
+        receipts = {
+            'lock': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x2'},
+            'withdrawal': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x3'},
+        }
+        transactions = [locked, withdrawal]
+        gas_a = 2
+        if outcome in ('reverted', 'missing-status'):
+            transactions.append({'hash': 'reverted-lock', 'from': a, 'value': hex(70_000)})
+            receipts['reverted-lock'] = {'gasUsed': '0x1', 'effectiveGasPrice': '0x5'}
+            if outcome == 'reverted':
+                receipts['reverted-lock']['status'] = '0x0'
+            gas_a += 5
+        balances = {a: initial - amount - gas_a, b: initial + amount - 3,
+                    LAB['CONTRACT']: 0}
+        if outcome == 'unbalanced':
+            balances[b] -= 1
+        balance_blocks = []
+    
+        class ReceiptRPC:
+            def __init__(self, node):
+                self.node = node
+    
+            def call(self, method, params=None, wallet=None):
+                if method == 'getswapwalletinfo':
+                    assert wallet == 'w'
+                    assert self.node in (cfg['a'], cfg['b'])
+                    address = a if self.node == cfg['a'] else b
+                    return {'foreign_accounts': [{'address': address, 'asset': cfg['cases'][0]['sell_asset']}]}
+                assert self.node == cfg['miners']['evm']
+                if method == 'eth_blockNumber':
+                    return '0x1'
+                if method == 'eth_getBlockByNumber':
+                    return {'transactions': transactions if params[0] == '0x1' else []}
+                if method == 'eth_getTransactionReceipt':
+                    return receipts[params[0]]
+                if method == 'eth_getBalance':
+                    account, block = params
+                    balance_blocks.append(block)
+                    # A later block contains an unrelated incoming transfer. It is outside the receipt scan.
+                    later_transfer = 100 if outcome == 'advanced-tip' and block == 'latest' and account == b else 0
+                    return hex(balances[account] + later_transfer)
+                pytest.fail(f'Unexpected lab RPC {method}')
+    
+        with patch.object(LAB['live_market'], 'RPC', ReceiptRPC):
+            if outcome == 'missing-status':
+                with pytest.raises(RuntimeError, match='receipt status'):
+                    LAB['main'](['balances', '--dir', str(tmp_path)])
+                assert capsys.readouterr().out == ''
+                return
+            exit_code = LAB['main'](['balances', '--dir', str(tmp_path)])
+    
+        report = json.loads(capsys.readouterr().out)
+>       assert exit_code == (1 if outcome == 'unbalanced' else 0), report
+E       AssertionError: {'contract_balance': 0, 'a': {'locked': 50000, 'gas': 2, 'received': 0}, 'b': {'locked': 0, 'gas': 3, 'received': 50100}, 'value_conserved': False}
+E       assert 1 == 0
+
+contrib/swapnet/tests/test_qualification_lab.py:287: AssertionError
+______ test_balance_report_accounts_for_receipt_status[advanced-tip-bsc] _______
+
+pair = 'bsc', outcome = 'advanced-tip'
+tmp_path = PosixPath('<temporary-root>/pytest-of-wildwood/pytest-83/test_balance_report_accounts_f1')
+capsys = <_pytest.capture.CaptureFixture object at 0x106bbf5d0>
+
+    @pytest.mark.parametrize('pair', ['eth', 'bsc'])
+    @pytest.mark.parametrize('outcome', ['success', 'reverted', 'missing-status', 'advanced-tip', 'unbalanced'])
+    def test_balance_report_accounts_for_receipt_status(pair, outcome, tmp_path, capsys):
+        cfg = config(pair, tmp_path)
+        (tmp_path / 'lab.json').write_text(json.dumps(cfg))
+        a, b = '0x' + '11' * 20, '0x' + '22' * 20
+        initial = 100 * LAB['PAIRS'][pair]['coin']
+        amount = 50_000
+        locked = {'hash': 'lock', 'from': a, 'value': hex(amount)}
+        withdrawal = {'hash': 'withdrawal', 'from': b, 'value': '0x0'}
+        receipts = {
+            'lock': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x2'},
+            'withdrawal': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x3'},
+        }
+        transactions = [locked, withdrawal]
+        gas_a = 2
+        if outcome in ('reverted', 'missing-status'):
+            transactions.append({'hash': 'reverted-lock', 'from': a, 'value': hex(70_000)})
+            receipts['reverted-lock'] = {'gasUsed': '0x1', 'effectiveGasPrice': '0x5'}
+            if outcome == 'reverted':
+                receipts['reverted-lock']['status'] = '0x0'
+            gas_a += 5
+        balances = {a: initial - amount - gas_a, b: initial + amount - 3,
+                    LAB['CONTRACT']: 0}
+        if outcome == 'unbalanced':
+            balances[b] -= 1
+        balance_blocks = []
+    
+        class ReceiptRPC:
+            def __init__(self, node):
+                self.node = node
+    
+            def call(self, method, params=None, wallet=None):
+                if method == 'getswapwalletinfo':
+                    assert wallet == 'w'
+                    assert self.node in (cfg['a'], cfg['b'])
+                    address = a if self.node == cfg['a'] else b
+                    return {'foreign_accounts': [{'address': address, 'asset': cfg['cases'][0]['sell_asset']}]}
+                assert self.node == cfg['miners']['evm']
+                if method == 'eth_blockNumber':
+                    return '0x1'
+                if method == 'eth_getBlockByNumber':
+                    return {'transactions': transactions if params[0] == '0x1' else []}
+                if method == 'eth_getTransactionReceipt':
+                    return receipts[params[0]]
+                if method == 'eth_getBalance':
+                    account, block = params
+                    balance_blocks.append(block)
+                    # A later block contains an unrelated incoming transfer. It is outside the receipt scan.
+                    later_transfer = 100 if outcome == 'advanced-tip' and block == 'latest' and account == b else 0
+                    return hex(balances[account] + later_transfer)
+                pytest.fail(f'Unexpected lab RPC {method}')
+    
+        with patch.object(LAB['live_market'], 'RPC', ReceiptRPC):
+            if outcome == 'missing-status':
+                with pytest.raises(RuntimeError, match='receipt status'):
+                    LAB['main'](['balances', '--dir', str(tmp_path)])
+                assert capsys.readouterr().out == ''
+                return
+            exit_code = LAB['main'](['balances', '--dir', str(tmp_path)])
+    
+        report = json.loads(capsys.readouterr().out)
+>       assert exit_code == (1 if outcome == 'unbalanced' else 0), report
+E       AssertionError: {'contract_balance': 0, 'a': {'locked': 50000, 'gas': 2, 'received': 0}, 'b': {'locked': 0, 'gas': 3, 'received': 50100}, 'value_conserved': False}
+E       assert 1 == 0
+
+contrib/swapnet/tests/test_qualification_lab.py:287: AssertionError
+=========================== short test summary info ============================
+FAILED contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[advanced-tip-eth] - AssertionError: {'contract_balance': 0, 'a': {'locked': 50000, 'gas': 2, 'received': 0}, 'b': {'locked': 0, 'gas': 3, 'received': 50100}, 'value_conserved': False}
+assert 1 == 0
+FAILED contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[advanced-tip-bsc] - AssertionError: {'contract_balance': 0, 'a': {'locked': 50000, 'gas': 2, 'received': 0}, 'b': {'locked': 0, 'gas': 3, 'received': 50100}, 'value_conserved': False}
+assert 1 == 0
+======================= 2 failed, 30 deselected in 0.12s =======================
