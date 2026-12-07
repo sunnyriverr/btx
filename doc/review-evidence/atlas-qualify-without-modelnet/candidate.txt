@@ -1,0 +1,35 @@
+Harness: candidate
+Producer source: 6cec29758fc9388515a1fa90d6c9cd4992d5aae9
+Both native fixture legs disable SwapNet and intentionally stop before mining.
+Launcher code: 1
+Qualification status: FAIL
+Checks: ['chain is regtest', 'getwalletinfo returns an object']
+First failure: Intentional fixture stop at getnewaddress (exit 79).
+Successful native reads / clean stop: [
+  {
+    "method": "getblockchaininfo",
+    "success": true,
+    "chain": "regtest",
+    "height": 0
+  },
+  {
+    "method": "createwallet",
+    "success": true
+  },
+  {
+    "method": "getblockchaininfo",
+    "success": true,
+    "chain": "regtest",
+    "height": 0
+  },
+  {
+    "method": "getwalletinfo",
+    "success": true,
+    "wallet_is_disposable": true
+  },
+  {
+    "method": "stop",
+    "success": true
+  }
+]
+Owned scratch directory removed.
