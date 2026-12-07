@@ -12,3 +12,4 @@ Real Anvil, chain reorgs, native funded settlement and production nodes are outs
 - [after.log](after.log)
 - [adjacent.log](adjacent.log)
 - [composition.log](composition.log)
+- [stock-controls.log](stock-controls.log)
