@@ -1,0 +1,41 @@
+test_absolute_card_and_direct_references_keep_default_mode (__main__.ModelCliGetTest) ... ok
+test_documented_relative_card_uses_callers_file (__main__.ModelCliGetTest) ... FAIL
+test_explicit_mode_is_forwarded (__main__.ModelCliGetTest) ... ok
+test_helper_side_card_with_same_name_does_not_win (__main__.ModelCliGetTest) ... FAIL
+test_local_noncard_does_not_replace_a_model_name (__main__.ModelCliGetTest) ... ok
+test_spend_options_are_refused_before_helper_call (__main__.ModelCliGetTest) ... ok
+
+======================================================================
+FAIL: test_documented_relative_card_uses_callers_file (__main__.ModelCliGetTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-share-card-1207/get/stock/test/util/modelnet_cli_get_test.py", line 80, in test_documented_relative_card_uses_callers_file
+    self.assert_get(("./model.btx",), os.path.join(os.path.realpath(self.caller), "./model.btx"),
+  File "work/btx-lanes/session-2/daily-modelnet-share-card-1207/get/stock/test/util/modelnet_cli_get_test.py", line 75, in assert_get
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : {
+  "schema_version": 2,
+  "ok": false,
+  "available": false,
+  "error": "getmodel: INVALID_PARAMETER: unresolved ./model.btx",
+  "automatic_spend_atoms": 0
+}
+
+
+======================================================================
+FAIL: test_helper_side_card_with_same_name_does_not_win (__main__.ModelCliGetTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-share-card-1207/get/stock/test/util/modelnet_cli_get_test.py", line 85, in test_helper_side_card_with_same_name_does_not_win
+    self.assert_get((self.card.name,), str(self.card.resolve()), "FREE_ONLY", URI)
+  File "work/btx-lanes/session-2/daily-modelnet-share-card-1207/get/stock/test/util/modelnet_cli_get_test.py", line 76, in assert_get
+    self.assertEqual(json.loads(result.stdout), {"selected": selected, "automatic_spend_atoms": 0})
+AssertionError: {'selected': 'btx://decoy', 'automatic_spend_atoms': 0} != {'selected': 'btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphz[69 chars]': 0}
+- {'automatic_spend_atoms': 0, 'selected': 'btx://decoy'}
++ {'automatic_spend_atoms': 0,
++  'selected': 'btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25'}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.535s
+
+FAILED (failures=2)
