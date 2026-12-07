@@ -1,0 +1,51 @@
+2026-12-07T05:08:33Z
+Baseline 1ad5770a6ad1002077295622e8663552e76e2d19
+test_absolute_override_is_preserved (__main__.ModelCliWatchScanTest) ... ok
+test_empty_override_uses_configured_directory (__main__.ModelCliWatchScanTest) ... ok
+test_omitted_override_uses_configured_directory (__main__.ModelCliWatchScanTest) ... ok
+test_relative_override_uses_callers_directory (__main__.ModelCliWatchScanTest) ... FAIL
+test_same_name_in_helper_directory_does_not_win (__main__.ModelCliWatchScanTest) ... FAIL
+
+======================================================================
+FAIL: test_relative_override_uses_callers_directory (__main__.ModelCliWatchScanTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-guix-watch-path-1207/watch/stock/test/util/modelnet_cli_watch_scan_test.py", line 82, in test_relative_override_uses_callers_directory
+    self.assert_scan((relative,), [expected], expected, "caller.txt")
+  File "work/btx-lanes/session-2/daily-guix-watch-path-1207/watch/stock/test/util/modelnet_cli_watch_scan_test.py", line 74, in assert_scan
+    self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+AssertionError: 1 != 0 : {
+  "schema_version": 2,
+  "ok": false,
+  "available": false,
+  "error": "scanmodelwatch: INVALID_PARAMETER: watch dir missing",
+  "automatic_spend_atoms": 0
+}
+
+
+======================================================================
+FAIL: test_same_name_in_helper_directory_does_not_win (__main__.ModelCliWatchScanTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-guix-watch-path-1207/watch/stock/test/util/modelnet_cli_watch_scan_test.py", line 87, in test_same_name_in_helper_directory_does_not_win
+    self.assert_scan((WATCH,), [expected], expected, "caller.txt")
+  File "work/btx-lanes/session-2/daily-guix-watch-path-1207/watch/stock/test/util/modelnet_cli_watch_scan_test.py", line 75, in assert_scan
+    self.assertEqual(json.loads(proc.stdout)["files"], [filename])
+AssertionError: Lists differ: ['helper.txt'] != ['caller.txt']
+
+First differing element 0:
+'helper.txt'
+'caller.txt'
+
+- ['helper.txt']
+?   ^^ ^
+
++ ['caller.txt']
+?   ^^ ^
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.257s
+
+FAILED (failures=2)
+Test exit 1
