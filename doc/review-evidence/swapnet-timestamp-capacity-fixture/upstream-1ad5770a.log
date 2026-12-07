@@ -1,0 +1,23 @@
+Upstream BTX commit: 1ad5770a6ad1002077295622e8663552e76e2d19
+Timestamp test Git blob: f69f3eda493de5b6355b17edd06ee04b765a4fa6
+Platform: macOS 26.7.3 arm64, Python 3.11.14
+Command from contrib/swapnet: PYTHONPATH="$PWD" python -B -m pytest -v -p no:cacheprovider tests/test_timestamp_capacity.py
+Scope: upstream source with no candidate patch, real coordinator and SQLite, simulated chains and signing.
+Only local absolute paths have been omitted from the saved pytest output.
+
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: <checkout>/contrib/swapnet
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_timestamp_capacity.py::test_finalized_evm_refund_releases_capacity_after_restart PASSED [ 12%]
+tests/test_timestamp_capacity.py::test_nonfinal_or_durable_local_funding_stays_held[False] PASSED [ 25%]
+tests/test_timestamp_capacity.py::test_nonfinal_or_durable_local_funding_stays_held[True] PASSED [ 37%]
+tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change0] PASSED [ 50%]
+tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change1] PASSED [ 62%]
+tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change2] PASSED [ 75%]
+tests/test_timestamp_capacity.py::test_invalid_refund_observation_keeps_position[change3] PASSED [ 87%]
+tests/test_timestamp_capacity.py::test_later_remote_reorg_cannot_reauthorize_cancelled_maker PASSED [100%]
+
+============================== 8 passed in 2.22s ===============================
