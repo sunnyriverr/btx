@@ -1,0 +1,63 @@
+..FF.............                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_restore_command_explains_nonprivate_destination _____________
+
+tmp_path = PosixPath('<temporary-root>/pytest-of-wildwood/pytest-84/test_restore_command_explains_0')
+
+    @pytest.mark.skipif(os.name=='nt', reason='POSIX directory modes')
+    def test_restore_command_explains_nonprivate_destination(tmp_path):
+        b=bundle(tmp_path);dest=tmp_path/'swapnet'
+        dest.mkdir();dest.chmod(0o755)
+        r=run('--bundle',b,'--destination',str(dest),'--genesis',NET,'--confirm-node-stopped')
+        assert stat.S_IMODE(dest.stat().st_mode)==0o755 and not list(dest.iterdir())
+        assert r.returncode==1 and not r.stdout
+        error=json.loads(r.stderr)['error']
+        assert error['code']=='VAULT_PERMISSIONS'
+>       assert 'new path' in error['message'] and 'mkdir -m 700' in error['message']
+E       AssertionError: assert ('new path' in 'Vault directory must be private')
+
+tests/test_restore_tool.py:51: AssertionError
+________________ test_restore_command_explains_file_destination ________________
+
+tmp_path = PosixPath('<temporary-root>/pytest-of-wildwood/pytest-84/test_restore_command_explains_1')
+
+    def test_restore_command_explains_file_destination(tmp_path):
+        b=bundle(tmp_path);dest=tmp_path/'swapnet'
+        dest.write_bytes(b'keep this existing file')
+        mode=stat.S_IMODE(dest.stat().st_mode)
+        r=run('--bundle',b,'--destination',str(dest),'--genesis',NET,'--confirm-node-stopped')
+        assert dest.read_bytes()==b'keep this existing file' and stat.S_IMODE(dest.stat().st_mode)==mode
+>       assert r.returncode==1 and not r.stdout and 'Traceback' not in r.stderr, r.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<checkout>/contrib/swapnet/tools/restore_recovery.py", line 47, in <module>
+E             sys.exit(main())
+E                      ^^^^^^
+E           File "<checkout>/contrib/swapnet/tools/restore_recovery.py", line 38, in main
+E             result = restore_bundle(args.bundle, args.destination, passphrase, hex32(args.genesis.lower()))
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<checkout>/contrib/swapnet/swapnet/recovery.py", line 55, in restore_bundle
+E             require(not dest.is_symlink() and (not dest.exists() or not any(dest.iterdir())),'RESTORE_NONEMPTY','Restore requires an empty, offline data directory')
+E                                                                         ^^^^^^^^^^^^^^^^^^^
+E           File "<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/pathlib.py", line 931, in iterdir
+E             for name in os.listdir(self):
+E                         ^^^^^^^^^^^^^^^^
+E         NotADirectoryError: [Errno 20] Not a directory: '<temporary-root>/pytest-of-wildwood/pytest-84/test_restore_command_explains_1/swapnet'
+E         
+E       assert (1 == 1 and not '' and 'Traceback' not in "Traceback (...1/swapnet'\n"
+E        +  where 1 = CompletedProcess(args=['<home>/Documents/Playground/work/btx-lanes/session-1/swapnet-mode-transitions-1201/.v.../folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/pytest-of-wildwood/pytest-84/test_restore_command_explains_1/swapnet\'\n').returncode
+E        +  and   '' = CompletedProcess(args=['<home>/Documents/Playground/work/btx-lanes/session-1/swapnet-mode-transitions-1201/.v.../folders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/pytest-of-wildwood/pytest-84/test_restore_command_explains_1/swapnet\'\n').stdout
+E         
+E         'Traceback' is contained here:
+E           Traceback (most recent call last):
+E         ? +++++++++
+E             File "<checkout>/contrib/swapnet/tools/restore_recovery.py", line 47, in <module>
+E               sys.exit(main())
+E                        ^^^^^^...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests/test_restore_tool.py:59: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_restore_tool.py::test_restore_command_explains_nonprivate_destination
+FAILED tests/test_restore_tool.py::test_restore_command_explains_file_destination
+2 failed, 15 passed in 6.00s
