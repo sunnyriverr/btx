@@ -1,0 +1,122 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- <home>/Documents/Playground/work/btx-lanes/session-1/swapnet-mode-transitions-1201/.venv/bin/python
+rootdir: <home>/Documents/Playground/work/btx-lanes/session-1/daily-swapnet-maker-handoffs-1207/port/stock/contrib/swapnet
+configfile: pyproject.toml
+collecting ... collected 32 items / 28 deselected / 4 selected
+
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[eth-30-x_rpc] FAILED [ 25%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[btc-21-b_p2p] FAILED [ 50%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[bsc-31-None] PASSED [ 75%]
+contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[ltc-31-None] PASSED [100%]
+
+=================================== FAILURES ===================================
+___________ test_lab_up_checks_only_ports_it_will_bind[eth-30-x_rpc] ___________
+
+pair = 'eth', offset = 30, occupied_role = 'x_rpc'
+tmp_path = PosixPath('<temporary-root>/pytest-run/pytest-104/test_lab_up_checks_only_ports_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108cb8d50>
+
+    @pytest.mark.parametrize('pair,offset,occupied_role', [
+        ('eth', 30, 'x_rpc'),
+        ('btc', 21, 'b_p2p'),
+        ('bsc', 31, None),
+        ('ltc', 31, None),
+    ])
+    def test_lab_up_checks_only_ports_it_will_bind(pair, offset, occupied_role, tmp_path, monkeypatch):
+        directory = tmp_path / 'lab'
+        launches = []
+    
+        def record_launch(_args, destination, ports, **_startup_options):
+            launches.append((destination, ports))
+            raise RuntimeError('reached first BTX launch')
+    
+        globals_ = LAB['up'].__globals__
+        monkeypatch.setitem(globals_, 'supports_modelnet', lambda _: False)
+        monkeypatch.setitem(globals_, 'start_btx', record_launch)
+        with occupied_lab_port(offset) as (base, occupied):
+            args = ['up', '--pair', pair, '--dir', str(directory), '--port-base', str(base)]
+            if occupied_role is None:
+                with pytest.raises(RuntimeError, match='first BTX launch'):
+                    LAB['main'](args)
+            else:
+                with pytest.raises(SystemExit, match=rf'{occupied_role} .*127\.0\.0\.1:{occupied}.*--port-base'):
+>                   LAB['main'](args)
+
+contrib/swapnet/tests/test_qualification_lab.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/qualification/lab.py:330: in main
+    return up(args)
+           ^^^^^^^^
+contrib/swapnet/qualification/lab.py:204: in up
+    a,b,aa=start_btx(args,d,p);btx_genesis=a.call('getblockhash',[0])
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_args = Namespace(command='up', pair='eth', dir='<temporary-root>/pytest-run/p...7/port/stock/build/bin/btxd', bitcoind='bitcoind', litecoind='litecoind', foundry=None, init_hex=None, port_base=60718)
+destination = PosixPath('<temporary-root>/pytest-run/pytest-104/test_lab_up_checks_only_ports_0/lab')
+ports = {'a_rpc': 60728, 'a_p2p': 60729, 'b_rpc': 60738, 'b_p2p': 60739, ...}
+_startup_options = {}
+
+    def record_launch(_args, destination, ports, **_startup_options):
+        launches.append((destination, ports))
+>       raise RuntimeError('reached first BTX launch')
+E       RuntimeError: reached first BTX launch
+
+contrib/swapnet/tests/test_qualification_lab.py:252: RuntimeError
+___________ test_lab_up_checks_only_ports_it_will_bind[btc-21-b_p2p] ___________
+
+pair = 'btc', offset = 21, occupied_role = 'b_p2p'
+tmp_path = PosixPath('<temporary-root>/pytest-run/pytest-104/test_lab_up_checks_only_ports_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108d85cd0>
+
+    @pytest.mark.parametrize('pair,offset,occupied_role', [
+        ('eth', 30, 'x_rpc'),
+        ('btc', 21, 'b_p2p'),
+        ('bsc', 31, None),
+        ('ltc', 31, None),
+    ])
+    def test_lab_up_checks_only_ports_it_will_bind(pair, offset, occupied_role, tmp_path, monkeypatch):
+        directory = tmp_path / 'lab'
+        launches = []
+    
+        def record_launch(_args, destination, ports, **_startup_options):
+            launches.append((destination, ports))
+            raise RuntimeError('reached first BTX launch')
+    
+        globals_ = LAB['up'].__globals__
+        monkeypatch.setitem(globals_, 'supports_modelnet', lambda _: False)
+        monkeypatch.setitem(globals_, 'start_btx', record_launch)
+        with occupied_lab_port(offset) as (base, occupied):
+            args = ['up', '--pair', pair, '--dir', str(directory), '--port-base', str(base)]
+            if occupied_role is None:
+                with pytest.raises(RuntimeError, match='first BTX launch'):
+                    LAB['main'](args)
+            else:
+                with pytest.raises(SystemExit, match=rf'{occupied_role} .*127\.0\.0\.1:{occupied}.*--port-base'):
+>                   LAB['main'](args)
+
+contrib/swapnet/tests/test_qualification_lab.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/qualification/lab.py:330: in main
+    return up(args)
+           ^^^^^^^^
+contrib/swapnet/qualification/lab.py:204: in up
+    a,b,aa=start_btx(args,d,p);btx_genesis=a.call('getblockhash',[0])
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+_args = Namespace(command='up', pair='btc', dir='<temporary-root>/pytest-run/p...7/port/stock/build/bin/btxd', bitcoind='bitcoind', litecoind='litecoind', foundry=None, init_hex=None, port_base=60728)
+destination = PosixPath('<temporary-root>/pytest-run/pytest-104/test_lab_up_checks_only_ports_1/lab')
+ports = {'a_rpc': 60738, 'a_p2p': 60739, 'b_rpc': 60748, 'b_p2p': 60749, ...}
+_startup_options = {}
+
+    def record_launch(_args, destination, ports, **_startup_options):
+        launches.append((destination, ports))
+>       raise RuntimeError('reached first BTX launch')
+E       RuntimeError: reached first BTX launch
+
+contrib/swapnet/tests/test_qualification_lab.py:252: RuntimeError
+=========================== short test summary info ============================
+FAILED contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[eth-30-x_rpc] - RuntimeError: reached first BTX launch
+FAILED contrib/swapnet/tests/test_qualification_lab.py::test_lab_up_checks_only_ports_it_will_bind[btc-21-b_p2p] - RuntimeError: reached first BTX launch
+================== 2 failed, 2 passed, 28 deselected in 0.11s ==================
