@@ -1,0 +1,43 @@
+✔ Recent blocks updates after a same-height tip replacement (50.992792ms)
+✔ Recent blocks does not reread an unchanged tip (0.790166ms)
+✔ Recent blocks still updates when the height advances (2.137916ms)
+✖ Recent blocks recovers a temporary getblockhash failure on the next unchanged tip observation (1.684667ms)
+✖ Recent blocks recovers a temporary getblock failure on the next unchanged tip observation (2.002834ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.458333
+
+✖ failing tests:
+
+test at blocks/source/atlas/tests/network-tip-refresh.test.mjs:88:3
+✖ Recent blocks recovers a temporary getblockhash failure on the next unchanged tip observation (1.684667ms)
+  AssertionError [ERR_ASSERTION]: the unchanged tip row recovers
+      at TestContext.<anonymous> (blocks/source/atlas/tests/network-tip-refresh.test.mjs:101:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at blocks/source/atlas/tests/network-tip-refresh.test.mjs:88:3
+✖ Recent blocks recovers a temporary getblock failure on the next unchanged tip observation (2.002834ms)
+  AssertionError [ERR_ASSERTION]: the unchanged tip row recovers
+      at TestContext.<anonymous> (blocks/source/atlas/tests/network-tip-refresh.test.mjs:101:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

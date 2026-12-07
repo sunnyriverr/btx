@@ -1,0 +1,48 @@
+✖ Settings takes effect for the first pending read when cadence changes from 30s to 5s (4.786542ms)
+✖ Settings takes effect for the first pending read when cadence changes from 5s to 30s (1.301292ms)
+✔ Settings changes during a read take effect without overlapping or restarting it (1.337167ms)
+✔ Settings changes while polling is stopped wait until the poller starts (0.644375ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.070458
+
+✖ failing tests:
+
+test at cadence/source/atlas/tests/polling-preference.test.mjs:31:3
+✖ Settings takes effect for the first pending read when cadence changes from 30s to 5s (4.786542ms)
+  AssertionError [ERR_ASSERTION]: the pending read runs at the selected interval
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (cadence/source/atlas/tests/polling-preference.test.mjs:41:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at cadence/source/atlas/tests/polling-preference.test.mjs:31:3
+✖ Settings takes effect for the first pending read when cadence changes from 5s to 30s (1.301292ms)
+  AssertionError [ERR_ASSERTION]: the pending read waits for the selected interval
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (cadence/source/atlas/tests/polling-preference.test.mjs:39:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
