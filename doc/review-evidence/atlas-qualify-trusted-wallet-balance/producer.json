@@ -1,0 +1,20 @@
+{
+  "source": "6cec29758fc9388515a1fa90d6c9cd4992d5aae9",
+  "platform": "macOS arm64",
+  "binary_sha256": {
+    "btxd": "ec6b88265821cb7b47c82a47cae03d690b1de5d4e034d58261a4df49669053e7",
+    "btx-cli": "10242217f7f8994d829c0630417362dd92c04550982e2cb65587a0c9fbe18f71"
+  },
+  "dependency_sha256": {
+    "libpython3.12.dylib": "dd46035adb3c20bd441ff6f1b82f8e6e89b0d905784c181eed76bcedfc04ed27"
+  },
+  "producer": "Retained verified Session 1 build, reproduced with a fresh isolated offline regtest node.",
+  "source_applicability": "getwalletinfo and getbalances RPC code match the current release head. The retained build is older; the Wallet Overview renderer uses the current pinned Atlas tree.",
+  "rpc_recipe": [
+    "Create a disposable ordinary wallet and a blank wallet with private keys disabled.",
+    "Import the ordinary wallet receive address as a public descriptor into the watch-only wallet.",
+    "Generate 101 offline regtest blocks to that address.",
+    "Read getwalletinfo and getbalances from both wallets; retain only the relevant flag and amount fields.",
+    "Stop the regtest daemon and remove the disposable data directory."
+  ]
+}
