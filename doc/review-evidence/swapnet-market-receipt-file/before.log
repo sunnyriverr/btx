@@ -1,0 +1,94 @@
+.FF.....................                                          [100%]
+=================================== FAILURES ===================================
+___________________ test_cli_verifies_unchanged_export_file ____________________
+
+tmp_path = PosixPath('<temporary-root>/pytest-run/pytest-92/test_cli_verifies_unchanged_ex0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b55f0d0>
+capsys = <_pytest.capture.CaptureFixture object at 0x10b375610>
+pair = <test_execution_v2.Pair object at 0x10ae8f990>
+completed_receipt_app = (<swapnet.market_application.Application object at 0x10b397e50>, <swapnet.coordinator.Coordinator object at 0x10b573e90>)
+
+    def test_cli_verifies_unchanged_export_file(tmp_path, monkeypatch, capsys, pair, completed_receipt_app):
+        app, _ = completed_receipt_app
+        owner = Principal('alice', True)
+        calls = []
+    
+        def dispatch(command, *, input, **_kwargs):
+            assert command[:-1] == ['fixture-btx-cli', '-regtest=1', '-stdin']
+            method = command[-1]
+            params = json.loads(input)
+            calls.append((method, params))
+            try:
+                result = app.rpc(owner, method, params)
+            except SwapError as error:
+                return subprocess.CompletedProcess(command, 1, '', str(error))
+            return subprocess.CompletedProcess(command, 0, json.dumps(result) + '\n', '')
+    
+        monkeypatch.setattr(subprocess, 'run', dispatch)
+        request = tmp_path / 'export-request.json'
+        request.write_text(json.dumps({'swap_id': pair.sid}), encoding='utf-8')
+        exported = tmp_path / 'settlement receipt.json'
+        status, output = invoke_market_cli(monkeypatch, capsys, 'receipt-export', '--request', str(request),
+                                           '--output', str(exported))
+        assert status == 0 and not output.err, output.err
+        assert calls[-1] == ('exportswapreceipt', {'swap_id': pair.sid})
+        original = exported.read_bytes()
+        receipt = json.loads(original)
+        assert receipt == app.rpc(owner, 'exportswapreceipt', {'swap_id': pair.sid})
+    
+        status, output = invoke_market_cli(monkeypatch, capsys, 'receipt-verify', '--request', str(exported))
+        assert status == 1 and 'Unexpected or missing named field' in output.err, output.err
+        assert calls[-1] == ('verifyswapreceipt', receipt)
+    
+        wrapped = tmp_path / 'verify-request.json'
+        wrapped.write_text(json.dumps({'receipt': receipt}), encoding='utf-8')
+        status, output = invoke_market_cli(monkeypatch, capsys, 'receipt-verify', '--request', str(wrapped))
+        assert status == 0 and not output.err, output.err
+        wrapped_verdict = json.loads(output.out)
+        assert wrapped_verdict['receipt_signature_verified'] and wrapped_verdict['bilateral_terms_verified']
+        assert not wrapped_verdict['wallet_delivery_verified']
+    
+        status, output = invoke_market_cli(monkeypatch, capsys, 'receipt-verify', '--receipt-file', str(exported))
+>       assert status == 0 and not output.err, output.err
+E       AssertionError: usage: btx_market.py [-h] [--cli CLI] [--datadir DATADIR] [--wallet WALLET]
+E                              [--regtest] [--rpcport RPCPORT] [--request REQUEST]
+E                              [--output OUTPUT]
+E                              {status,mode,offers,request-public,quotes,preview,confirm,maker-policy,publish,withdraw,invite-create,invite-inspect,invite-connect,receipt-export,receipt-verify,bitcoin-setup,asset-policy,recovery-export,swaps,refund,resume,cancel}
+E         btx_market.py: error: unrecognized arguments: --receipt-file <temporary-root>/pytest-run/pytest-92/test_cli_verifies_unchanged_ex0/settlement receipt.json
+E         
+E       assert (2 == 0)
+
+tests/test_market_receipt_reobservation.py:125: AssertionError
+___________ test_cli_receipt_file_refuses_invalid_inputs_before_rpc ____________
+
+tmp_path = PosixPath('<temporary-root>/pytest-run/pytest-92/test_cli_receipt_file_refuses_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b5d7550>
+capsys = <_pytest.capture.CaptureFixture object at 0x10b5d7850>
+
+    def test_cli_receipt_file_refuses_invalid_inputs_before_rpc(tmp_path, monkeypatch, capsys):
+        def unexpected_dispatch(*_args, **_kwargs):
+            pytest.fail('invalid receipt file must not dispatch RPC')
+    
+        monkeypatch.setattr(subprocess, 'run', unexpected_dispatch)
+        receipt = tmp_path / 'receipt.json'
+        receipt.write_text('{}', encoding='utf-8')
+        for args, diagnostic in (
+            (('status', '--receipt-file', str(receipt)), 'requires receipt-verify'),
+            (('receipt-verify', '--receipt-file', str(receipt), '--request', str(receipt)), 'not allowed with'),
+        ):
+            status, output = invoke_market_cli(monkeypatch, capsys, *args)
+>           assert status == 2 and diagnostic in output.err, output.err
+E           AssertionError: usage: btx_market.py [-h] [--cli CLI] [--datadir DATADIR] [--wallet WALLET]
+E                                  [--regtest] [--rpcport RPCPORT] [--request REQUEST]
+E                                  [--output OUTPUT]
+E                                  {status,mode,offers,request-public,quotes,preview,confirm,maker-policy,publish,withdraw,invite-create,invite-inspect,invite-connect,receipt-export,receipt-verify,bitcoin-setup,asset-policy,recovery-export,swaps,refund,resume,cancel}
+E             btx_market.py: error: unrecognized arguments: --receipt-file <temporary-root>/pytest-run/pytest-92/test_cli_receipt_file_refuses_0/receipt.json
+E             
+E           assert (2 == 2 and 'requires receipt-verify' in 'usage: btx_market.py [-h] [--cli CLI] [--datadir DATADIR] [--wallet WALLET]\n                     [--regtest] [--rpcp...olders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/pytest-run/pytest-92/test_cli_receipt_file_refuses_0/receipt.json\n')
+E            +  where 'usage: btx_market.py [-h] [--cli CLI] [--datadir DATADIR] [--wallet WALLET]\n                     [--regtest] [--rpcp...olders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/pytest-run/pytest-92/test_cli_receipt_file_refuses_0/receipt.json\n' = CaptureResult(out='', err='usage: btx_market.py [-h] [--cli CLI] [--datadir DATADIR] [--wallet WALLET]\n              ...lders/zc/pcyzf8ms0lscq667grl98pjc0000gn/T/pytest-run/pytest-92/test_cli_receipt_file_refuses_0/receipt.json\n').err
+
+tests/test_market_receipt_reobservation.py:143: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_market_receipt_reobservation.py::test_cli_verifies_unchanged_export_file
+FAILED tests/test_market_receipt_reobservation.py::test_cli_receipt_file_refuses_invalid_inputs_before_rpc
+2 failed, 22 passed, 7 subtests passed in 3.44s
