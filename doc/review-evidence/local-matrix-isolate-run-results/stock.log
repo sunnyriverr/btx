@@ -1,0 +1,24 @@
+test_dirty_source_is_rejected_by_default (__main__.LocalMacMatrixReceiptTest) ... ok
+test_explicit_head_mode_records_actual_manifest_and_dirty_state (__main__.LocalMacMatrixReceiptTest) ... ok
+test_receipt_write_failure_prevents_dispatch (__main__.LocalMacMatrixReceiptTest) ... ok
+test_runs_with_the_same_timestamp_retain_both_verdicts (__main__.LocalMacMatrixReceiptTest) ... FAIL
+test_source_receipt_survives_worktree_cleanup (__main__.LocalMacMatrixReceiptTest) ... ok
+test_every_manifest_target_has_a_dispatch_case (__main__.LocalMacMatrixTest) ... ok
+test_manifest_contains_spaced_job_name_regression_vector (__main__.LocalMacMatrixTest) ... ok
+test_manifest_schema_and_uniqueness (__main__.LocalMacMatrixTest) ... ok
+test_metadata_is_parsed_as_data (__main__.LocalMacMatrixTest) ... ok
+
+======================================================================
+FAIL: test_runs_with_the_same_timestamp_retain_both_verdicts (__main__.LocalMacMatrixReceiptTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-release-output-isolation-1207/matrix/stock/test/util/local_mac_matrix_test.py", line 207, in test_runs_with_the_same_timestamp_retain_both_verdicts
+    self.fixture_run(repeat=True)
+  File "work/btx-lanes/session-2/daily-release-output-isolation-1207/matrix/stock/test/util/local_mac_matrix_test.py", line 184, in fixture_run
+    self.assertEqual(len(runs), 2, "second run replaced the first run's evidence")
+AssertionError: 1 != 2 : second run replaced the first run's evidence
+
+----------------------------------------------------------------------
+Ran 9 tests in 11.756s
+
+FAILED (failures=1)
