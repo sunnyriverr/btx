@@ -1,0 +1,56 @@
+test_file_previews (__main__.ModelCliOpenTest) ... ok
+test_missing_card_reports_missing_file (__main__.ModelCliOpenTest) ... ok
+test_pasted_copy_text_previews (__main__.ModelCliOpenTest) ... FAIL
+test_pasted_uri_previews (__main__.ModelCliOpenTest) ... FAIL
+test_stdin_previews (__main__.ModelCliOpenTest) ... ok
+test_tokenless_file_reports_missing_token (__main__.ModelCliOpenTest) ... ok
+
+======================================================================
+FAIL: test_pasted_copy_text_previews (__main__.ModelCliOpenTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-share-card-1207/open/stock/test/util/modelnet_cli_open_test.py", line 69, in test_pasted_copy_text_previews
+    self.assert_preview(COPY_TEXT, [COPY_TEXT])
+  File "work/btx-lanes/session-2/daily-modelnet-share-card-1207/open/stock/test/util/modelnet_cli_open_test.py", line 59, in assert_preview
+    self.assertEqual((code, calls), (0, expected_calls), result)
+AssertionError: Tuples differ: (2, []) != (0, [('openmodelshare', ['copy_text: btx:/[206 chars]'])])
+
+First differing element 0:
+2
+0
+
+- (2, [])
++ (0,
++  [('openmodelshare',
++    ['copy_text: '
++     'btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25']),
++   ('getmodelsharecard',
++    ['btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25'])]) : {'schema_version': 2, 'ok': False, 'available': False, 'error': 'open: no such share card: copy_text: btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25', 'automatic_spend_atoms': 0}
+
+======================================================================
+FAIL: test_pasted_uri_previews (__main__.ModelCliOpenTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-share-card-1207/open/stock/test/util/modelnet_cli_open_test.py", line 66, in test_pasted_uri_previews
+    self.assert_preview(URI, [URI])
+  File "work/btx-lanes/session-2/daily-modelnet-share-card-1207/open/stock/test/util/modelnet_cli_open_test.py", line 59, in assert_preview
+    self.assertEqual((code, calls), (0, expected_calls), result)
+AssertionError: Tuples differ: (2, []) != (0, [('openmodelshare', ['btx://pqwy06q0q7[195 chars]'])])
+
+First differing element 0:
+2
+0
+
+- (2, [])
++ (0,
++  [('openmodelshare',
++    ['btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25']),
++   ('getmodelsharecard',
++    ['btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25'])]) : {'schema_version': 2, 'ok': False, 'available': False, 'error': 'open: no such share card: btx://pqwy06q0q7wwzy70aeq45sxnlvq3mr067yt4jzphzvnfn2c4zc24zxz665zdprf0nwgskvqq9cq365u9n8l25', 'automatic_spend_atoms': 0}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.076s
+
+FAILED (failures=2)
+
+Exit status: 1
