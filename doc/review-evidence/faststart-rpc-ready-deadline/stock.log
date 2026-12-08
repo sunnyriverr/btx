@@ -1,0 +1,45 @@
+........FFF...................
+======================================================================
+FAIL: test_main_bounds_readiness_probes_and_preserves_healthy_startup (__main__.BTXFaststartTest.test_main_bounds_readiness_probes_and_preserves_healthy_startup) (case='attach-stalled')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-release-recovery-preflight-1208/ready/stock/test/util/btx_faststart_test.py", line 711, in test_main_bounds_readiness_probes_and_preserves_healthy_startup
+    self.assertIsNotNone(error, f"{name} passed after {elapsed:.2f}s: {observed}")
+AssertionError: unexpectedly None : attach-stalled passed after 2.97s: ['readiness', 'load', 'chainstates', 'chainstates']
+
+======================================================================
+FAIL: test_main_bounds_readiness_probes_and_preserves_healthy_startup (__main__.BTXFaststartTest.test_main_bounds_readiness_probes_and_preserves_healthy_startup) (case='initial-stalled')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-release-recovery-preflight-1208/ready/stock/test/util/btx_faststart_test.py", line 711, in test_main_bounds_readiness_probes_and_preserves_healthy_startup
+    self.assertIsNotNone(error, f"{name} passed after {elapsed:.2f}s: {observed}")
+AssertionError: unexpectedly None : initial-stalled passed after 2.97s: ['readiness', 'load', 'chainstates', 'chainstates']
+
+======================================================================
+FAIL: test_main_bounds_readiness_probes_and_preserves_healthy_startup (__main__.BTXFaststartTest.test_main_bounds_readiness_probes_and_preserves_healthy_startup) (case='launch-stalled')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-release-recovery-preflight-1208/ready/stock/test/util/btx_faststart_test.py", line 711, in test_main_bounds_readiness_probes_and_preserves_healthy_startup
+    self.assertIsNotNone(error, f"{name} passed after {elapsed:.2f}s: {observed}")
+AssertionError: unexpectedly None : launch-stalled passed after 3.03s: ['readiness', 'launch', 'readiness', 'load', 'chainstates', 'chainstates']
+
+----------------------------------------------------------------------
+Ran 28 tests in 14.277s
+
+FAILED (failures=3)
+downloading snapshot: file://<disposable>/source.dat
+snapshot saved to: <disposable>/snapshot.dat
+downloading snapshot: file://<disposable>/source.dat
+snapshot saved to: <disposable>/snapshot.dat
+downloading snapshot: file://<disposable>/source.dat
+downloading snapshot: https://github.com/example/btx/releases/download/v29.2/snapshot.dat
+snapshot saved to: <disposable>/snapshot.dat
+downloading snapshot: https://github.com/example/btx/releases/download/v29.2/snapshot.dat
+snapshot saved to: <disposable>/snapshot.dat
+readiness attach-stalled: elapsed=2.97s result=0 trace=['readiness', 'load', 'chainstates', 'chainstates']
+readiness initial-stalled: elapsed=2.97s result=0 trace=['readiness', 'load', 'chainstates', 'chainstates']
+readiness launch-stalled: elapsed=3.03s result=0 trace=['readiness', 'launch', 'readiness', 'load', 'chainstates', 'chainstates']
+readiness attach-ready: elapsed=0.60s result=0 trace=['readiness', 'load', 'chainstates', 'chainstates']
+readiness launch-ready-after-retry: elapsed=1.57s result=0 trace=['readiness', 'launch', 'readiness', 'readiness', 'load', 'chainstates', 'chainstates']
+waiting for snapshot anchor header: headers=299/299
+waiting for snapshot anchor header: headers=42/299
