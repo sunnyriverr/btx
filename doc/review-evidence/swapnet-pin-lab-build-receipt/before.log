@@ -1,0 +1,17 @@
+...F..                                                            [100%]
+=================================== FAILURES ===================================
+_ LiveMarketRunnerTest.test_replaced_build_receipt_stops_before_contacting_the_lab _
+
+self = <test_live_market_runner.LiveMarketRunnerTest testMethod=test_replaced_build_receipt_stops_before_contacting_the_lab>
+
+    def test_replaced_build_receipt_stops_before_contacting_the_lab(self):
+>       self.run_report(build_receipt="replaced")
+
+work/btx-lanes/session-1/daily-lab-build-receipt-1208/stock-test/contrib/swapnet/tests/test_live_market_runner.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+work/btx-lanes/session-1/daily-lab-build-receipt-1208/stock-test/contrib/swapnet/tests/test_live_market_runner.py:129: in run_report
+    self.assertEqual(
+E   AssertionError: None != {'status': 'FAIL', 'error': 'Build receipt hash mismatch'} : {'schema_version': 1, 'tests': {'first': {'status': 'PASS'}, 'second': {'status': 'PASS'}, 'refund_matrix': {'status': 'NOT_RUN', 'reason': 'This script does not establish this gate; no success is inferred from settlement.'}, 'reorg_before_after_secret': {'status': 'NOT_RUN', 'reason': 'This script does not establish this gate; no success is inferred from settlement.'}, 'exact_four_wallet_balance_reconciliation': {'status': 'NOT_RUN', 'reason': 'This script does not establish this gate; no success is inferred from settlement.'}, 'cross_platform': {'status': 'NOT_RUN', 'reason': 'This script does not establish this gate; no success is inferred from settlement.'}}, 'complete': False, 'production_authorized': False, 'test_driver': 'real local RPC; no mocked chain substitution', 'candidate_build': {'binary_sha256': '1d4bfed4415e5d547becaf25f5e8275394b26a79c8ecf9306739bc210d74fb01', 'build_receipt_sha256': 'f5ed3b45d0573196c618bcbb79dccadf7e1c2cadbb1ac2b30c8f0e6fded1b734', 'harness_script_sha256': '220fa7b39b34ca8df84eb3bc7c49ac16f1588d6d059002869b070f908d7abb80'}}
+=========================== short test summary info ============================
+FAILED work/btx-lanes/session-1/daily-lab-build-receipt-1208/stock-test/contrib/swapnet/tests/test_live_market_runner.py::LiveMarketRunnerTest::test_replaced_build_receipt_stops_before_contacting_the_lab
+1 failed, 5 passed, 7 subtests passed in 0.19s
