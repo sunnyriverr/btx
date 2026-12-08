@@ -1,0 +1,110 @@
+test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable (__main__.BTXFaststartTest.test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable) ... 
+  test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable (__main__.BTXFaststartTest.test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable) (case='discard') ... ERROR
+  test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable (__main__.BTXFaststartTest.test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable) (case='discard-existing-file') ... ERROR
+
+======================================================================
+ERROR: test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable (__main__.BTXFaststartTest.test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable) (case='discard')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 1506, in open_local_file
+    stats = os.stat(localfile)
+            ^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temporary-root>/tmplj74c7md/snapshot.dat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<fixture>/stock/test/util/btx_faststart_test.py", line 877, in test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable
+    self.assertEqual(self.module.main(args), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "<fixture>/stock/contrib/faststart/btx-faststart.py", line 919, in main
+    download_snapshot(snapshot_url, snapshot_path, snapshot_sha256)
+  File "<fixture>/stock/contrib/faststart/btx-faststart.py", line 458, in download_snapshot
+    with open_url(resolved_url, headers=headers) as response, tmp_path.open("wb") as handle:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1216, in _execute_mock_call
+    return self._mock_wraps(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<fixture>/stock/contrib/faststart/btx-faststart.py", line 120, in open_url
+    return urllib.request.urlopen(source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 1484, in file_open
+    return self.open_local_file(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 1523, in open_local_file
+    raise URLError(exp)
+urllib.error.URLError: <urlopen error [Errno 2] No such file or directory: '<temporary-root>/tmplj74c7md/snapshot.dat'>
+
+======================================================================
+ERROR: test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable (__main__.BTXFaststartTest.test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable) (case='discard-existing-file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 1506, in open_local_file
+    stats = os.stat(localfile)
+            ^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '<temporary-root>/tmpif_qf2v4/snapshot.dat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<fixture>/stock/test/util/btx_faststart_test.py", line 877, in test_discard_uses_validated_active_anchor_when_snapshot_mirror_is_unavailable
+    self.assertEqual(self.module.main(args), 0)
+                     ^^^^^^^^^^^^^^^^^^^^^^
+  File "<fixture>/stock/contrib/faststart/btx-faststart.py", line 919, in main
+    download_snapshot(snapshot_url, snapshot_path, snapshot_sha256)
+  File "<fixture>/stock/contrib/faststart/btx-faststart.py", line 458, in download_snapshot
+    with open_url(resolved_url, headers=headers) as response, tmp_path.open("wb") as handle:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/unittest/mock.py", line 1216, in _execute_mock_call
+    return self._mock_wraps(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<fixture>/stock/contrib/faststart/btx-faststart.py", line 120, in open_url
+    return urllib.request.urlopen(source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 1484, in file_open
+    return self.open_local_file(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/urllib/request.py", line 1523, in open_local_file
+    raise URLError(exp)
+urllib.error.URLError: <urlopen error [Errno 2] No such file or directory: '<temporary-root>/tmpif_qf2v4/snapshot.dat'>
+
+----------------------------------------------------------------------
+Ran 1 test in 0.203s
+
+FAILED (errors=2)
