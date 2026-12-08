@@ -1,0 +1,87 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_withdrawal_by_pruned_previous_offer_retires_live_successor ________
+
+pair = <test_market_application.ApplicationTest testMethod=runTest>
+
+    def test_withdrawal_by_pruned_previous_offer_retires_live_successor(pair):
+        previous = publish(pair, renew_until=market.NOW + 1800)['offer']['body']['offer_id']
+        # The old offer lives for 300 seconds and its row for another 300.
+        pair.now += 601
+        reopen(pair)
+        host_run(pair, 1)
+        maker, taker = pair.apps
+        entry, = standing(pair)
+        current = entry['offer_id']
+        assert current != previous and previous not in signed_ids(pair)
+        assert entry['state'] == 'active'
+        assert all([offer['body']['offer_id'] for offer in live(pair, app)] == [current]
+                   for app in (0, 1))
+    
+        with pytest.raises(SwapError, match='OFFER_MISSING'):
+            maker.rpc(pair.owner, 'withdrawswapoffer', {'offer_id': 'f' * 64})
+        assert standing(pair)[0]['state'] == 'active'
+        assert len(live(pair, app=0)) == len(live(pair)) == 1
+    
+        try:
+>           result = maker.rpc(pair.owner, 'withdrawswapoffer', {'offer_id': previous})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_standing_public_offers.py:286: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+swapnet/market_application.py:90: in rpc
+    try:return getattr(self,'rpc_'+method)(ctx,**(params or {}))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+swapnet/market_application.py:500: in rpc_withdrawswapoffer
+    env=self.public.withdraw(offer_id,self.now())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+swapnet/public_market.py:450: in withdraw
+    old=self.get(self.identity.address(),offer_id,now,require_live=False);body=dict(old['body'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+swapnet/public_market.py:352: in get
+    require(row is not None,'OFFER_MISSING','Public offer unavailable')
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'OFFER_MISSING', message = 'Public offer unavailable'
+
+    def require(condition, code, message):
+        if not condition:
+>           raise SwapError(code, message)
+E           swapnet.errors.SwapError: OFFER_MISSING: Public offer unavailable
+
+swapnet/errors.py:11: SwapError
+
+During handling of the above exception, another exception occurred:
+
+pair = <test_market_application.ApplicationTest testMethod=runTest>
+
+    def test_withdrawal_by_pruned_previous_offer_retires_live_successor(pair):
+        previous = publish(pair, renew_until=market.NOW + 1800)['offer']['body']['offer_id']
+        # The old offer lives for 300 seconds and its row for another 300.
+        pair.now += 601
+        reopen(pair)
+        host_run(pair, 1)
+        maker, taker = pair.apps
+        entry, = standing(pair)
+        current = entry['offer_id']
+        assert current != previous and previous not in signed_ids(pair)
+        assert entry['state'] == 'active'
+        assert all([offer['body']['offer_id'] for offer in live(pair, app)] == [current]
+                   for app in (0, 1))
+    
+        with pytest.raises(SwapError, match='OFFER_MISSING'):
+            maker.rpc(pair.owner, 'withdrawswapoffer', {'offer_id': 'f' * 64})
+        assert standing(pair)[0]['state'] == 'active'
+        assert len(live(pair, app=0)) == len(live(pair)) == 1
+    
+        try:
+            result = maker.rpc(pair.owner, 'withdrawswapoffer', {'offer_id': previous})
+        except SwapError as error:
+>           pytest.fail(f'{error.code}: maker offers {len(live(pair, app=0))}; '
+                        f'taker offers {len(live(pair))}')
+E           Failed: OFFER_MISSING: maker offers 1; taker offers 1
+
+tests/test_standing_public_offers.py:288: Failed
+=========================== short test summary info ============================
+FAILED tests/test_standing_public_offers.py::test_withdrawal_by_pruned_previous_offer_retires_live_successor
+1 failed, 26 deselected in 0.29s
