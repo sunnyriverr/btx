@@ -1,0 +1,18 @@
+test_generated_snapshot_downloads_from_staged_manifest (__main__.CutReleaseTest.test_generated_snapshot_downloads_from_staged_manifest) ... 
+  test_generated_snapshot_downloads_from_staged_manifest (__main__.CutReleaseTest.test_generated_snapshot_downloads_from_staged_manifest) (local_name='mainnet-utxo-2.dat') ... ERROR
+
+======================================================================
+ERROR: test_generated_snapshot_downloads_from_staged_manifest (__main__.CutReleaseTest.test_generated_snapshot_downloads_from_staged_manifest) (local_name='mainnet-utxo-2.dat')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/test/util/cut_release_test.py", line 269, in test_generated_snapshot_downloads_from_staged_manifest
+    source, digest, name, _ = faststart.snapshot_from_args(faststart_args)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<fixture>/stock/contrib/faststart/btx-faststart.py", line 531, in snapshot_from_args
+    raise KeyError(
+KeyError: "Snapshot manifest entry for 'main' is missing url (and no sibling 'mainnet-utxo-2.dat' was found alongside the manifest at <temporary-root>/tmpzyvb28iw/bundle/snapshot.manifest.json)"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+FAILED (errors=1)
