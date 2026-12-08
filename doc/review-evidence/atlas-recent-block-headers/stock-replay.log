@@ -1,0 +1,41 @@
+✖ the snapshot active tip keeps its genuine hash and time when the body is absent (77.08325ms)
+✖ the actual regtest header can render without a count or repeated reads (1.330708ms)
+✔ the same block with its body preserves its known transaction count (3.590125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.305041
+
+✖ failing tests:
+
+test at work/btx-lanes/session-3/daily-atlas-header-view-1208/stock/gui/atlas/tests/observe-header.test.mjs:47:1
+✖ the snapshot active tip keeps its genuine hash and time when the body is absent (77.08325ms)
+  AssertionError [ERR_ASSERTION]: the captured active snapshot hash must be shown
+      at TestContext.<anonymous> (file://<fixture>/stock/gui/atlas/tests/observe-header.test.mjs:49:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at work/btx-lanes/session-3/daily-atlas-header-view-1208/stock/gui/atlas/tests/observe-header.test.mjs:54:1
+✖ the actual regtest header can render without a count or repeated reads (1.330708ms)
+  AssertionError [ERR_ASSERTION]: known header survives the real body-absent response
+      at TestContext.<anonymous> (file://<fixture>/stock/gui/atlas/tests/observe-header.test.mjs:56:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
