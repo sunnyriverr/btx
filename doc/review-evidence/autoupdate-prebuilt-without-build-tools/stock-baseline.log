@@ -1,0 +1,24 @@
+FAIL test_prebuilt_installs_without_source_build_tools
+Traceback (most recent call last):
+  File "<fixture>/matched_updater_cases.py", line 14, in <module>
+    module[case]()
+  File "<fixture>/stock/test/functional/feature_autoupdate_installer.py", line 939, in test_prebuilt_installs_without_source_build_tools
+    assert_success(result)
+  File "<fixture>/stock/test/functional/feature_autoupdate_installer.py", line 375, in assert_success
+    raise AssertionError(
+AssertionError: installer unexpectedly failed with 1
+STDOUT:
+
+STDERR:
+[btx-updater] error: missing required command: cmake
+
+FAIL test_runtime_only_host_preserves_running_release_on_failed_prebuilt
+Traceback (most recent call last):
+  File "<fixture>/matched_updater_cases.py", line 14, in <module>
+    module[case]()
+  File "<fixture>/stock/test/functional/feature_autoupdate_installer.py", line 976, in test_runtime_only_host_preserves_running_release_on_failed_prebuilt
+    assert "prebuilt sha256 mismatch" in output, output
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [btx-updater] error: missing required command: cmake
+
+0/2 matched cases passed
