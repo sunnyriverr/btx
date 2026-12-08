@@ -1,0 +1,192 @@
+..........FF                                                             [100%]
+=================================== FAILURES ===================================
+_____ test_balance_report_accounts_for_receipt_status[direct-transfer-eth] _____
+
+pair = 'eth', outcome = 'direct-transfer'
+tmp_path = PosixPath('<temporary-root>/pytest-run/pytest-157/test_balance_report_accounts_f10')
+capsys = <_pytest.capture.CaptureFixture object at 0x107174e50>
+
+    @pytest.mark.parametrize('pair', ['eth', 'bsc'])
+    @pytest.mark.parametrize('outcome', ['success', 'reverted', 'missing-status', 'advanced-tip', 'unbalanced',
+                                        'direct-transfer'])
+    def test_balance_report_accounts_for_receipt_status(pair, outcome, tmp_path, capsys):
+        cfg = config(pair, tmp_path)
+        (tmp_path / 'lab.json').write_text(json.dumps(cfg))
+        a, b = '0x' + '11' * 20, '0x' + '22' * 20
+        initial = 100 * LAB['PAIRS'][pair]['coin']
+        amount = 50_000
+        # RPC addresses may use mixed case. A genuine funding or withdrawal targets the HTLC.
+        contract = LAB['CONTRACT']
+        locked = {'hash': 'lock', 'from': a, 'to': '0x' + contract[2:].upper(), 'value': hex(amount)}
+        withdrawal = {'hash': 'withdrawal', 'from': b, 'to': contract, 'value': '0x0'}
+        receipts = {
+            'lock': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x2'},
+            'withdrawal': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x3'},
+        }
+        transactions = [locked, withdrawal]
+        gas_a = 2
+        if outcome in ('reverted', 'missing-status'):
+            transactions.append({'hash': 'reverted-lock', 'from': a, 'to': b, 'value': hex(70_000)})
+            receipts['reverted-lock'] = {'gasUsed': '0x1', 'effectiveGasPrice': '0x5'}
+            if outcome == 'reverted':
+                receipts['reverted-lock']['status'] = '0x0'
+            gas_a += 5
+        balances = {a: initial - amount - gas_a, b: initial + amount - 3,
+                    LAB['CONTRACT']: 0}
+        if outcome == 'unbalanced':
+            balances[b] -= 1
+        if outcome == 'direct-transfer':
+            transactions = [{**locked, 'hash': 'direct-transfer', 'to': b}]
+            receipts = {'direct-transfer': receipts['lock']}
+            balances[b] = initial + amount
+        balance_blocks = []
+    
+        class ReceiptRPC:
+            def __init__(self, node):
+                self.node = node
+    
+            def call(self, method, params=None, wallet=None):
+                if method == 'getswapwalletinfo':
+                    assert wallet == 'w'
+                    assert self.node in (cfg['a'], cfg['b'])
+                    address = a if self.node == cfg['a'] else b
+                    return {'foreign_accounts': [{'address': address, 'asset': cfg['cases'][0]['sell_asset']}]}
+                assert self.node == cfg['miners']['evm']
+                if method == 'eth_blockNumber':
+                    return '0x1'
+                if method == 'eth_getBlockByNumber':
+                    return {'transactions': transactions if params[0] == '0x1' else []}
+                if method == 'eth_getTransactionReceipt':
+                    return receipts[params[0]]
+                if method == 'eth_getBalance':
+                    account, block = params
+                    balance_blocks.append(block)
+                    # A later block contains an unrelated incoming transfer. It is outside the receipt scan.
+                    later_transfer = 100 if outcome == 'advanced-tip' and block == 'latest' and account == b else 0
+                    return hex(balances[account] + later_transfer)
+                pytest.fail(f'Unexpected lab RPC {method}')
+    
+        with patch.object(LAB['live_market'], 'RPC', ReceiptRPC):
+            if outcome == 'missing-status':
+                with pytest.raises(RuntimeError, match='receipt status'):
+                    LAB['main'](['balances', '--dir', str(tmp_path)])
+                assert capsys.readouterr().out == ''
+                return
+            if outcome == 'direct-transfer':
+>               with pytest.raises(RuntimeError, match='Non-HTLC value transfer.*direct-transfer'):
+E               Failed: DID NOT RAISE RuntimeError
+
+work/btx-lanes/session-1/daily-evm-lab-attribution-1208/stock-test/contrib/swapnet/tests/test_qualification_lab.py:487: Failed
+----------------------------- Captured stdout call -----------------------------
+{
+ "block_height": 1,
+ "contract_balance": 0,
+ "a": {
+  "locked": 50000,
+  "gas": 2,
+  "received": 0
+ },
+ "b": {
+  "locked": 0,
+  "gas": 0,
+  "received": 50000
+ },
+ "value_conserved": true
+}
+_____ test_balance_report_accounts_for_receipt_status[direct-transfer-bsc] _____
+
+pair = 'bsc', outcome = 'direct-transfer'
+tmp_path = PosixPath('<temporary-root>/pytest-run/pytest-157/test_balance_report_accounts_f11')
+capsys = <_pytest.capture.CaptureFixture object at 0x10713fe90>
+
+    @pytest.mark.parametrize('pair', ['eth', 'bsc'])
+    @pytest.mark.parametrize('outcome', ['success', 'reverted', 'missing-status', 'advanced-tip', 'unbalanced',
+                                        'direct-transfer'])
+    def test_balance_report_accounts_for_receipt_status(pair, outcome, tmp_path, capsys):
+        cfg = config(pair, tmp_path)
+        (tmp_path / 'lab.json').write_text(json.dumps(cfg))
+        a, b = '0x' + '11' * 20, '0x' + '22' * 20
+        initial = 100 * LAB['PAIRS'][pair]['coin']
+        amount = 50_000
+        # RPC addresses may use mixed case. A genuine funding or withdrawal targets the HTLC.
+        contract = LAB['CONTRACT']
+        locked = {'hash': 'lock', 'from': a, 'to': '0x' + contract[2:].upper(), 'value': hex(amount)}
+        withdrawal = {'hash': 'withdrawal', 'from': b, 'to': contract, 'value': '0x0'}
+        receipts = {
+            'lock': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x2'},
+            'withdrawal': {'status': '0x1', 'gasUsed': '0x1', 'effectiveGasPrice': '0x3'},
+        }
+        transactions = [locked, withdrawal]
+        gas_a = 2
+        if outcome in ('reverted', 'missing-status'):
+            transactions.append({'hash': 'reverted-lock', 'from': a, 'to': b, 'value': hex(70_000)})
+            receipts['reverted-lock'] = {'gasUsed': '0x1', 'effectiveGasPrice': '0x5'}
+            if outcome == 'reverted':
+                receipts['reverted-lock']['status'] = '0x0'
+            gas_a += 5
+        balances = {a: initial - amount - gas_a, b: initial + amount - 3,
+                    LAB['CONTRACT']: 0}
+        if outcome == 'unbalanced':
+            balances[b] -= 1
+        if outcome == 'direct-transfer':
+            transactions = [{**locked, 'hash': 'direct-transfer', 'to': b}]
+            receipts = {'direct-transfer': receipts['lock']}
+            balances[b] = initial + amount
+        balance_blocks = []
+    
+        class ReceiptRPC:
+            def __init__(self, node):
+                self.node = node
+    
+            def call(self, method, params=None, wallet=None):
+                if method == 'getswapwalletinfo':
+                    assert wallet == 'w'
+                    assert self.node in (cfg['a'], cfg['b'])
+                    address = a if self.node == cfg['a'] else b
+                    return {'foreign_accounts': [{'address': address, 'asset': cfg['cases'][0]['sell_asset']}]}
+                assert self.node == cfg['miners']['evm']
+                if method == 'eth_blockNumber':
+                    return '0x1'
+                if method == 'eth_getBlockByNumber':
+                    return {'transactions': transactions if params[0] == '0x1' else []}
+                if method == 'eth_getTransactionReceipt':
+                    return receipts[params[0]]
+                if method == 'eth_getBalance':
+                    account, block = params
+                    balance_blocks.append(block)
+                    # A later block contains an unrelated incoming transfer. It is outside the receipt scan.
+                    later_transfer = 100 if outcome == 'advanced-tip' and block == 'latest' and account == b else 0
+                    return hex(balances[account] + later_transfer)
+                pytest.fail(f'Unexpected lab RPC {method}')
+    
+        with patch.object(LAB['live_market'], 'RPC', ReceiptRPC):
+            if outcome == 'missing-status':
+                with pytest.raises(RuntimeError, match='receipt status'):
+                    LAB['main'](['balances', '--dir', str(tmp_path)])
+                assert capsys.readouterr().out == ''
+                return
+            if outcome == 'direct-transfer':
+>               with pytest.raises(RuntimeError, match='Non-HTLC value transfer.*direct-transfer'):
+E               Failed: DID NOT RAISE RuntimeError
+
+work/btx-lanes/session-1/daily-evm-lab-attribution-1208/stock-test/contrib/swapnet/tests/test_qualification_lab.py:487: Failed
+----------------------------- Captured stdout call -----------------------------
+{
+ "block_height": 1,
+ "contract_balance": 0,
+ "a": {
+  "locked": 50000,
+  "gas": 2,
+  "received": 0
+ },
+ "b": {
+  "locked": 0,
+  "gas": 0,
+  "received": 50000
+ },
+ "value_conserved": true
+}
+=========================== short test summary info ============================
+FAILED work/btx-lanes/session-1/daily-evm-lab-attribution-1208/stock-test/contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[direct-transfer-eth]
+FAILED work/btx-lanes/session-1/daily-evm-lab-attribution-1208/stock-test/contrib/swapnet/tests/test_qualification_lab.py::test_balance_report_accounts_for_receipt_status[direct-transfer-bsc]
+2 failed, 10 passed, 30 deselected in 0.15s
