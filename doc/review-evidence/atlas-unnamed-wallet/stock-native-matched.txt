@@ -1,0 +1,40 @@
+Atlas 9bd47ea80070612eda68f838e0b680f0ac579592. Daemon 6cec29758fc9388515a1fa90d6c9cd4992d5aae9. Verified retained hashes.
+Routing renderer reads through the Atlas JavaScript bridge and native Rust RPC client.
+Regtest lists both wallets; exact routes match. Unscoped getwalletinfo: 'error code: -19\nerror message:\nMultiple wallets are loaded. Please select which wallet to use by requesting the RPC through the /wallet/<walletname> URI path. Or for the CLI, specify the "-rpcwallet=<walletname>" option before the command (run "btx-cli -h" for help or "btx-cli listwallets" to see which wallets are currently loaded).'.
+✔ the known named wallet still reaches its own Overview (249.186042ms)
+✔ with no loaded wallets Atlas offers only its placeholder (1.207375ms)
+✖ Atlas can inspect the unnamed wallet while a named wallet is also loaded (25.977917ms)
+✖ an unnamed receiving address preserves the reviewed route and accepts cancellation (8.016583ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 345.928042
+
+✖ failing tests:
+
+test at tests/observe-unnamed-wallet.test.mjs:80:1
+✖ Atlas can inspect the unnamed wallet while a named wallet is also loaded (25.977917ms)
+  AssertionError [ERR_ASSERTION]: selecting the unnamed option must read the explicit wallet; observed: WalletSelf-custody remains in btxd. Signing and broadcasting have independent native reviews.Loaded walletSelect a loaded walletnamed controlCreateOpenRestoreOverviewSendReceiveHistoryCoinsAddress bookAddressesSign / VerifyPSBTManageNo loaded wallet selected. Models, node observation, and Atlas do not require a wallet.
+      at TestContext.<anonymous> (file://<fixture>/stock/gui/atlas/tests/observe-unnamed-wallet.test.mjs:87:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/observe-unnamed-wallet.test.mjs:94:1
+✖ an unnamed receiving address preserves the reviewed route and accepts cancellation (8.016583ms)
+  TypeError: Cannot read properties of undefined (reading 'dispatchEvent')
+      at fire (file://<fixture>/stock/gui/atlas/tests/dom-stub.mjs:90:8)
+      at TestContext.<anonymous> (file://<fixture>/stock/gui/atlas/tests/observe-unnamed-wallet.test.mjs:102:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+Disposable daemon stopped (exit 0).
