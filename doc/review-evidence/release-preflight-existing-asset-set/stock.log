@@ -1,0 +1,79 @@
+Release source: 9bd47ea80070612eda68f838e0b680f0ac579592
+Command: python3 assets/stock/test/util/publish_github_release_test.py -v
+Platform: macOS ARM64, local bundle and simulated GitHub and signature APIs.
+
+test_curl_binary_raises_on_subprocess_failure (__main__.PublishGitHubReleaseTest) ... ok
+test_curl_json_raises_on_subprocess_failure (__main__.PublishGitHubReleaseTest) ... ok
+test_delete_asset_raises_on_subprocess_failure (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_refuses_ungated_dummy_platform_archive (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_rejects_checksum_mismatch (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_rejects_missing_manifest_asset_reference (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_rejects_missing_platform_asset_reference (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_rejects_stale_manifest_asset_digest (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_rejects_symlinks (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_rejects_unlisted_files (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_requires_checksum_file (__main__.PublishGitHubReleaseTest) ... ok
+test_ensure_bundle_requires_release_manifest (__main__.PublishGitHubReleaseTest) ... ok
+test_existing_release_asset_set_preflight (__main__.PublishGitHubReleaseTest) ... test_get_release_raises_on_unexpected_http_status (__main__.PublishGitHubReleaseTest) ... ok
+test_get_release_returns_none_for_404 (__main__.PublishGitHubReleaseTest) ... ok
+test_main_creates_release_and_propagates_payload_fields (__main__.PublishGitHubReleaseTest) ... ok
+test_main_dry_run_prints_release_plan (__main__.PublishGitHubReleaseTest) ... ok
+test_main_rejects_missing_declared_checksum_signature (__main__.PublishGitHubReleaseTest) ... ok
+test_main_rejects_publish_and_draft_together (__main__.PublishGitHubReleaseTest) ... ok
+test_main_requires_token_for_publish (__main__.PublishGitHubReleaseTest) ... ok
+test_main_updates_existing_release_and_reuploads_assets (__main__.PublishGitHubReleaseTest) ... ok
+test_main_verifies_declared_checksum_signature_before_publish (__main__.PublishGitHubReleaseTest) ... ok
+test_public_publish_checks_staged_asset_readback (__main__.PublishGitHubReleaseTest) ... ok
+test_public_publish_refuses_replacing_published_release_without_recovery (__main__.PublishGitHubReleaseTest) ... ok
+test_public_publish_rejects_existing_tag_on_different_commit (__main__.PublishGitHubReleaseTest) ... ok
+test_public_publish_requires_exact_commit_in_target_repository (__main__.PublishGitHubReleaseTest) ... ok
+test_public_release_dry_run_pins_source_commit_tag_and_signer (__main__.PublishGitHubReleaseTest) ... ok
+test_public_release_dry_run_requires_provenance_and_expected_signer (__main__.PublishGitHubReleaseTest) ... ok
+test_release_tag_mismatch_is_rejected (__main__.PublishGitHubReleaseTest) ... ok
+test_run_curl_keeps_bearer_token_out_of_process_arguments (__main__.PublishGitHubReleaseTest) ... ok
+test_signature_file_rejects_path_traversal (__main__.PublishGitHubReleaseTest) ... ok
+test_token_file_takes_precedence (__main__.PublishGitHubReleaseTest) ... ok
+
+======================================================================
+FAIL: test_existing_release_asset_set_preflight (__main__.PublishGitHubReleaseTest) (label='draft with obsolete file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "assets/stock/test/util/publish_github_release_test.py", line 761, in test_existing_release_asset_set_preflight
+    self.assertEqual(mutations, [], diagnostic)
+AssertionError: Lists differ: [('update', True), ('delete', 'SHA256SUMS'[94 chars]on')] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+('update', True)
+
++ []
+- [('update', True),
+-  ('delete', 'SHA256SUMS'),
+-  ('upload', 'SHA256SUMS'),
+-  ('upload', 'SHA256SUMS.asc'),
+-  ('upload', 'btx-release-manifest.json')] : Uploaded release asset verification failed (missing=[], extra=['old-snapshot.dat'], wrong_size=[], wrong_digest=[], missing_digest=[]); draft changed from True to True
+
+======================================================================
+FAIL: test_existing_release_asset_set_preflight (__main__.PublishGitHubReleaseTest) (label='approved public recovery with obsolete file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "assets/stock/test/util/publish_github_release_test.py", line 761, in test_existing_release_asset_set_preflight
+    self.assertEqual(mutations, [], diagnostic)
+AssertionError: Lists differ: [('update', True), ('delete', 'SHA256SUMS'[94 chars]on')] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+('update', True)
+
++ []
+- [('update', True),
+-  ('delete', 'SHA256SUMS'),
+-  ('upload', 'SHA256SUMS'),
+-  ('upload', 'SHA256SUMS.asc'),
+-  ('upload', 'btx-release-manifest.json')] : Uploaded release asset verification failed (missing=[], extra=['old-snapshot.dat'], wrong_size=[], wrong_digest=[], missing_digest=[]); draft changed from False to True
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.102s
+
+FAILED (failures=2)
+https://github.example/releases/v0.33.0
