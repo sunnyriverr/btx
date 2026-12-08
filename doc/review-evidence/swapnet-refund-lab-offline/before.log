@@ -1,0 +1,45 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____________ test_refund_waits_for_initiator_rpc_listener_to_close _____________
+
+tmp_path = PosixPath('<temporary-root>/pytest-run/pytest-140/test_refund_waits_for_initiato0')
+refund_restart_fixture = ({'a': {'url': 'http://127.0.0.1:30010', 'cookie': '<temporary-root>/pytest-of...-regtestmatmulrequireproductpayload=0', '-daemon', '-modelnet=0', '-wallet=w']], responder_steps=[3], restart_reads=1))
+
+    def test_refund_waits_for_initiator_rpc_listener_to_close(tmp_path, refund_restart_fixture):
+        cfg, state = refund_restart_fixture
+        assert LAB['main'](['refund', '--dir', str(tmp_path)]) == 0
+        events = json.loads((tmp_path / 'refund' / 'events.json').read_text())
+        stopped, = [event for event in events if event['event'] == 'a_stopped']
+>       assert stopped['time'] >= state.stop_at + state.close_after
+E       AssertionError: assert 3 >= (0 + 5)
+E        +  where 0 = namespace(now=3.5, stop_at=0, close_after=5, launch_exit=0, launches=[['<home>/Documents/Playground/work/btx-...'-regtestmatmulrequireproductpayload=0', '-daemon', '-modelnet=0', '-wallet=w']], responder_steps=[3], restart_reads=1).stop_at
+E        +  and   5 = namespace(now=3.5, stop_at=0, close_after=5, launch_exit=0, launches=[['<home>/Documents/Playground/work/btx-...'-regtestmatmulrequireproductpayload=0', '-daemon', '-modelnet=0', '-wallet=w']], responder_steps=[3], restart_reads=1).close_after
+
+tests/test_qualification_lab.py:323: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{
+ "swap_id": "fixture-swap",
+ "initiator": "refunded",
+ "responder": "refunded",
+ "secret_exposed": false,
+ "status": "PASS"
+}
+______ test_refund_reports_failed_restart_launcher_before_waiting_on_rpc _______
+
+tmp_path = PosixPath('<temporary-root>/pytest-run/pytest-140/test_refund_reports_failed_res0')
+refund_restart_fixture = ({'a': {'url': 'http://127.0.0.1:30010', 'cookie': '<temporary-root>/pytest-of...egtestmatmulrequireproductpayload=0', '-daemon', '-modelnet=0', '-wallet=w']], responder_steps=[3], restart_reads=120))
+
+    def test_refund_reports_failed_restart_launcher_before_waiting_on_rpc(tmp_path, refund_restart_fixture):
+        cfg, state = refund_restart_fixture
+        state.close_after = 0
+        state.launch_exit = 7
+>       with pytest.raises(RuntimeError, match='Restart command for a exited with status 7'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Restart command for a exited with status 7'
+E         Actual message: 'No RPC answer from http://127.0.0.1:30010: '
+
+tests/test_qualification_lab.py:335: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_qualification_lab.py::test_refund_waits_for_initiator_rpc_listener_to_close
+FAILED tests/test_qualification_lab.py::test_refund_reports_failed_restart_launcher_before_waiting_on_rpc
+2 failed, 38 deselected in 0.27s
