@@ -1,0 +1,20 @@
+name: Real GPG release signer qualification
+on:
+  push:
+    branches:
+      - codex/ci-signer-qualification-1208
+permissions:
+  contents: read
+jobs:
+  signed-bundle:
+    if: github.repository == 'sunnyriverr/btx'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Run real signing and strict dry-run verification
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python3 test/util/session2_signer_qualification_1208.py
