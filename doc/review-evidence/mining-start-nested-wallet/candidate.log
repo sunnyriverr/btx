@@ -1,0 +1,55 @@
+{
+  "platform": "arm64",
+  "node_revision": "6cec29758fc9388515a1fa90d6c9cd4992d5aae9",
+  "binary_sha256": {
+    "btxd": "ec6b88265821cb7b47c82a47cae03d690b1de5d4e034d58261a4df49669053e7",
+    "btx-cli": "10242217f7f8994d829c0630417362dd92c04550982e2cb65587a0c9fbe18f71"
+  },
+  "dependency_sha256": {
+    "libpython3.12.dylib": "dd46035adb3c20bd441ff6f1b82f8e6e89b0d905784c181eed76bcedfc04ed27"
+  },
+  "script_sha256": "2576e8517054984b5eae73dee3f2cd5d7821fe455c65665a75b34a1709596230",
+  "cases": {
+    "flat": {
+      "exit": 0,
+      "supervisor_reached": true,
+      "wallet_owns_passed_address": true,
+      "address_destination": "flat miner-mining-address.txt",
+      "explicit_file_reused_on_restart": true
+    },
+    "nested_one": {
+      "exit": 0,
+      "supervisor_reached": true,
+      "wallet_owns_passed_address": true,
+      "address_destination": "teams/miner-mining-address.txt",
+      "explicit_file_reused_on_restart": true
+    },
+    "nested_two": {
+      "exit": 0,
+      "supervisor_reached": true,
+      "wallet_owns_passed_address": true,
+      "address_destination": "others/miner-mining-address.txt",
+      "explicit_file_reused_on_restart": true
+    },
+    "preexisting": {
+      "exit": 0,
+      "supervisor_reached": true,
+      "wallet_owns_passed_address": true,
+      "address_destination": "preexisting/miner-mining-address.txt",
+      "explicit_file_reused_on_restart": true
+    },
+    "explicit": {
+      "exit": 0,
+      "supervisor_reached": true,
+      "wallet_owns_passed_address": true,
+      "address_destination": "my-chosen-address.txt",
+      "explicit_file_reused_on_restart": true
+    }
+  },
+  "clean_shutdown": true
+}
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.405s
+
+OK
