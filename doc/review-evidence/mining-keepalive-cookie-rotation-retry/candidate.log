@@ -1,0 +1,17 @@
+test_default_cookie_refresh_retries_and_keeps_startup_and_backend_guards (__main__.MiningRpcCookieRestartTest) ... {"default_cookie_case": "unguarded", "exit": 0, "responses": [["generatetoaddress", 200], ["generatetoaddress", 401], ["generatetoaddress", 401], ["generatetoaddress", 200]], "stdout": ["fixture-generation-1", "fixture-generation-2"]}
+{"default_cookie_case": "strict", "exit": 0, "responses": [["getmininginfo", 200], ["generatetoaddress", 200], ["getmininginfo", 401], ["getmininginfo", 401], ["getmininginfo", 200], ["generatetoaddress", 200]], "stdout": ["fixture-generation-1", "fixture-generation-2"]}
+{"default_cookie_case": "backend mismatch", "exit": 1, "responses": [["getmininginfo", 200]], "stdout": []}
+{"default_cookie_case": "missing at startup", "exit": 1, "responses": [], "stdout": []}
+ok
+test_explicit_cookie_restarts_with_config_credentials_present (__main__.MiningRpcCookieRestartTest) ... {"cookie_temporarily_absent": true, "config_fallback": true, "exit": 0, "responses": ["accepted", "disconnect", "unauthorized", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-4"]}
+ok
+test_preserves_explicit_password_pair_and_config_only (__main__.MiningRpcCookieRestartTest) ... ok
+test_recovers_from_cookie_gap (__main__.MiningRpcCookieRestartTest) ... {"cookie_temporarily_absent": true, "config_fallback": false, "exit": 0, "responses": ["accepted", "disconnect", "unauthorized", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-4"]}
+ok
+test_recovers_from_immediate_cookie_rotation (__main__.MiningRpcCookieRestartTest) ... {"cookie_temporarily_absent": false, "config_fallback": false, "exit": 0, "responses": ["accepted", "disconnect", "accepted", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-3", "fixture-reply-4"]}
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 4.510s
+
+OK
