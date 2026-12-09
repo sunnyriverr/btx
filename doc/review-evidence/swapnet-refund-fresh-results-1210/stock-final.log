@@ -1,0 +1,84 @@
+......existing files: ['NATIVE_LIFECYCLE_REPORT.json', 'events.json'] files after: ['NATIVE_LIFECYCLE_REPORT.json', 'events.json'] original bytes retained: True lab activity: 0
+existing files: ['events.json'] files after: ['events.json'] original bytes retained: True lab activity: 0
+existing files: ['NATIVE_LIFECYCLE_REPORT.json'] files after: ['NATIVE_LIFECYCLE_REPORT.json'] original bytes retained: True lab activity: 0
+existing files: ['.qualification-in-progress'] files after: ['.qualification-in-progress'] original bytes retained: True lab activity: 0
+.................................FF...............  [100%]
+=================================== FAILURES ===================================
+________ test_refund_refuses_previous_result_before_contacting_the_lab _________
+
+tmp_path = PosixPath('<home>/Documents/Playground/work/btx-lanes/session-1/daily-swapnet-release-receipts-1210/stock-refund/.testtmp.3HkHWq/fixture/test_refund_refuses_previous_r0')
+refund_restart_fixture = ({'a': {'url': 'http://127.0.0.1:30010', 'cookie': '<home>/Documents/Playground/work/btx-lanes/session-1/dail...egtestmatmulrequireproductpayload=0', '-daemon', '-modelnet=0', '-wallet=w']], responder_steps=[5.0], restart_reads=0))
+
+    def test_refund_refuses_previous_result_before_contacting_the_lab(tmp_path, refund_restart_fixture):
+        _, state = refund_restart_fixture
+        state.launch_exit = 7
+        out = tmp_path / 'refund'
+        out.mkdir()
+        report = out / 'REFUND_REPORT.json'
+        earlier_pass = '{"swap_id":"previous-swap","status":"PASS"}\n'
+        report.write_text(earlier_pass)
+    
+        try:
+            with pytest.raises(SystemExit, match='Choose a fresh --output directory'):
+>               LAB['main'](['refund', '--dir', str(tmp_path)])
+
+contrib/swapnet/tests/test_qualification_lab.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/qualification/lab.py:359: in main
+    return {'down':down,'refund':refund,'balances':balances}[args.command](args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+contrib/swapnet/qualification/lab.py:303: in refund
+    lab.start_node(a,'a')
+contrib/swapnet/qualification/live_market.py:131: in start_node
+    wait(ready, 120)
+contrib/swapnet/qualification/live_market.py:62: in wait
+    last=fn()
+         ^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def ready():
+     code = launcher.poll()
+     if code not in (None, 0):
+>     raise RuntimeError(f'Restart command for {key} exited with status {code}')
+E     RuntimeError: Restart command for a exited with status 7
+
+contrib/swapnet/qualification/live_market.py:126: RuntimeError
+___________________ test_refund_writes_fresh_explicit_output ___________________
+
+tmp_path = PosixPath('<home>/Documents/Playground/work/btx-lanes/session-1/daily-swapnet-release-receipts-1210/stock-refund/.testtmp.3HkHWq/fixture/test_refund_writes_fresh_expli0')
+refund_restart_fixture = ({'a': {'url': 'http://127.0.0.1:30010', 'cookie': '<home>/Documents/Playground/work/btx-lanes/session-1/dail..., ...}, namespace(now=0, stop_at=None, close_after=5, launch_exit=0, launches=[], responder_steps=[], restart_reads=0))
+
+    def test_refund_writes_fresh_explicit_output(tmp_path, refund_restart_fixture):
+        out = tmp_path / 'second refund'
+>       assert LAB['main'](['refund', '--dir', str(tmp_path), '--output', str(out)]) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+contrib/swapnet/tests/test_qualification_lab.py:361: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+contrib/swapnet/qualification/lab.py:354: in main
+    args=p.parse_args(argv)
+         ^^^^^^^^^^^^^^^^^^
+<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/argparse.py:1877: in parse_args
+    self.error(msg % ' '.join(argv))
+<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/argparse.py:2640: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='__main__.py', usage=None, description='Build a disposable regtest lab for the native market runne...eone who did not write it.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = '__main__.py: error: unrecognized arguments: --output <home>/Documents/Playground/work/btx-lanes/session-1/daily-swapnet-release-receipts-1210/stock-refund/.testtmp.3HkHWq/fixture/test_refund_writes_fresh_expli0/second refund\n'
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/argparse.py:2627: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] {up,down,refund,balances} ...
+__main__.py: error: unrecognized arguments: --output <home>/Documents/Playground/work/btx-lanes/session-1/daily-swapnet-release-receipts-1210/stock-refund/.testtmp.3HkHWq/fixture/test_refund_writes_fresh_expli0/second refund
+=========================== short test summary info ============================
+FAILED contrib/swapnet/tests/test_qualification_lab.py::test_refund_refuses_previous_result_before_contacting_the_lab
+FAILED contrib/swapnet/tests/test_qualification_lab.py::test_refund_writes_fresh_explicit_output
+2 failed, 54 passed, 15 subtests passed in 0.57s
