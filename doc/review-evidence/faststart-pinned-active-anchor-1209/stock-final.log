@@ -1,0 +1,56 @@
+.......F..F..F................
+======================================================================
+FAIL: test_main_allows_native_load_of_a_different_active_anchor (__main__.BTXFaststartTest.test_main_allows_native_load_of_a_different_active_anchor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock-tree/test/util/btx_faststart_test.py", line 881, in test_main_allows_native_load_of_a_different_active_anchor
+    self.check_main_with_different_active_anchor(native_load_succeeds=True)
+  File "<fixture>/stock-tree/test/util/btx_faststart_test.py", line 934, in check_main_with_different_active_anchor
+    self.assertEqual(rpc_calls.count("loadtxoutset"), 1, stdout.getvalue())
+AssertionError: 0 != 1 : downloading snapshot: file://<temporary-root>/tmpi1termoo/snapshot.dat
+snapshot saved to: <temporary-root>/tmpi1termoo/node/faststart/snapshot.dat
+snapshot already superseded by active chainstate; skipping loadtxoutset
+keeping snapshot for assumeutxo recovery: <temporary-root>/tmpi1termoo/node/faststart/snapshot.dat
+chainstates:
+  idx=0 blocks=319 validated=True snapshot_blockhash=1111111111111111111111111111111111111111111111111111111111111111
+chainstate bootstrap complete
+
+
+======================================================================
+FAIL: test_main_refuses_a_different_active_anchor_after_native_load_refusal (__main__.BTXFaststartTest.test_main_refuses_a_different_active_anchor_after_native_load_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock-tree/test/util/btx_faststart_test.py", line 878, in test_main_refuses_a_different_active_anchor_after_native_load_refusal
+    self.check_main_with_different_active_anchor(native_load_succeeds=False)
+  File "<fixture>/stock-tree/test/util/btx_faststart_test.py", line 932, in check_main_with_different_active_anchor
+    with self.assertRaisesRegex(RuntimeError, "Work does not exceed active chainstate"):
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_main_treats_mid_load_snapshot_supersession_as_non_fatal (__main__.BTXFaststartTest.test_main_treats_mid_load_snapshot_supersession_as_non_fatal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock-tree/test/util/btx_faststart_test.py", line 996, in test_main_treats_mid_load_snapshot_supersession_as_non_fatal
+    self.assertEqual(self.module.snapshot_superseded_by_active_chain.call_count, 2)
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 30 tests in 8.891s
+
+FAILED (failures=3)
+downloading snapshot: file://<temporary-root>/tmpfmb_rnkd/source.dat
+snapshot saved to: <temporary-root>/tmpfmb_rnkd/snapshot.dat
+downloading snapshot: file://<temporary-root>/tmpfmb_rnkd/source.dat
+snapshot saved to: <temporary-root>/tmpfmb_rnkd/snapshot.dat
+downloading snapshot: file://<temporary-root>/tmpfmb_rnkd/source.dat
+downloading snapshot: https://github.com/example/btx/releases/download/v29.2/snapshot.dat
+snapshot saved to: <temporary-root>/tmpo1_rbwmx/snapshot.dat
+downloading snapshot: https://github.com/example/btx/releases/download/v29.2/snapshot.dat
+snapshot saved to: <temporary-root>/tmpsl71bnr6/snapshot.dat
+readiness attach-stalled: elapsed=1.01s result=Timed out checking whether btxd RPC is ready trace=['readiness']
+readiness initial-stalled: elapsed=1.01s result=Timed out checking whether btxd RPC is ready trace=['readiness']
+readiness launch-stalled: elapsed=1.50s result=Timed out waiting for btxd RPC to become ready trace=['readiness', 'launch', 'readiness']
+readiness attach-ready: elapsed=0.52s result=0 trace=['readiness', 'load', 'chainstates', 'chainstates']
+readiness launch-ready-after-retry: elapsed=1.61s result=0 trace=['readiness', 'launch', 'readiness', 'readiness', 'load', 'chainstates', 'chainstates']
+waiting for snapshot anchor header: headers=299/299
+waiting for snapshot anchor header: headers=42/299
