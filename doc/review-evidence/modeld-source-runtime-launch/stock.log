@@ -1,0 +1,49 @@
+test_bundle_uses_sibling_and_respects_openssl_override (__main__.RunModeldTest) ... ok
+test_explicit_binary_does_not_resolve_a_bare_name_via_path (__main__.RunModeldTest) ... FAIL
+test_source_build_preserves_overrides_arguments_and_status (__main__.RunModeldTest) ... FAIL
+test_source_build_with_private_openssl_prefix (__main__.RunModeldTest) ... 
+======================================================================
+FAIL: test_explicit_binary_does_not_resolve_a_bare_name_via_path (__main__.RunModeldTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/launcher/stock/test/util/modelnet_run_modeld_test.py", line 110, in test_explicit_binary_does_not_resolve_a_bare_name_via_path
+    self.assertEqual(result.returncode, 126)
+AssertionError: 0 != 126
+
+======================================================================
+FAIL: test_source_build_preserves_overrides_arguments_and_status (__main__.RunModeldTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/launcher/stock/test/util/modelnet_run_modeld_test.py", line 83, in test_source_build_preserves_overrides_arguments_and_status
+    self.assert_handoff(result, override, f"{libs}:{inherited}", os.defpath, exit_status=23)
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/launcher/stock/test/util/modelnet_run_modeld_test.py", line 49, in assert_handoff
+    self.assertEqual(result.returncode, exit_status, diagnostic)
+AssertionError: 1 != 23 : ./contrib/modelnet/run-modeld.sh: line 14: <scratch>/contrib/modelnet/btx-modeld: No such file or directory
+
+
+======================================================================
+FAIL: test_source_build_with_private_openssl_prefix (__main__.RunModeldTest) (library_directory='lib')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/launcher/stock/test/util/modelnet_run_modeld_test.py", line 64, in test_source_build_with_private_openssl_prefix
+    self.assert_handoff(result, openssl, libdir, os.defpath)
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/launcher/stock/test/util/modelnet_run_modeld_test.py", line 49, in assert_handoff
+    self.assertEqual(result.returncode, exit_status, diagnostic)
+AssertionError: 1 != 0 : ./contrib/modelnet/run-modeld.sh: line 14: <scratch>/contrib/modelnet/btx-modeld: No such file or directory
+
+
+======================================================================
+FAIL: test_source_build_with_private_openssl_prefix (__main__.RunModeldTest) (library_directory='lib64')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/launcher/stock/test/util/modelnet_run_modeld_test.py", line 64, in test_source_build_with_private_openssl_prefix
+    self.assert_handoff(result, openssl, libdir, os.defpath)
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/launcher/stock/test/util/modelnet_run_modeld_test.py", line 49, in assert_handoff
+    self.assertEqual(result.returncode, exit_status, diagnostic)
+AssertionError: 1 != 0 : ./contrib/modelnet/run-modeld.sh: line 14: <scratch>/contrib/modelnet/btx-modeld: No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.974s
+
+FAILED (failures=4)
