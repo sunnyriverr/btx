@@ -1,0 +1,40 @@
+..FF.......verify_release_btxd: FAIL btx-0.35.0-x86_64-linux-gnu.tar.gz: 1 problem(s)
+  - btx-0.35.0/bin/btxd: needs GLIBCXX_3.4.33 from the host's libstdc++.so.6 (floor GLIBCXX_3.4.32)
+verify_release_btxd: FAIL 1 binary(ies)
+............s.......sverify_release_btxd: FAIL btx-0.34.5-x86_64-linux-gnu.tar.gz: 2 problem(s)
+  - btx-0.34.5/libexec/btxd.real: unreadable ELF: truncated ELF
+  - btx-0.34.5/libexec/btxd.real: missing ENABLE_ZMQ help text — this binary advertises -zmqpubhashblock without compiling bitcoin_zmq (0.33.4.2 failure shape)
+verify_release_btxd: FAIL 1 binary(ies)
+..verify_release_btxd: FAIL <temporary-root>/tmps1potm5e/btxd: missing ENABLE_ZMQ help text — this binary advertises -zmqpubhashblock without compiling bitcoin_zmq (0.33.4.2 failure shape)
+verify_release_btxd: FAIL 1 binary(ies)
+.sverify_release_btxd: FAIL <temporary-root>/tmp1xgfakvv/btxd: missing ENABLE_ZMQ help text — this binary advertises -zmqpubhashblock without compiling bitcoin_zmq (0.33.4.2 failure shape)
+verify_release_btxd: FAIL 1 binary(ies)
+.verify_release_btxd: FAIL <temporary-root>/tmpsa1gtc1a/btxd: not an ELF, Mach-O, or PE binary
+verify_release_btxd: FAIL 1 binary(ies)
+...verify_release_btxd: FAIL <temporary-root>/tmp8625fh84/btxd: missing ENABLE_ZMQ help text — this binary advertises -zmqpubhashblock without compiling bitcoin_zmq (0.33.4.2 failure shape)
+verify_release_btxd: FAIL 1 binary(ies)
+.verify_release_btxd: FAIL <temporary-root>/tmp_a83b_po/btxd: ldd does not show libzmq; WITH_ZMQ was OFF or libzmq was not linked. NEEDED=['libc.so.6']
+verify_release_btxd: FAIL 1 binary(ies)
+....s...............
+======================================================================
+FAIL: test_archive_gate_requires_public_cli (__main__.ArchiveContentGateTest.test_archive_gate_requires_public_cli) (layout=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock-tree/test/util/verify_release_btxd_test.py", line 568, in test_archive_gate_requires_public_cli
+    with self.assertRaisesRegex(self.mod.VerifyError, "archive contains no btx-cli launcher"):
+AssertionError: VerifyError not raised
+
+======================================================================
+FAIL: test_archive_gate_requires_public_cli (__main__.ArchiveContentGateTest.test_archive_gate_requires_public_cli) (layout=('btx-0.35.0/libexec/btx-cli.real',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock-tree/test/util/verify_release_btxd_test.py", line 568, in test_archive_gate_requires_public_cli
+    with self.assertRaisesRegex(self.mod.VerifyError, "archive contains no btx-cli launcher"):
+AssertionError: VerifyError not raised
+
+----------------------------------------------------------------------
+Ran 60 tests in 8.820s
+
+FAILED (failures=2, skipped=4)
+verify_release_btxd: PASS archive <temporary-root>/tmpzewcuqmw/btx-0.35.0-x86_64-linux-gnu.tar.gz (linux-libzmq+launch-not-run+cli+contents)
+verify_release_btxd: PASS <temporary-root>/tmp1xgfakvv/btx-cli (linux-cli)
