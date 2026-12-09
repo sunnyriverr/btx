@@ -1,0 +1,34 @@
+✔ an empty market reports paused discovery while the node is in recovery (4.327084ms)
+✔ an empty market retains its active discovery guidance in observe mode (0.576125ms)
+✖ a separate readiness failure preserves the current native mode (0.9535ms)
+✔ mode changes and unavailable observations update the already open Markets tab (1.724584ms)
+✔ a failed catalog read keeps the catalog error, even while discovery is paused (0.326083ms)
+✔ a node missing the discovery flag is shown as unknown in both places (0.343833ms)
+✔ a detached catalog reply cannot reclaim the visible caption during a failed refresh (0.520833ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.804084
+
+✖ failing tests:
+
+test at stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:77:1
+✖ a separate readiness failure preserves the current native mode (0.9535ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Mode: observe\. Discovery: on/. Input:
+
+  'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshReadiness temporarily unavailablePublic maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery status is unavailable.'
+
+      at TestContext.<anonymous> (file://<fixture>/stock/gui/atlas/tests/swapnet-discovery-observation.test.mjs:82:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'SwapNetDirect BTX liquidity. Compare signed offers, approve exact trades, and retain independent recovery.Native wallet Use node bindingMarketsQuotesPrivate-size RFQProvide liquidityPeer invitationsVerifier setupSwaps & recoveryRefreshReadiness temporarily unavailablePublic maker offersSigned firm offers reserve capacity at the maker. They are not collateralized guarantees. Indicative offers may change when quoted.No live public offers are known. Discovery status is unavailable.',
+    expected: /Mode: observe\. Discovery: on/,
+    operator: 'match',
+    diff: 'simple'
+  }
