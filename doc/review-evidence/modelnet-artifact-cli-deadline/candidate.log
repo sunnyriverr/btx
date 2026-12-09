@@ -1,0 +1,72 @@
+test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest) ... ok
+test_default_read_and_card_route_keep_their_deadlines (__main__.ModelCliLongArtifactOpsTest) ... ok
+test_host_still_returns_a_helper_error (__main__.ModelCliLongArtifactOpsTest) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.070s
+
+OK
+
+Maintained test exit code: 0
+
+[Existing control modelnet_cli_paths_test.py]
+test_absolute_and_literal_uri_are_unchanged (__main__.ModelCliPathsTest) ... ok
+test_path_spelling_and_empty_input_are_preserved_for_the_helper (__main__.ModelCliPathsTest) ... ok
+test_preview_and_host_use_the_callers_directory (__main__.ModelCliPathsTest) ... ok
+test_rejected_suffix_stops_before_rpc (__main__.ModelCliPathsTest) ... ok
+test_relative_card_uses_its_local_path_and_free_only (__main__.ModelCliPathsTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.055s
+
+OK
+
+[Existing control modelnet_cli_get_test.py]
+test_absolute_card_and_direct_references_keep_default_mode (__main__.ModelCliGetTest) ... ok
+test_documented_relative_card_uses_callers_file (__main__.ModelCliGetTest) ... ok
+test_explicit_mode_is_forwarded (__main__.ModelCliGetTest) ... ok
+test_helper_side_card_with_same_name_does_not_win (__main__.ModelCliGetTest) ... ok
+test_local_noncard_does_not_replace_a_model_name (__main__.ModelCliGetTest) ... ok
+test_spend_options_are_refused_before_helper_call (__main__.ModelCliGetTest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.545s
+
+OK
+
+[Existing control modelnet_cli_watch_scan_test.py]
+test_absolute_override_is_preserved (__main__.ModelCliWatchScanTest) ... ok
+test_empty_override_uses_configured_directory (__main__.ModelCliWatchScanTest) ... ok
+test_omitted_override_uses_configured_directory (__main__.ModelCliWatchScanTest) ... ok
+test_relative_override_uses_callers_directory (__main__.ModelCliWatchScanTest) ... ok
+test_same_name_in_helper_directory_does_not_win (__main__.ModelCliWatchScanTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.237s
+
+OK
+
+[Existing control modelnet_cli_argv_test.py]
+test_explicit_help_uses_no_socket (__main__.ModelCliArgvTest) ... ok
+test_generate_plain_prompt_with_opening_punctuation (__main__.ModelCliArgvTest) ... ok
+test_generate_preserves_json_options_and_explicit_prompt (__main__.ModelCliArgvTest) ... ok
+test_generate_preserves_plain_prompt_and_json_array_text (__main__.ModelCliArgvTest) ... ok
+test_generate_still_requires_a_prompt (__main__.ModelCliArgvTest) ... ok
+test_help_can_be_used_as_a_model_reference (__main__.ModelCliArgvTest) ... ok
+test_help_is_a_literal_alias_with_a_positional_socket (__main__.ModelCliArgvTest) ... ok
+test_help_is_a_literal_search_term_in_json_mode (__main__.ModelCliArgvTest) ... ok
+test_normal_search_is_unchanged (__main__.ModelCliArgvTest) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.167s
+
+OK
+
+[Actual Mac ARM64 standalone CLI, Unix socket, unscaled deadlines]
+main_cli_sha256 candidate 3ff9e2e5ee257d9628d0ecef4e2b2a7816c230fe94898d150cfab07c2333a2b8
+candidate {"case": "host", "configured_delay": 63, "reply": {"automatic_spend_atoms": 0, "imported": true, "model_id": "121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212"}, "returncode": 0, "rpc": "hostmodel", "seconds": 63.08}
+candidate {"case": "path", "configured_delay": 63, "reply": {"artifact_id": "343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434343434", "automatic_spend_atoms": 0, "file_count": 0, "materialized": true, "next_actions": ["files 121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212", "host <path>  # to serve it", "unhost <name>"], "note": "local store paths only; opening a folder never starts a runtime and never spends", "path": "/fixture/checkout", "runtime_started": false, "weights_rehashed": false}, "returncode": 0, "rpc": "exportmodelpath", "seconds": 63.09}
+candidate {"case": "watch", "configured_delay": 63, "reply": {"automatic_spend_atoms": 0, "imported": 1, "scanned": 1}, "returncode": 0, "rpc": "scanmodelwatch", "seconds": 63.1}
+candidate {"case": "read", "configured_delay": 0, "reply": {"automatic_spend_atoms": 0, "downloads": []}, "returncode": 0, "rpc": "getmodeltransfers", "seconds": 0.07}
+candidate {"case": "card", "configured_delay": 0, "reply": {"automatic_spend_atoms": 0, "model_id": "121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212"}, "returncode": 0, "rpc": "getmodel", "seconds": 0.07}
+candidate {"case": "refusal", "configured_delay": 0, "reply": {"automatic_spend_atoms": 0, "available": false, "error": "hostmodel: IO: fixture refusal", "ok": false, "schema_version": 2}, "returncode": 1, "rpc": "hostmodel", "seconds": 0.07}

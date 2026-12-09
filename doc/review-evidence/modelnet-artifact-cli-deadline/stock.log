@@ -1,0 +1,128 @@
+test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest) ... test_default_read_and_card_route_keep_their_deadlines (__main__.ModelCliLongArtifactOpsTest) ... ok
+test_host_still_returns_a_helper_error (__main__.ModelCliLongArtifactOpsTest) ... ok
+
+======================================================================
+FAIL: test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest) (method='hostmodel')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-operator-deadlines-1209/modelnet-artifact/stock/test/util/modelnet_cli_long_artifact_ops_test.py", line 39, in test_artifact_operations_use_long_reply_deadlines
+    self.assertEqual([(call[0], call[2]) for call in self.calls], [(method, LONG_REPLY_S)])
+AssertionError: Lists differ: [('hostmodel', 60.0)] != [('hostmodel', 86400)]
+
+First differing element 0:
+('hostmodel', 60.0)
+('hostmodel', 86400)
+
+- [('hostmodel', 60.0)]
+?                  -
+
++ [('hostmodel', 86400)]
+?                + +
+
+
+======================================================================
+FAIL: test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest) (method='exportmodelpath')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-operator-deadlines-1209/modelnet-artifact/stock/test/util/modelnet_cli_long_artifact_ops_test.py", line 39, in test_artifact_operations_use_long_reply_deadlines
+    self.assertEqual([(call[0], call[2]) for call in self.calls], [(method, LONG_REPLY_S)])
+AssertionError: Lists differ: [('exportmodelpath', 60.0)] != [('exportmodelpath', 86400)]
+
+First differing element 0:
+('exportmodelpath', 60.0)
+('exportmodelpath', 86400)
+
+- [('exportmodelpath', 60.0)]
+?                        -
+
++ [('exportmodelpath', 86400)]
+?                      + +
+
+
+======================================================================
+FAIL: test_artifact_operations_use_long_reply_deadlines (__main__.ModelCliLongArtifactOpsTest) (method='scanmodelwatch')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-operator-deadlines-1209/modelnet-artifact/stock/test/util/modelnet_cli_long_artifact_ops_test.py", line 39, in test_artifact_operations_use_long_reply_deadlines
+    self.assertEqual([(call[0], call[2]) for call in self.calls], [(method, LONG_REPLY_S)])
+AssertionError: Lists differ: [('scanmodelwatch', 60.0)] != [('scanmodelwatch', 86400)]
+
+First differing element 0:
+('scanmodelwatch', 60.0)
+('scanmodelwatch', 86400)
+
+- [('scanmodelwatch', 60.0)]
+?                       -
+
++ [('scanmodelwatch', 86400)]
+?                     + +
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.153s
+
+FAILED (failures=3)
+
+Maintained test exit code: 1
+
+[Existing control modelnet_cli_paths_test.py]
+test_absolute_and_literal_uri_are_unchanged (__main__.ModelCliPathsTest) ... ok
+test_path_spelling_and_empty_input_are_preserved_for_the_helper (__main__.ModelCliPathsTest) ... ok
+test_preview_and_host_use_the_callers_directory (__main__.ModelCliPathsTest) ... ok
+test_rejected_suffix_stops_before_rpc (__main__.ModelCliPathsTest) ... ok
+test_relative_card_uses_its_local_path_and_free_only (__main__.ModelCliPathsTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.054s
+
+OK
+
+[Existing control modelnet_cli_get_test.py]
+test_absolute_card_and_direct_references_keep_default_mode (__main__.ModelCliGetTest) ... ok
+test_documented_relative_card_uses_callers_file (__main__.ModelCliGetTest) ... ok
+test_explicit_mode_is_forwarded (__main__.ModelCliGetTest) ... ok
+test_helper_side_card_with_same_name_does_not_win (__main__.ModelCliGetTest) ... ok
+test_local_noncard_does_not_replace_a_model_name (__main__.ModelCliGetTest) ... ok
+test_spend_options_are_refused_before_helper_call (__main__.ModelCliGetTest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.513s
+
+OK
+
+[Existing control modelnet_cli_watch_scan_test.py]
+test_absolute_override_is_preserved (__main__.ModelCliWatchScanTest) ... ok
+test_empty_override_uses_configured_directory (__main__.ModelCliWatchScanTest) ... ok
+test_omitted_override_uses_configured_directory (__main__.ModelCliWatchScanTest) ... ok
+test_relative_override_uses_callers_directory (__main__.ModelCliWatchScanTest) ... ok
+test_same_name_in_helper_directory_does_not_win (__main__.ModelCliWatchScanTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.266s
+
+OK
+
+[Existing control modelnet_cli_argv_test.py]
+test_explicit_help_uses_no_socket (__main__.ModelCliArgvTest) ... ok
+test_generate_plain_prompt_with_opening_punctuation (__main__.ModelCliArgvTest) ... ok
+test_generate_preserves_json_options_and_explicit_prompt (__main__.ModelCliArgvTest) ... ok
+test_generate_preserves_plain_prompt_and_json_array_text (__main__.ModelCliArgvTest) ... ok
+test_generate_still_requires_a_prompt (__main__.ModelCliArgvTest) ... ok
+test_help_can_be_used_as_a_model_reference (__main__.ModelCliArgvTest) ... ok
+test_help_is_a_literal_alias_with_a_positional_socket (__main__.ModelCliArgvTest) ... ok
+test_help_is_a_literal_search_term_in_json_mode (__main__.ModelCliArgvTest) ... ok
+test_normal_search_is_unchanged (__main__.ModelCliArgvTest) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.174s
+
+OK
+
+[Actual Mac ARM64 standalone CLI, Unix socket, unscaled deadlines]
+main_cli_sha256 stock 4e0f194a810c8534f720af1720d362c40b59b8388ff05a6a8acf3dc40701358a
+stock {"case": "host", "configured_delay": 63, "reply": {"error": "socket.timeout: timed out", "traceback": true}, "returncode": 1, "rpc": "hostmodel", "seconds": 60.08}
+stock {"case": "path", "configured_delay": 63, "reply": {"error": "socket.timeout: timed out", "traceback": true}, "returncode": 1, "rpc": "exportmodelpath", "seconds": 60.09}
+stock {"case": "watch", "configured_delay": 63, "reply": {"error": "socket.timeout: timed out", "traceback": true}, "returncode": 1, "rpc": "scanmodelwatch", "seconds": 60.08}
+stock {"case": "read", "configured_delay": 0, "reply": {"automatic_spend_atoms": 0, "downloads": []}, "returncode": 0, "rpc": "getmodeltransfers", "seconds": 0.07}
+stock {"case": "card", "configured_delay": 0, "reply": {"automatic_spend_atoms": 0, "model_id": "121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212121212"}, "returncode": 0, "rpc": "getmodel", "seconds": 0.09}
+stock {"case": "refusal", "configured_delay": 0, "reply": {"automatic_spend_atoms": 0, "available": false, "error": "hostmodel: IO: fixture refusal", "ok": false, "schema_version": 2}, "returncode": 1, "rpc": "hostmodel", "seconds": 0.07}
