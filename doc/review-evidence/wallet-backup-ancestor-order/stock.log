@@ -1,0 +1,79 @@
+{
+  "started_utc": "2026-12-09T08:25:03.270636+00:00",
+  "node_source": "6cec29758fc9388515a1fa90d6c9cd4992d5aae9",
+  "node_binary_sha256": {
+    "btxd": "ec6b88265821cb7b47c82a47cae03d690b1de5d4e034d58261a4df49669053e7",
+    "btx-cli": "10242217f7f8994d829c0630417362dd92c04550982e2cb65587a0c9fbe18f71"
+  },
+  "dependency_sha256": {
+    "libpython3.12.dylib": "dd46035adb3c20bd441ff6f1b82f8e6e89b0d905784c181eed76bcedfc04ed27"
+  },
+  "platform": "arm64",
+  "wrapper_sha256": "566d53d26b04601ca7f9242311ba79eed980c3535051356360f7a3b24d493d51",
+  "cases": {
+    "child_first": {
+      "exit": 1,
+      "manifest_present": false,
+      "loaded_set_restored": true,
+      "restored": [],
+      "first_wallet_written": true,
+      "second_wallet_written": false,
+      "error": "FileExistsError: [Errno 17] File exists: '<disposable>/child_first/node-20261209T082504Z/team'"
+    },
+    "parent_first": {
+      "exit": 0,
+      "manifest_present": true,
+      "loaded_set_restored": true,
+      "restored": [
+        "team",
+        "team/cold"
+      ]
+    },
+    "single_child": {
+      "exit": 0,
+      "manifest_present": true,
+      "loaded_set_restored": true,
+      "restored": [
+        "team/cold"
+      ]
+    },
+    "encrypted_child_first": {
+      "exit": 0,
+      "manifest_present": true,
+      "loaded_set_restored": true,
+      "restored": [
+        "team/cold",
+        "team"
+      ]
+    }
+  },
+  "scanner_lists_both_wallets": true,
+  "clean_shutdown": true
+}
+....E....
+======================================================================
+ERROR: test_directory_export_handles_child_selected_before_parent (__main__.WalletSecureBackupTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/wallet/stock/test/util/wallet_secure_backup_test.py", line 107, in test_directory_export_handles_child_selected_before_parent
+    self.assertEqual(wallet_secure_backup.main(), 0)
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/wallet/stock/scripts/wallet_secure_backup.py", line 413, in main
+    exported = export_wallet(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1093, in __call__
+    return self._mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1097, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/mock.py", line 1158, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/wallet/stock/test/util/wallet_secure_backup_test.py", line 101, in write_export
+    wallet_secure_backup.ensure_dir(wallet_dir)
+  File "work/btx-lanes/session-2/daily-wallet-and-modeld-1209/wallet/stock/scripts/wallet_secure_backup.py", line 132, in ensure_dir
+    path.mkdir(parents=True, exist_ok=False)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1313, in mkdir
+    self._accessor.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '<disposable>/tmp73vls0_n-20261209T082546Z/team'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.014s
+
+FAILED (errors=1)
