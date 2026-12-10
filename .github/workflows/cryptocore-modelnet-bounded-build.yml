@@ -1,0 +1,74 @@
+{
+  "name": "CryptoCore ModelNet bounded three-target build",
+  "on": {
+    "push": {
+      "branches": [
+        "codex/ci-cryptocore-modelnet-build-328acef6"
+      ],
+      "paths": [
+        ".github/workflows/cryptocore-modelnet-bounded-build.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "qualify": {
+      "if": "github.repository == 'sunnyriverr/btx'",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 165,
+      "steps": [
+        {
+          "name": "Check out pinned BTX source",
+          "uses": "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "with": {
+            "repository": "btxchain/btx",
+            "ref": "328acef6e3d9cfd8607e89fe70be5206a9720ee4",
+            "path": "product",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Verify the 3144-action plan, build three targets, then run one CTest",
+          "shell": "bash",
+          "run": "set -euo pipefail\nmkdir -p \"$GITHUB_WORKSPACE/records\" \"$RUNNER_TEMP/cryptocore-build\"\ntest \"$(uname -m)\" = x86_64\n. /etc/os-release\ntest \"$VERSION_ID\" = 24.04\nprintf 'GitHub-hosted runner: Ubuntu %s %s\\n' \"$VERSION_ID\" \"$(uname -m)\" | tee records/host.txt\ndocker run --rm -i --platform linux/amd64 \\\n  -e DEBIAN_FRONTEND=noninteractive \\\n  -v \"$GITHUB_WORKSPACE/product:/source:ro\" \\\n  -v \"$GITHUB_WORKSPACE/records:/records\" \\\n  -v \"$RUNNER_TEMP/cryptocore-build:/build\" \\\n  ubuntu@sha256:59ece4bf6b7ecc5850550e13c2703fd252715fa4b0108bddb402651f68274c4c \\\n  bash -euxo pipefail -s <<'PROBE'\n. /etc/os-release\ntest \"$VERSION_ID\" = 26.04\ntest \"$(uname -m)\" = x86_64\napt-get -o Acquire::Retries=2 update\napt-get -o Acquire::Retries=2 install -y --no-install-recommends \\\n  build-essential cmake ninja-build git ca-certificates file pkg-config python3 python3-dev python3-cryptography \\\n  libboost-dev libevent-dev libsqlite3-dev libzmq3-dev libssl-dev openssl\ngit config --global --add safe.directory /source\ntest \"$(git -C /source rev-parse HEAD)\" = 328acef6e3d9cfd8607e89fe70be5206a9720ee4\ngit -C /source rev-parse HEAD > /records/source.txt\n{\n  cat /etc/os-release\n  uname -m\n  c++ --version\n  cmake --version\n  ninja --version\n  python3 --version\n  dpkg-query -W openssl libssl-dev libssl3t64 python3-cryptography\n} | tee /records/toolchain.txt\ntest \"$(dpkg-query -W -f='${Version}' libssl3t64)\" = \"$(dpkg-query -W -f='${Version}' libssl-dev)\"\ntest \"$(dpkg-query -W -f='${Version}' openssl)\" = \"$(dpkg-query -W -f='${Version}' libssl-dev)\"\ncrypto=/usr/lib/x86_64-linux-gnu/libcrypto.so\nssl=/usr/lib/x86_64-linux-gnu/libssl.so\nheader=/usr/include/openssl/opensslv.h\n{\n  openssl version -a\n  dpkg-query -S \"$header\" \"$crypto\" \"$ssl\"\n  sha256sum \"$header\" \"$crypto\" \"$ssl\"\n  ldd /usr/bin/openssl\n} | tee /records/openssl.txt\nopenssl list -signature-algorithms > /records/openssl-signatures.txt\nopenssl list -kem-algorithms > /records/openssl-kems.txt\ngrep -q 'ML-DSA-44' /records/openssl-signatures.txt\ngrep -q 'ML-KEM-768' /records/openssl-kems.txt\ncmake -S /source -B /build -G Ninja \\\n  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DBUILD_FOR_FUZZING=OFF \\\n  -DBUILD_GUI=OFF -DBUILD_BENCH=OFF \\\n  -DBTX_ENABLE_CUDA_EXPERIMENTAL=OFF -DBTX_ENABLE_HIP=OFF \\\n  -DWITH_MODELNET=ON -DBTX_WITH_CRYPTOCORE=ON \\\n  -DBTX_CRYPTOCORE_PLATFORM_SERVICES=ON -DBTX_CRYPTOCORE_TESTS=ON \\\n  -DOPENSSL_ROOT_DIR=/usr -DOPENSSL_INCLUDE_DIR=/usr/include \\\n  -DOPENSSL_CRYPTO_LIBRARY=\"$crypto\" -DOPENSSL_SSL_LIBRARY=\"$ssl\" \\\n  -DPython3_EXECUTABLE=/usr/bin/python3 2>&1 | tee /records/configure.log\ngrep -E '^(OPENSSL_(INCLUDE_DIR|CRYPTO_LIBRARY|SSL_LIBRARY)|BTX_(WITH_CRYPTOCORE|CRYPTOCORE_PLATFORM_SERVICES|CRYPTOCORE_TESTS)|WITH_MODELNET|BUILD_TESTS|CMAKE_BUILD_TYPE):' \\\n  /build/CMakeCache.txt | tee /records/cmake-selection.txt\ngrep -m 1 -F 'cryptocore_modelnet_process' /build/src/modelnet/CTestTestfile.cmake | tee /records/registration.txt\ntargets=(btx-modeld btx-modelnet-crypto cryptocore_modelnet_runtime_tests)\nninja -C /build -t query \"${targets[@]}\" > /records/target-query.txt\nninja -C /build -n -j1 \"${targets[@]}\" > /records/ninja-original-dry-run.txt\nif grep -q 'Re-running CMake' /records/ninja-original-dry-run.txt &&\n   ! grep -q 'Linking .* executable' /records/ninja-original-dry-run.txt; then\n  # Ninja dry run cannot execute the glob check, so it plans to regenerate\n  # the manifest and stops. The byte-identical copy pins this configure's graph.\n  cp /build/build.ninja /build/configured-plan.ninja\n  cmp /build/build.ninja /build/configured-plan.ninja\n  (cd /build && sha256sum build.ninja configured-plan.ninja) | tee /records/manifests.sha256\n  ninja -C /build -f configured-plan.ninja -n -j1 \"${targets[@]}\" > /records/ninja-dry-run.txt\nelse\n  cp /records/ninja-original-dry-run.txt /records/ninja-dry-run.txt\nfi\npython3 - <<'PY'\nfrom collections import Counter\nfrom pathlib import Path\nimport json\nimport re\n\nrecords = Path('/records')\nsteps = []\nfor line in (records / 'ninja-dry-run.txt').read_text().splitlines():\n    match = re.match(r'\\[(\\d+)/(\\d+)\\] (.*)', line)\n    if match:\n        steps.append((int(match[1]), int(match[2]), match[3]))\nassert steps, 'missing Ninja plan'\nassert all(i == current and total == len(steps)\n           for i, (current, total, _) in enumerate(steps, 1)), 'incomplete Ninja plan'\ngroups = Counter()\nobjects = Counter()\nexecutables = []\nother = []\nfor _, _, description in steps:\n    if match := re.match(r'Building (\\S+) object (.+)', description):\n        groups['compile'] += 1\n        owner = re.search(r'(?:^|/)CMakeFiles/([^/]+)\\.dir/', match[2])\n        objects[owner[1] if owner else match[2].split('/')[0]] += 1\n    elif re.match(r'Linking \\S+ executable ', description):\n        groups['executable_link'] += 1\n        executables.append(description.split()[-1])\n    elif re.match(r'Linking \\S+ (?:static|shared) library ', description):\n        groups['library_link'] += 1\n    else:\n        groups['generated_or_other'] += 1\n        other.append(description)\nexpected = {'btx-modeld', 'btx-modelnet-crypto', 'cryptocore_modelnet_runtime_tests'}\nresult = {'steps': len(steps), 'categories': dict(groups),\n          'objects_by_target': dict(objects.most_common()),\n          'executable_links': executables, 'generated_or_other': other}\nencoded = json.dumps(result, indent=2) + '\\n'\n(records / 'plan.json').write_text(encoded)\nprint(encoded)\nassert {Path(output).name for output in executables} == expected, executables\nPY\n# Admit only the exact graph and the toolchain previously measured in fork CI.\nprintf '%s  %s\\n' 7882948d023fcd01e2118940a0d658d6fc66b56920f028accd855b0184fd245a \\\n  /records/ninja-dry-run.txt | sha256sum -c\ngrep -Fq 'c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0' /records/toolchain.txt\ngrep -Fxq 'cmake version 4.2.3' /records/toolchain.txt\ngrep -Fxq '1.13.2' /records/toolchain.txt\ngrep -Fxq 'Python 3.14.4' /records/toolchain.txt\ntest \"$(dpkg-query -W -f='${Version}' libssl-dev)\" = 3.5.5-1ubuntu3.8\ntest \"$(dpkg-query -W -f='${Version}' python3-cryptography)\" = 46.0.5-1ubuntu2.2\ndpkg-query -W > /records/packages.tsv\npython3 - <<'PY'\nimport json\nimport subprocess\nfrom pathlib import Path\n\nsource = Path('/source')\npaths = subprocess.check_output(['git', '-C', str(source), 'ls-files', '-z']).split(b'\\0')\ntimes = {item.decode(): (source / item.decode()).lstat().st_mtime_ns for item in paths if item}\nPath('/records/source-mtimes.json').write_text(json.dumps(times, sort_keys=True) + '\\n')\nPY\nprintf 'plan=3144\\ntargets=%s\\n' \"${targets[*]}\" | tee /records/build-admission.txt\nnproc | tee /records/cpus.txt\nfree -m | tee /records/memory.txt\ndf -PB1 /build | tee /records/disk-before.txt\navailable=$(df -PB1 /build | awk 'NR == 2 {print $4}')\ntest \"$available\" -ge 8589934592\nmkdir -p /records\ndate -u +%FT%TZ | tee /records/build-started.txt\nexport NINJA_STATUS='[%f/%t %es] '\nset +e\ntimeout --signal=INT --kill-after=45s 120m \\\n  ninja -C /build -j3 \"${targets[@]}\" > >(tee /records/build.log) 2>&1 &\nbuild_pid=$!\n(\n  set +x\n  while kill -0 \"$build_pid\" 2>/dev/null; do\n    objects=$(find /build/src -type f -name '*.o' -printf . 2>/dev/null | wc -c)\n    remaining=$(df -PB1 /build | awk 'NR == 2 {print $4}')\n    printf '%s\\t%s\\t%s\\n' \"$(date -u +%FT%TZ)\" \"$objects\" \"$remaining\" >> /records/build-progress.tsv\n    if (( remaining < 3489660928 )); then\n      echo 'Disk floor reached; stopping the owned Ninja invocation for checkpointing.' | tee /records/build-stop.txt\n      kill -INT \"$build_pid\" 2>/dev/null\n      break\n    fi\n    sleep 60 &\n    wait \"$!\"\n  done\n) &\nwatch_pid=$!\nwait \"$build_pid\"\nbuild_exit=$?\nkill -TERM \"$watch_pid\" 2>/dev/null\nwait \"$watch_pid\" 2>/dev/null\nset -e\nprintf '%s\\n' \"$build_exit\" | tee /records/build-exit.txt\ndate -u +%FT%TZ | tee /records/build-ended.txt\ndf -PB1 /build | tee /records/disk-after.txt\nfind /build/src -type f -name '*.o' -printf '%P\\n' | sort > /records/compiled-objects.txt\ntest \"$build_exit\" -eq 0 || exit \"$build_exit\"\n\nfor target in \"${targets[@]}\"; do\n  test -x \"/build/bin/$target\"\n  file \"/build/bin/$target\"\n  sha256sum \"/build/bin/$target\" >> /records/binaries.sha256\n  ldd \"/build/bin/$target\" | tee \"/records/$target-ldd.txt\"\n  ! grep -Fq 'not found' \"/records/$target-ldd.txt\"\ndone\n# The branch carries only one maintained CTest case and its generated identities.\nset +e\ntimeout --signal=INT --kill-after=15s 8m ctest --test-dir /build --verbose \\\n  --output-on-failure --timeout 360 -R '^cryptocore_modelnet_process$' 2>&1 | tee /records/ctest.log\ntest_exit=${PIPESTATUS[0]}\nset -e\nprintf '%s\\n' \"$test_exit\" | tee /records/ctest-exit.txt\nif grep -Eq 'cryptocore_modelnet_process .* (Skipped|Not Run)' /records/ctest.log; then\n  printf 'SKIP\\n' | tee /records/ctest-verdict.txt\n  exit 1\nfi\nif [[ \"$test_exit\" != 0 ]] ||\n   ! grep -Eq '1/1 Test #[0-9]+: cryptocore_modelnet_process .* Passed' /records/ctest.log ||\n   ! grep -Fq 'ModelNet two-process acceptance passed' /records/ctest.log; then\n  printf 'FAIL\\n' | tee /records/ctest-verdict.txt\n  exit 1\nfi\nprintf 'PASS\\n' | tee /records/ctest-verdict.txt\nPROBE"
+        },
+        {
+          "name": "Checkpoint successful and partial objects",
+          "if": "always()",
+          "shell": "bash",
+          "run": "set -euo pipefail\nbuild=\"$RUNNER_TEMP/cryptocore-build\"\nmkdir -p records checkpoint\nif [[ ! -d \"$build/src\" ]] || [[ -z \"$(find \"$build/src\" -name '*.o' -print -quit)\" ]]; then\n  echo 'No BTX objects to checkpoint.' | tee records/checkpoint-status.txt\n  exit 0\nfi\nstart_bytes=$(du -s -B1 \"$build\" | awk '{print $1}')\nprintf 'Uncompressed checkpoint bytes: %s\\n' \"$start_bytes\" | tee records/checkpoint-status.txt\n# Record the exact tree with timestamps, Ninja metadata and linked executables.\n# Split the compressed stream into 700 MB pieces before Actions stages it.\ntimeout --signal=INT --kill-after=15s 16m \\\n  bash -o pipefail -c '\n    tar --numeric-owner -C \"$1\" -cf - . |\n      zstd -q -1 -T2 |\n      split -b 700M -d -a 3 - checkpoint/build.tar.zst.part-\n  ' checkpoint \"$build\"\nsha256sum checkpoint/build.tar.zst.part-* | tee records/checkpoint-parts.sha256\ncat checkpoint/build.tar.zst.part-* | zstd -tq -\nls -ln checkpoint/build.tar.zst.part-* | tee -a records/checkpoint-status.txt\nprintf 'Checkpoint compressed stream verified.\\n' | tee -a records/checkpoint-status.txt"
+        },
+        {
+          "name": "Upload the resumable compiled checkpoint",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "cryptocore-modelnet-build-328acef6-checkpoint",
+            "path": "checkpoint/build.tar.zst.part-*",
+            "include-hidden-files": true,
+            "compression-level": 0,
+            "retention-days": 14,
+            "if-no-files-found": "warn"
+          }
+        },
+        {
+          "name": "Upload build and one-case evidence",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "cryptocore-modelnet-build-328acef6-evidence",
+            "path": "records/",
+            "retention-days": 14,
+            "if-no-files-found": "warn"
+          }
+        }
+      ]
+    }
+  },
+  "concurrency": {
+    "group": "cryptocore-modelnet-bounded-build-328acef6",
+    "cancel-in-progress": false
+  }
+}
