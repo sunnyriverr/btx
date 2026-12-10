@@ -1,0 +1,100 @@
+test_complete_cache_is_reused (__main__.PreviousReleaseDownloadTest) ... ok
+test_explicit_refresh_leaves_working_cache_on_transfer_failure (__main__.PreviousReleaseDownloadTest) ... FAIL
+test_failed_extraction_then_plain_retry (__main__.PreviousReleaseDownloadTest) ... FAIL
+test_incomplete_nonempty_cache_requires_explicit_refresh (__main__.PreviousReleaseDownloadTest) ... FAIL
+test_interrupted_fetch_then_plain_retry (__main__.PreviousReleaseDownloadTest) ... FAIL
+test_preexisting_empty_cache_from_an_old_run_is_recovered (__main__.PreviousReleaseDownloadTest) ... FAIL
+
+======================================================================
+FAIL: test_explicit_refresh_leaves_working_cache_on_transfer_failure (__main__.PreviousReleaseDownloadTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-previous-release-cache-1210/previous-download/stock/test/util/previous_release_download_test.py", line 142, in test_explicit_refresh_leaves_working_cache_on_transfer_failure
+    self.assertEqual(cached, TOOLS)
+AssertionError: {} != {'bitcoind': b'fixture previous daemon\n',[37 chars]I\n'}
+- {}
++ {'bitcoin-cli': b'fixture previous CLI\n',
++  'bitcoind': b'fixture previous daemon\n'}
+
+======================================================================
+FAIL: test_failed_extraction_then_plain_retry (__main__.PreviousReleaseDownloadTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-previous-release-cache-1210/previous-download/stock/test/util/previous_release_download_test.py", line 113, in test_failed_extraction_then_plain_retry
+    self.assertEqual(got, TOOLS)
+AssertionError: {} != {'bitcoind': b'fixture previous daemon\n',[37 chars]I\n'}
+- {}
++ {'bitcoin-cli': b'fixture previous CLI\n',
++  'bitcoind': b'fixture previous daemon\n'}
+
+======================================================================
+FAIL: test_incomplete_nonempty_cache_requires_explicit_refresh (__main__.PreviousReleaseDownloadTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-previous-release-cache-1210/previous-download/stock/test/util/previous_release_download_test.py", line 154, in test_incomplete_nonempty_cache_requires_explicit_refresh
+    self.assertEqual((refused, replaced), (1, 0))
+AssertionError: Tuples differ: (0, 0) != (1, 0)
+
+First differing element 0:
+0
+1
+
+- (0, 0)
+?  ^
+
++ (1, 0)
+?  ^
+
+
+======================================================================
+FAIL: test_interrupted_fetch_then_plain_retry (__main__.PreviousReleaseDownloadTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-previous-release-cache-1210/previous-download/stock/test/util/previous_release_download_test.py", line 99, in test_interrupted_fetch_then_plain_retry
+    self.assertEqual(got, TOOLS)
+AssertionError: {} != {'bitcoind': b'fixture previous daemon\n',[37 chars]I\n'}
+- {}
++ {'bitcoin-cli': b'fixture previous CLI\n',
++  'bitcoind': b'fixture previous daemon\n'}
+
+======================================================================
+FAIL: test_preexisting_empty_cache_from_an_old_run_is_recovered (__main__.PreviousReleaseDownloadTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-previous-release-cache-1210/previous-download/stock/test/util/previous_release_download_test.py", line 129, in test_preexisting_empty_cache_from_an_old_run_is_recovered
+    self.assertEqual(self.usable_tools(), TOOLS)
+AssertionError: {} != {'bitcoind': b'fixture previous daemon\n',[37 chars]I\n'}
+- {}
++ {'bitcoin-cli': b'fixture previous CLI\n',
++  'bitcoind': b'fixture previous daemon\n'}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.036s
+
+FAILED (failures=5)
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+Using cached v28.0
+healthy cache transfers=1, usable tools=['bitcoin-cli', 'bitcoind']
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+refresh status=18, retained tools=[], retry status=0
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+Failed to extract the v28.0 tarball
+Using cached v28.0
+extract status=2, visible failed cache=['bitcoin-28.0-x86_64-linux-gnu.tar.gz', 'v28.0'], retry status=0, transfer attempts=1, usable tools=[]
+Using cached v28.0
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+partial cache status=0, preserved=True, explicit refresh status=0
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Using cached v28.0
+transfer status=18, visible failed cache=['bitcoin-28.0-x86_64-linux-gnu.tar.gz', 'v28.0'], retry status=0, transfer attempts=1, usable tools=[]
+Using cached v28.0
+old empty cache transfers=0, usable tools=[]
+
+Suite exit: 1

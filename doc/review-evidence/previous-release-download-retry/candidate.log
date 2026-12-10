@@ -1,0 +1,40 @@
+test_complete_cache_is_reused (__main__.PreviousReleaseDownloadTest) ... ok
+test_explicit_refresh_leaves_working_cache_on_transfer_failure (__main__.PreviousReleaseDownloadTest) ... ok
+test_failed_extraction_then_plain_retry (__main__.PreviousReleaseDownloadTest) ... ok
+test_incomplete_nonempty_cache_requires_explicit_refresh (__main__.PreviousReleaseDownloadTest) ... ok
+test_interrupted_fetch_then_plain_retry (__main__.PreviousReleaseDownloadTest) ... ok
+test_preexisting_empty_cache_from_an_old_run_is_recovered (__main__.PreviousReleaseDownloadTest) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.061s
+
+OK
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+Using cached v28.0
+healthy cache transfers=1, usable tools=['bitcoin-cli', 'bitcoind']
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+refresh status=18, retained tools=['bitcoin-cli', 'bitcoind'], retry status=0
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+Failed to extract the v28.0 tarball
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+extract status=2, visible failed cache=[], retry status=0, transfer attempts=2, usable tools=['bitcoin-cli', 'bitcoind']
+Incomplete release cache: v28.0. Use --remove-dir to replace it.
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+partial cache status=1, preserved=True, explicit refresh status=0
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+transfer status=18, visible failed cache=[], retry status=0, transfer attempts=2, usable tools=['bitcoin-cli', 'bitcoind']
+Fetching: https://bitcoincore.org/bin/bitcoin-core-28.0/bitcoin-28.0-x86_64-linux-gnu.tar.gz
+Checksum matched
+old empty cache transfers=1, usable tools=['bitcoin-cli', 'bitcoind']
+
+Suite exit: 0
