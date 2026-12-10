@@ -1,0 +1,60 @@
+test_ascii_only_receipt_control (__main__.ModelCliJsonLocaleTest) ... ok
+test_read_existing_non_ascii_checkout (__main__.ModelCliJsonLocaleTest) ... FAIL
+test_read_existing_non_ascii_model (__main__.ModelCliJsonLocaleTest) ... FAIL
+test_refusal_keeps_its_structured_diagnostic_and_status (__main__.ModelCliJsonLocaleTest) ... FAIL
+test_utf8_standard_and_json_control (__main__.ModelCliJsonLocaleTest) ... ok
+
+======================================================================
+FAIL: test_read_existing_non_ascii_checkout (__main__.ModelCliJsonLocaleTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-json-and-gguf-1210/modelnet-json/stock/test/util/modelnet_cli_json_locale_test.py", line 73, in test_read_existing_non_ascii_checkout
+    self.assertEqual((rc, err), (0, b""))
+AssertionError: Tuples differ: (1, b'Traceback (most recent call last):\n[1132 chars])\n') != (0, b'')
+
+First differing element 0:
+1
+0
+
+Diff is 1296 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_read_existing_non_ascii_model (__main__.ModelCliJsonLocaleTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-json-and-gguf-1210/modelnet-json/stock/test/util/modelnet_cli_json_locale_test.py", line 66, in test_read_existing_non_ascii_model
+    self.assertEqual((rc, err), (0, b""))
+AssertionError: Tuples differ: (1, b'Traceback (most recent call last):\n[1136 chars])\n') != (0, b'')
+
+First differing element 0:
+1
+0
+
+Diff is 1300 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_refusal_keeps_its_structured_diagnostic_and_status (__main__.ModelCliJsonLocaleTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-json-and-gguf-1210/modelnet-json/stock/test/util/modelnet_cli_json_locale_test.py", line 82, in test_refusal_keeps_its_structured_diagnostic_and_status
+    self.assertEqual((rc, err), (1, b""))
+AssertionError: Tuples differ: (1, b'Traceback (most recent call last):\n  Fil[1073 chars])\n') != (1, b'')
+
+First differing element 1:
+b'Traceback (most recent call last):\n  Fil[1072 chars]8)\n'
+b''
+
+Diff is 1235 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.239s
+
+FAILED (failures=3)
+show/ascii/json=True: status=0, bytes=182, parsed=True, newline=True, encoding_error=False
+path/ascii/json=True: status=1, bytes=35, parsed=False, newline=False, encoding_error=True
+show/ascii/json=True: status=1, bytes=149, parsed=False, newline=False, encoding_error=True
+show/ascii/json=True: status=1, bytes=73, parsed=False, newline=False, encoding_error=True
+show/utf-8/json=False: status=0, bytes=185, parsed=True, newline=True, encoding_error=False
+show/utf-8/json=True: status=0, bytes=185, parsed=True, newline=True, encoding_error=False
+
+Suite exit: 1
