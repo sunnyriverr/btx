@@ -1,0 +1,22 @@
+test_explicit_absolute_file_and_hex (__main__.ModelCliPackagePathTest) ... ok
+test_missing_path_remains_an_inspection_error (__main__.ModelCliPackagePathTest) ... ok
+test_relative_package_reads_the_callers_file (__main__.ModelCliPackagePathTest) ... FAIL
+
+======================================================================
+FAIL: test_relative_package_reads_the_callers_file (__main__.ModelCliPackagePathTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "btx-lanes/session-2/daily-modelnet-json-and-gguf-1210/package-check/package-inspect/stock/test/util/modelnet_cli_package_path_test.py", line 69, in test_relative_package_reads_the_callers_file
+    self.assertEqual(result["sha384"], hashlib.sha384(self.selected).hexdigest())
+AssertionError: '5d8132e1ede58ecd265f2c2bb15f54580ec5ff54f[51 chars]505e' != 'd95a34a07da2eff5350d2a75bec65e5e9039dc517[51 chars]135a'
+- 5d8132e1ede58ecd265f2c2bb15f54580ec5ff54fffcc3d0cb2928528e9e14c8bad2daf9e0a290c566786cb0ced9505e
++ d95a34a07da2eff5350d2a75bec65e5e9039dc51769743e88c08c880fc46002358acdbce950af783f8fa5dd3220e135a
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.036s
+
+FAILED (failures=1)
+relative inspection selected 5d8132e1ede58ecd265f2c2bb15f54580ec5ff54fffcc3d0cb2928528e9e14c8bad2daf9e0a290c566786cb0ced9505e (5651 bytes)
+
+Suite exit: 1
