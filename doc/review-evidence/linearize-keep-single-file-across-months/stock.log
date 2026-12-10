@@ -1,0 +1,26 @@
+test_complete_and_incomplete_exports (__main__.LinearizeDataTest) ... ok
+test_monthly_split_preserves_single_file (__main__.LinearizeDataTest) ... 
+======================================================================
+FAIL: test_monthly_split_preserves_single_file (__main__.LinearizeDataTest) (name='monthly option with single file')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-block-export-and-platform-1210/linearize/stock/contrib/linearize/test_linearize_data.py", line 102, in test_monthly_split_preserves_single_file
+    self.assertEqual(actual, expected)
+AssertionError: Lists differ: [b'\x[294 chars]0\x00@\xb5\x91i\x00\x00\x00\x00\x02\x00\x00\x00payload'] != [b'\x[294 chars]0\x00\xc0\xd6hi\x00\x00\x00\x00\x01\x00\x00\x0[355 chars]oad']
+
+First differing element 0:
+b'\xf[293 chars]0\x00@\xb5\x91i\x00\x00\x00\x00\x02\x00\x00\x00payload'
+b'\xf[293 chars]0\x00\xc0\xd6hi\x00\x00\x00\x00\x01\x00\x00\x0[354 chars]load'
+
+Diff is 1037 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.228s
+
+FAILED (failures=1)
+plain single file: exit=0; Done (2 blocks written); bytes=[190]; january_present=True; february_present=True
+monthly option with single file: exit=0; Done (2 blocks written); bytes=[95]; january_present=False; february_present=True
+monthly directory: exit=0; Done (2 blocks written); bytes=[95, 95]; january_present=True; february_present=True
+size-limited directory: exit=0; Done (2 blocks written); bytes=[95, 95]; january_present=True; february_present=True
+
+Exit status = 1
