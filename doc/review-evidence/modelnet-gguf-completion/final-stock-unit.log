@@ -1,0 +1,57 @@
+test_explicit_completion_disables_conversation (__main__.GenerateGGUFTest.test_explicit_completion_disables_conversation) ... FAIL
+test_failed_backend_returns_json_failure (__main__.GenerateGGUFTest.test_failed_backend_returns_json_failure) ... ok
+test_old_or_custom_cli_keeps_existing_arguments (__main__.GenerateGGUFTest.test_old_or_custom_cli_keeps_existing_arguments) ... ok
+test_prefers_companion_completion_without_console_output (__main__.GenerateGGUFTest.test_prefers_companion_completion_without_console_output) ... FAIL
+
+======================================================================
+FAIL: test_explicit_completion_disables_conversation (__main__.GenerateGGUFTest.test_explicit_completion_disables_conversation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/candidate/contrib/modelnet/test_generate_local.py", line 46, in test_explicit_completion_disables_conversation
+    self.assertIn("--no-conversation", call.args[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '--no-conversation' not found in ['<temporary-path>', '-m', '<temporary-path>', '-p', 'test prompt', '-n', '8', '-ngl', '0', '--no-display-prompt']
+
+======================================================================
+FAIL: test_prefers_companion_completion_without_console_output (__main__.GenerateGGUFTest.test_prefers_companion_completion_without_console_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/candidate/contrib/modelnet/test_generate_local.py", line 38, in test_prefers_companion_completion_without_console_output
+    self.assertEqual(call.args[0], [str(completion), "-m", str(self.model), "-p", "test prompt",
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                    "-n", "8", "-ngl", "0", "--no-display-prompt", "--no-conversation"])
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['/va[60 chars]ama-cli', '-m', '<temporary-path> chars]mpt'] != ['/va[60 chars]ama-completion', '-m', '<temporary-path> chars]ion']
+
+First differing element 0:
+'<temporary-path>'
+'<temporary-path>'
+
+Second list contains 1 additional elements.
+First extra element 10:
+'--no-conversation'
+
+- ['<temporary-path>',
++ ['<temporary-path>',
+?                                                                       +++ ++ ++
+
+   '-m',
+   '<temporary-path>',
+   '-p',
+   'test prompt',
+   '-n',
+   '8',
+   '-ngl',
+   '0',
+-  '--no-display-prompt']
+?                       ^
+
++  '--no-display-prompt',
+?                       ^
+
++  '--no-conversation']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+FAILED (failures=2)
