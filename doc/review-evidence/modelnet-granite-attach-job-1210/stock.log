@@ -1,0 +1,47 @@
+test_catalog_order (test_granite_attach_catalog.CatalogAttributionTest.test_catalog_order) ... ok
+test_target_must_meet_every_original_condition (test_granite_attach_catalog.CatalogAttributionTest.test_target_must_meet_every_original_condition) ... ok
+test_unrelated_model_cannot_prove_retrieval (test_granite_attach_catalog.CatalogAttributionTest.test_unrelated_model_cannot_prove_retrieval) ... ok
+test_a_new_running_job_cannot_replace_the_attached_completion (test_granite_attach_deadline.AttachDeadlineTest.test_a_new_running_job_cannot_replace_the_attached_completion) ... FAIL
+test_disappearing_job_cannot_fall_back_to_previous_success (test_granite_attach_deadline.AttachDeadlineTest.test_disappearing_job_cannot_fall_back_to_previous_success) ... FAIL
+test_late_success_still_times_out (test_granite_attach_deadline.AttachDeadlineTest.test_late_success_still_times_out) ... ok
+test_previous_success_cannot_replace_the_attached_failure (test_granite_attach_deadline.AttachDeadlineTest.test_previous_success_cannot_replace_the_attached_failure) ... FAIL
+test_timely_success_still_checks_the_catalog (test_granite_attach_deadline.AttachDeadlineTest.test_timely_success_still_checks_the_catalog) ... ok
+test_unfinished_job_does_not_wait_a_full_poll_interval (test_granite_attach_deadline.AttachDeadlineTest.test_unfinished_job_does_not_wait_a_full_poll_interval) ... ok
+
+======================================================================
+FAIL: test_a_new_running_job_cannot_replace_the_attached_completion (test_granite_attach_deadline.AttachDeadlineTest.test_a_new_running_job_cannot_replace_the_attached_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/contrib/modelnet/test_granite_attach_deadline.py", line 110, in test_a_new_running_job_cannot_replace_the_attached_completion
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : job wanted running elapsed 0 used_bytes None bytes_committed None pieces None file None piece None inflight None retries None last_err None created_ms 2
+job newer running elapsed 2 used_bytes None bytes_committed None pieces None file None piece None inflight None retries None last_err None created_ms 3
+getmodeljob timeout: {'status': 'running', 'job_id': 'newer', 'model_id': 'model', 'created_ms': 3}
+
+
+======================================================================
+FAIL: test_disappearing_job_cannot_fall_back_to_previous_success (test_granite_attach_deadline.AttachDeadlineTest.test_disappearing_job_cannot_fall_back_to_previous_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/contrib/modelnet/test_granite_attach_deadline.py", line 122, in test_disappearing_job_cannot_fall_back_to_previous_success
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+AssertionError: 0 != 1 : job wanted running elapsed 0 used_bytes None bytes_committed None pieces None file None piece None inflight None retries None last_err None created_ms 2
+job previous done elapsed 2 used_bytes None bytes_committed None pieces None file None piece None inflight None retries None last_err None created_ms 1
+GRANITE_ATTACH PASS {"bytes": 3, "seeded": true, "content_admission": null, "elapsed_poll_s": 2, "job_id": "previous", "model_id": "model"}
+
+
+======================================================================
+FAIL: test_previous_success_cannot_replace_the_attached_failure (test_granite_attach_deadline.AttachDeadlineTest.test_previous_success_cannot_replace_the_attached_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/contrib/modelnet/test_granite_attach_deadline.py", line 97, in test_previous_success_cannot_replace_the_attached_failure
+    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+AssertionError: 0 != 1 : job wanted running elapsed 0 used_bytes None bytes_committed None pieces None file None piece None inflight None retries None last_err None created_ms 2
+job previous done elapsed 2 used_bytes None bytes_committed None pieces None file None piece None inflight None retries None last_err None created_ms 1
+GRANITE_ATTACH PASS {"bytes": 3, "seeded": true, "content_admission": null, "elapsed_poll_s": 2, "job_id": "previous", "model_id": "model"}
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.098s
+
+FAILED (failures=3)
