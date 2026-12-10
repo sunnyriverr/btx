@@ -1,0 +1,13 @@
+candidate missing-mime: exit=1 user_pass=False end_pass=False
+e2e-os-handler: xdg-mime is required to verify user-local registration
+candidate wrong-default: exit=1 user_pass=False end_pass=False
+install-os-handler: user-local <fixture>/candidate/e2e-scratch/os-handler/data/applications/btx-open.desktop
+e2e-os-handler: default BTX URI handler is other.desktop, expected btx-open.desktop
+candidate correct-default: exit=0 user_pass=True end_pass=True
+install-os-handler: user-local <fixture>/candidate/e2e-scratch/os-handler/data/applications/btx-open.desktop
+E2E_OS_HANDLER_USER_LOCAL PASS
+install-os-handler: system <fixture>/candidate/e2e-scratch/os-handler/system/applications/btx-open.desktop
+E2E_OS_HANDLER_SYSTEM_PKEXEC PASS
+install-os-handler: system <fixture>/candidate/e2e-scratch/os-handler/system-sudo/applications/btx-open.desktop
+E2E_OS_HANDLER_SYSTEM_SUDO PASS
+E2E_OS_HANDLER PASS
