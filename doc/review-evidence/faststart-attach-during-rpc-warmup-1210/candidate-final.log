@@ -1,0 +1,73 @@
+............................                       [100%]
+==================================== PASSES ====================================
+_ BTXFaststartTest.test_completion_requires_one_explicitly_validated_chainstate _
+----------------------------- Captured stdout call -----------------------------
+uuuuuu
+_ BTXFaststartTest.test_download_snapshot_does_not_reuse_invalid_or_unpinned_bytes _
+----------------------------- Captured stdout call -----------------------------
+downloading snapshot: file://<temporary-root>/tmp70dr6zoa/source.dat
+snapshot saved to: <temporary-root>/tmp70dr6zoa/snapshot.dat
+udownloading snapshot: file://<temporary-root>/tmp70dr6zoa/source.dat
+snapshot saved to: <temporary-root>/tmp70dr6zoa/snapshot.dat
+udownloading snapshot: file://<temporary-root>/tmp70dr6zoa/source.dat
+_ BTXFaststartTest.test_download_snapshot_falls_back_to_curl_for_github_asset_disconnect _
+----------------------------- Captured stdout call -----------------------------
+downloading snapshot: https://github.com/example/btx/releases/download/v29.2/snapshot.dat
+snapshot saved to: <temporary-root>/tmpnvjnr043/snapshot.dat
+___ BTXFaststartTest.test_download_snapshot_uses_github_asset_api_with_token ___
+----------------------------- Captured stdout call -----------------------------
+downloading snapshot: https://github.com/example/btx/releases/download/v29.2/snapshot.dat
+snapshot saved to: <temporary-root>/tmpnw2yeauv/snapshot.dat
+_ BTXFaststartTest.test_main_bounds_readiness_probes_and_preserves_healthy_startup _
+----------------------------- Captured stdout call -----------------------------
+readiness attach-stalled: elapsed=1.00s result=Timed out checking whether btxd RPC is ready trace=['readiness']
+ureadiness initial-stalled: elapsed=1.01s result=Timed out checking whether btxd RPC is ready trace=['readiness']
+ureadiness launch-stalled: elapsed=1.41s result=Timed out waiting for btxd RPC to become ready trace=['readiness', 'launch', 'readiness']
+ureadiness attach-ready: elapsed=0.44s result=0 trace=['readiness', 'load', 'chainstates', 'chainstates']
+ureadiness attach-warming: elapsed=0.47s result=0 trace=['readiness', 'readiness', 'load', 'chainstates', 'chainstates']
+ureadiness automatic-warming: elapsed=0.48s result=0 trace=['readiness', 'readiness', 'load', 'chainstates', 'chainstates']
+ureadiness automatic-still-warming: elapsed=1.00s result=Timed out waiting for btxd RPC to become ready trace=['readiness', 'readiness']
+ureadiness launch-ready-after-retry: elapsed=1.52s result=0 trace=['readiness', 'launch', 'readiness', 'readiness', 'load', 'chainstates', 'chainstates']
+u
+_____ BTXFaststartTest.test_manifest_header_probes_share_the_wait_deadline _____
+----------------------------- Captured stdout call -----------------------------
+uuuu
+_ BTXFaststartTest.test_snapshot_preflight_preserves_existing_preset_on_failure _
+----------------------------- Captured stdout call -----------------------------
+uu
+_ BTXFaststartTest.test_wait_for_snapshot_header_returns_when_anchor_blockhash_arrives _
+----------------------------- Captured stdout call -----------------------------
+waiting for snapshot anchor header: headers=299/299
+_ BTXFaststartTest.test_wait_for_snapshot_header_times_out_when_height_never_arrives _
+----------------------------- Captured stdout call -----------------------------
+waiting for snapshot anchor header: headers=42/299
+=========================== short test summary info ============================
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_completion_requires_one_explicitly_validated_chainstate
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_curl_fallback_rejects_header_line_breaks
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_download_snapshot_does_not_reuse_invalid_or_unpinned_bytes
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_download_snapshot_falls_back_to_curl_for_github_asset_disconnect
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_download_snapshot_uses_github_asset_api_with_token
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_follow_keeps_watching_after_snapshot_validation
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_github_token_from_env_prefers_btx_github_token
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_main_anchors_a_relative_datadir_for_daemon_and_rpc
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_main_bounds_readiness_probes_and_preserves_healthy_startup
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_main_reuses_verified_download_after_header_timeout
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_main_skips_loadtxoutset_when_snapshot_is_already_superseded
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_main_treats_mid_load_snapshot_supersession_as_non_fatal
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_manifest_header_probes_share_the_wait_deadline
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_mirrored_cli_rpc_args_copies_rpc_connection_overrides
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_monitor_returns_when_snapshot_is_validated_before_restart
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_require_snapshot_sha256_rejects_missing_hash_by_default
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_snapshot_filename_rejects_absolute_and_parent_components
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_snapshot_from_args_reads_manifest_entry
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_snapshot_from_args_uses_logical_release_download_url_for_filename_only_manifest
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_snapshot_manifest_download_uses_github_asset_api_with_token
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_snapshot_preflight_preserves_existing_preset_on_failure
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_snapshot_superseded_by_active_chain_falls_back_to_height
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_snapshot_superseded_by_active_chain_matches_anchor_blockhash
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_validate_snapshot_chainstates_checks_snapshot_blockhash
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_validate_snapshot_receipt_checks_base_height
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_wait_for_snapshot_header_returns_when_anchor_blockhash_arrives
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_wait_for_snapshot_header_times_out_when_height_never_arrives
+PASSED test/util/btx_faststart_test.py::BTXFaststartTest::test_write_preset_conf_scopes_non_main_networks
+28 passed, 22 subtests passed in 10.55s

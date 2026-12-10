@@ -1,0 +1,346 @@
+............................                       [100%]
+=================================== FAILURES ===================================
+_ BTXFaststartTest.test_main_bounds_readiness_probes_and_preserves_healthy_startup (case='attach-warming') _
+
+self = <btx_faststart_test.BTXFaststartTest testMethod=test_main_bounds_readiness_probes_and_preserves_healthy_startup>
+
+    def test_main_bounds_readiness_probes_and_preserves_healthy_startup(self):
+        cases = (
+            ("attach-stalled", True, 1, ["readiness"], "initial"),
+            ("initial-stalled", False, 1, ["readiness"], "initial"),
+            ("launch-stalled", False, 1, ["readiness", "launch", "readiness"], "startup"),
+            ("attach-ready", True, 0, ["readiness", "load", "chainstates", "chainstates"], None),
+            ("attach-warming", True, 4,
+             ["readiness", "readiness", "load", "chainstates", "chainstates"], None),
+            ("automatic-warming", False, 4,
+             ["readiness", "readiness", "load", "chainstates", "chainstates"], None),
+            ("automatic-still-warming", False, 1, ["readiness", "readiness"], "startup"),
+            ("launch-ready-after-retry", False, 4,
+             ["readiness", "launch", "readiness", "readiness", "load", "chainstates", "chainstates"], None),
+        )
+        for name, no_start, seconds, expected_trace, failure in cases:
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as tmpdir:
+                root = pathlib.Path(tmpdir)
+                trace = root / "trace.txt"
+                snapshot = root / "source.dat"
+                snapshot.write_bytes(b"local test snapshot")
+                manifest = root / "manifest.json"
+                manifest.write_text(json.dumps({
+                    "chain": "regtest",
+                    "filename": "snapshot.dat",
+                    "url": snapshot.as_uri(),
+                    "sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+                }))
+                fixture = root / "fixture.py"
+                fixture.write_text(
+                    f"#!{sys.executable}\n"
+                    "import sys, time\nfrom pathlib import Path\n"
+                    f"trace = Path({str(trace)!r})\n"
+                    f"mode = {name!r}\n"
+                    "calls = trace.read_text().splitlines() if trace.exists() else []\n"
+                    "def event(value):\n"
+                    "    with trace.open('a') as output: output.write(value + '\\n')\n"
+                    "if '-daemon' in sys.argv:\n"
+                    "    event('launch')\n"
+                    "elif 'getblockcount' in sys.argv:\n"
+                    "    event('readiness')\n"
+                    "    count = calls.count('readiness')\n"
+                    "    if mode.startswith('launch') and count == 0: sys.exit(1)\n"
+                    "    if mode == 'launch-ready-after-retry' and count == 1: sys.exit(1)\n"
+                    "    if mode.endswith('-warming') and (count == 0 or mode == 'automatic-still-warming'):\n"
+                    "        sys.exit(28)\n"
+                    "    if mode.endswith('stalled'): time.sleep(2.5)\n"
+                    "    print(0)\n"
+                    "elif 'loadtxoutset' in sys.argv:\n"
+                    "    assert Path(sys.argv[-1]).read_bytes() == b'local test snapshot'\n"
+                    "    event('load')\n"
+                    "    print('{}')\n"
+                    "elif 'getchainstates' in sys.argv:\n"
+                    "    event('chainstates')\n"
+                    "    print('{\"chainstates\": [{\"validated\": true}]}')\n"
+                    "else: sys.exit(66)\n"
+                )
+                fixture.chmod(0o700)
+                args = ["service", "--chain=regtest", f"--datadir={root / 'node'}",
+                        f"--btxd={fixture}", f"--btx-cli={fixture}", f"--snapshot-manifest={manifest}",
+                        f"--rpc-wait-secs={seconds}"]
+                if no_start:
+                    args.append("--no-start-daemon")
+                output = io.StringIO()
+                start = time.monotonic()
+                error = None
+                with contextlib.redirect_stdout(output):
+                    try:
+>                       status = self.module.main(args)
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+
+test/util/btx_faststart_test.py:710: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+argv = ['service', '--chain=regtest', '--datadir=<temporary-root>/tmp7xo13nx4/node', '--btxd=...nx4/fixture.py', '--snapshot-manifest=<temporary-root>/tmp7xo13nx4/manifest.json', ...]
+
+    def main(argv: list[str]) -> int:
+        args = build_parser().parse_args(argv)
+        datadir = Path(args.datadir).expanduser().absolute()
+        workdir = datadir / "faststart"
+        workdir.mkdir(parents=True, exist_ok=True)
+    
+        extra_conf: list[str] = []
+        if args.matmul_service_challenge_file:
+            shared_path = Path(args.matmul_service_challenge_file).expanduser().resolve()
+            extra_conf.append(f"matmulservicechallengefile={shared_path}")
+    
+        snapshot_url, snapshot_sha256, snapshot_name, snapshot_entry = snapshot_from_args(args)
+        require_snapshot_sha256(
+            snapshot_url,
+            snapshot_sha256,
+            args.allow_missing_snapshot_sha256,
+        )
+    
+        operator_pubkeys = args.matmul_trusted_pubkeys or []
+        try:
+            conf_path = write_preset_conf(
+                workdir,
+                args.preset,
+                args.chain,
+                extra_conf,
+                matmul_validation=args.matmul_validation,
+                trusted_pubkeys=operator_pubkeys,
+                trusted_threshold=args.matmul_trusted_threshold,
+            )
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
+        snapshot_path = workdir / snapshot_name
+    
+        cli_cmd = rpc_base_cmd(
+            args.btx_cli,
+            datadir,
+            conf_path,
+            args.chain,
+            [*mirrored_cli_rpc_args(list(args.daemon_arg)), *list(args.cli_arg)],
+        )
+        daemon = daemon_cmd(args.btxd, datadir, conf_path, args.chain, list(args.daemon_arg))
+    
+        try:
+            # Try the existing node once even when the caller opted out of waiting after launch.
+            ready = rpc_is_ready(cli_cmd, max(1, args.rpc_wait_secs))
+        except subprocess.TimeoutExpired:
+            # A stalled RPC connection does not establish that the node is stopped.
+            raise TimeoutError("Timed out checking whether btxd RPC is ready") from None
+        if not ready:
+            if args.no_start_daemon:
+>               raise RuntimeError("RPC is not ready and --no-start-daemon was provided")
+E               RuntimeError: RPC is not ready and --no-start-daemon was provided
+
+contrib/faststart/btx-faststart.py:905: RuntimeError
+_ BTXFaststartTest.test_main_bounds_readiness_probes_and_preserves_healthy_startup (case='automatic-warming') _
+
+self = <btx_faststart_test.BTXFaststartTest testMethod=test_main_bounds_readiness_probes_and_preserves_healthy_startup>
+
+    def test_main_bounds_readiness_probes_and_preserves_healthy_startup(self):
+        cases = (
+            ("attach-stalled", True, 1, ["readiness"], "initial"),
+            ("initial-stalled", False, 1, ["readiness"], "initial"),
+            ("launch-stalled", False, 1, ["readiness", "launch", "readiness"], "startup"),
+            ("attach-ready", True, 0, ["readiness", "load", "chainstates", "chainstates"], None),
+            ("attach-warming", True, 4,
+             ["readiness", "readiness", "load", "chainstates", "chainstates"], None),
+            ("automatic-warming", False, 4,
+             ["readiness", "readiness", "load", "chainstates", "chainstates"], None),
+            ("automatic-still-warming", False, 1, ["readiness", "readiness"], "startup"),
+            ("launch-ready-after-retry", False, 4,
+             ["readiness", "launch", "readiness", "readiness", "load", "chainstates", "chainstates"], None),
+        )
+        for name, no_start, seconds, expected_trace, failure in cases:
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as tmpdir:
+                root = pathlib.Path(tmpdir)
+                trace = root / "trace.txt"
+                snapshot = root / "source.dat"
+                snapshot.write_bytes(b"local test snapshot")
+                manifest = root / "manifest.json"
+                manifest.write_text(json.dumps({
+                    "chain": "regtest",
+                    "filename": "snapshot.dat",
+                    "url": snapshot.as_uri(),
+                    "sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+                }))
+                fixture = root / "fixture.py"
+                fixture.write_text(
+                    f"#!{sys.executable}\n"
+                    "import sys, time\nfrom pathlib import Path\n"
+                    f"trace = Path({str(trace)!r})\n"
+                    f"mode = {name!r}\n"
+                    "calls = trace.read_text().splitlines() if trace.exists() else []\n"
+                    "def event(value):\n"
+                    "    with trace.open('a') as output: output.write(value + '\\n')\n"
+                    "if '-daemon' in sys.argv:\n"
+                    "    event('launch')\n"
+                    "elif 'getblockcount' in sys.argv:\n"
+                    "    event('readiness')\n"
+                    "    count = calls.count('readiness')\n"
+                    "    if mode.startswith('launch') and count == 0: sys.exit(1)\n"
+                    "    if mode == 'launch-ready-after-retry' and count == 1: sys.exit(1)\n"
+                    "    if mode.endswith('-warming') and (count == 0 or mode == 'automatic-still-warming'):\n"
+                    "        sys.exit(28)\n"
+                    "    if mode.endswith('stalled'): time.sleep(2.5)\n"
+                    "    print(0)\n"
+                    "elif 'loadtxoutset' in sys.argv:\n"
+                    "    assert Path(sys.argv[-1]).read_bytes() == b'local test snapshot'\n"
+                    "    event('load')\n"
+                    "    print('{}')\n"
+                    "elif 'getchainstates' in sys.argv:\n"
+                    "    event('chainstates')\n"
+                    "    print('{\"chainstates\": [{\"validated\": true}]}')\n"
+                    "else: sys.exit(66)\n"
+                )
+                fixture.chmod(0o700)
+                args = ["service", "--chain=regtest", f"--datadir={root / 'node'}",
+                        f"--btxd={fixture}", f"--btx-cli={fixture}", f"--snapshot-manifest={manifest}",
+                        f"--rpc-wait-secs={seconds}"]
+                if no_start:
+                    args.append("--no-start-daemon")
+                output = io.StringIO()
+                start = time.monotonic()
+                error = None
+                with contextlib.redirect_stdout(output):
+                    try:
+                        status = self.module.main(args)
+                    except TimeoutError as caught:
+                        error = str(caught)
+                        status = None
+                elapsed = time.monotonic() - start
+                observed = trace.read_text().splitlines()
+                print(f"readiness {name}: elapsed={elapsed:.2f}s result={error or status} trace={observed}")
+                if failure:
+                    self.assertIsNotNone(error, f"{name} passed after {elapsed:.2f}s: {observed}")
+                    self.assertIn("Timed out", error)
+                    self.assertIn("RPC", error)
+                    self.assertLess(elapsed, 2.25)
+                else:
+                    self.assertEqual(status, 0)
+                    self.assertIn("chainstate bootstrap complete", output.getvalue())
+>               self.assertEqual(observed, expected_trace)
+E               AssertionError: Lists differ: ['readiness', 'launch', 'readiness', 'load', 'chainstates', 'chainstates'] != ['readiness', 'readiness', 'load', 'chainstates', 'chainstates']
+E               
+E               First differing element 1:
+E               'launch'
+E               'readiness'
+E               
+E               First list contains 1 additional elements.
+E               First extra element 5:
+E               'chainstates'
+E               
+E               - ['readiness', 'launch', 'readiness', 'load', 'chainstates', 'chainstates']
+E               ?               ----------
+E               
+E               + ['readiness', 'readiness', 'load', 'chainstates', 'chainstates']
+
+test/util/btx_faststart_test.py:725: AssertionError
+_ BTXFaststartTest.test_main_bounds_readiness_probes_and_preserves_healthy_startup (case='automatic-still-warming') _
+
+self = <btx_faststart_test.BTXFaststartTest testMethod=test_main_bounds_readiness_probes_and_preserves_healthy_startup>
+
+    def test_main_bounds_readiness_probes_and_preserves_healthy_startup(self):
+        cases = (
+            ("attach-stalled", True, 1, ["readiness"], "initial"),
+            ("initial-stalled", False, 1, ["readiness"], "initial"),
+            ("launch-stalled", False, 1, ["readiness", "launch", "readiness"], "startup"),
+            ("attach-ready", True, 0, ["readiness", "load", "chainstates", "chainstates"], None),
+            ("attach-warming", True, 4,
+             ["readiness", "readiness", "load", "chainstates", "chainstates"], None),
+            ("automatic-warming", False, 4,
+             ["readiness", "readiness", "load", "chainstates", "chainstates"], None),
+            ("automatic-still-warming", False, 1, ["readiness", "readiness"], "startup"),
+            ("launch-ready-after-retry", False, 4,
+             ["readiness", "launch", "readiness", "readiness", "load", "chainstates", "chainstates"], None),
+        )
+        for name, no_start, seconds, expected_trace, failure in cases:
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as tmpdir:
+                root = pathlib.Path(tmpdir)
+                trace = root / "trace.txt"
+                snapshot = root / "source.dat"
+                snapshot.write_bytes(b"local test snapshot")
+                manifest = root / "manifest.json"
+                manifest.write_text(json.dumps({
+                    "chain": "regtest",
+                    "filename": "snapshot.dat",
+                    "url": snapshot.as_uri(),
+                    "sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+                }))
+                fixture = root / "fixture.py"
+                fixture.write_text(
+                    f"#!{sys.executable}\n"
+                    "import sys, time\nfrom pathlib import Path\n"
+                    f"trace = Path({str(trace)!r})\n"
+                    f"mode = {name!r}\n"
+                    "calls = trace.read_text().splitlines() if trace.exists() else []\n"
+                    "def event(value):\n"
+                    "    with trace.open('a') as output: output.write(value + '\\n')\n"
+                    "if '-daemon' in sys.argv:\n"
+                    "    event('launch')\n"
+                    "elif 'getblockcount' in sys.argv:\n"
+                    "    event('readiness')\n"
+                    "    count = calls.count('readiness')\n"
+                    "    if mode.startswith('launch') and count == 0: sys.exit(1)\n"
+                    "    if mode == 'launch-ready-after-retry' and count == 1: sys.exit(1)\n"
+                    "    if mode.endswith('-warming') and (count == 0 or mode == 'automatic-still-warming'):\n"
+                    "        sys.exit(28)\n"
+                    "    if mode.endswith('stalled'): time.sleep(2.5)\n"
+                    "    print(0)\n"
+                    "elif 'loadtxoutset' in sys.argv:\n"
+                    "    assert Path(sys.argv[-1]).read_bytes() == b'local test snapshot'\n"
+                    "    event('load')\n"
+                    "    print('{}')\n"
+                    "elif 'getchainstates' in sys.argv:\n"
+                    "    event('chainstates')\n"
+                    "    print('{\"chainstates\": [{\"validated\": true}]}')\n"
+                    "else: sys.exit(66)\n"
+                )
+                fixture.chmod(0o700)
+                args = ["service", "--chain=regtest", f"--datadir={root / 'node'}",
+                        f"--btxd={fixture}", f"--btx-cli={fixture}", f"--snapshot-manifest={manifest}",
+                        f"--rpc-wait-secs={seconds}"]
+                if no_start:
+                    args.append("--no-start-daemon")
+                output = io.StringIO()
+                start = time.monotonic()
+                error = None
+                with contextlib.redirect_stdout(output):
+                    try:
+                        status = self.module.main(args)
+                    except TimeoutError as caught:
+                        error = str(caught)
+                        status = None
+                elapsed = time.monotonic() - start
+                observed = trace.read_text().splitlines()
+                print(f"readiness {name}: elapsed={elapsed:.2f}s result={error or status} trace={observed}")
+                if failure:
+                    self.assertIsNotNone(error, f"{name} passed after {elapsed:.2f}s: {observed}")
+                    self.assertIn("Timed out", error)
+                    self.assertIn("RPC", error)
+                    self.assertLess(elapsed, 2.25)
+                else:
+                    self.assertEqual(status, 0)
+                    self.assertIn("chainstate bootstrap complete", output.getvalue())
+>               self.assertEqual(observed, expected_trace)
+E               AssertionError: Lists differ: ['readiness', 'launch', 'readiness'] != ['readiness', 'readiness']
+E               
+E               First differing element 1:
+E               'launch'
+E               'readiness'
+E               
+E               First list contains 1 additional elements.
+E               First extra element 2:
+E               'readiness'
+E               
+E               - ['readiness', 'launch', 'readiness']
+E               ?               ----------
+E               
+E               + ['readiness', 'readiness']
+
+test/util/btx_faststart_test.py:725: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(case='attach-warming') test/util/btx_faststart_test.py::BTXFaststartTest::test_main_bounds_readiness_probes_and_preserves_healthy_startup
+SUBFAILED(case='automatic-warming') test/util/btx_faststart_test.py::BTXFaststartTest::test_main_bounds_readiness_probes_and_preserves_healthy_startup
+SUBFAILED(case='automatic-still-warming') test/util/btx_faststart_test.py::BTXFaststartTest::test_main_bounds_readiness_probes_and_preserves_healthy_startup
+3 failed, 28 passed, 19 subtests passed in 10.98s
