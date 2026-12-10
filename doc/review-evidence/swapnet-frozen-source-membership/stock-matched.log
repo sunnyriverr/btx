@@ -1,0 +1,48 @@
+Ninja: initial header and no-op passed
+Ninja: addition and content edit passed
+Ninja: after source removal, generated module absent=False
+FUnix Makefiles: initial header and no-op passed
+Unix Makefiles: addition and content edit passed
+Unix Makefiles: after source removal, generated module absent=False
+F
+======================================================================
+FAIL: test_incremental_source_membership (__main__.FrozenSourceBuildTest.test_incremental_source_membership) (generator='Ninja')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/swapnet/qualification/test_frozen_source_build.py", line 98, in test_incremental_source_membership
+    self.check_generator(cmake, generator, tool)
+  File "<fixture>/stock/contrib/swapnet/qualification/test_frozen_source_build.py", line 80, in check_generator
+    self.assertTrue(gone, rebuild)
+AssertionError: False is not true : [0/2] Re-checking globbed directories...
+[1/2] Re-running CMake...
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <temporary-path>
+[0/4] Re-checking globbed directories...
+ninja: no work to do.
+-- GLOB mismatch!
+The following files were removed:
+  -<temporary-path>
+
+
+======================================================================
+FAIL: test_incremental_source_membership (__main__.FrozenSourceBuildTest.test_incremental_source_membership) (generator='Unix Makefiles')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/swapnet/qualification/test_frozen_source_build.py", line 98, in test_incremental_source_membership
+    self.check_generator(cmake, generator, tool)
+  File "<fixture>/stock/contrib/swapnet/qualification/test_frozen_source_build.py", line 80, in check_generator
+    self.assertTrue(gone, rebuild)
+AssertionError: False is not true : -- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <temporary-path>
+[100%] Built target frozen_source_check
+-- GLOB mismatch!
+The following files were removed:
+  -<temporary-path>
+
+
+----------------------------------------------------------------------
+Ran 1 test in 6.330s
+
+FAILED (failures=2)
