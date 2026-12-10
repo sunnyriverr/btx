@@ -1,0 +1,27 @@
+F
+======================================================================
+FAIL: test_source_bundle_is_independent_of_python_utf8_mode (__main__.GenerateEmbeddedTest.test_source_bundle_is_independent_of_python_utf8_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/swapnet/tests/test_generate_embedded.py", line 26, in test_source_bundle_is_independent_of_python_utf8_mode
+    self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", errors="replace"))
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<fixture>/stock/contrib/swapnet/generate_embedded.py", line 39, in <module>
+    p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('out');a=p.parse_args();generate(a.source,a.out)
+                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<fixture>/stock/contrib/swapnet/generate_embedded.py", line 12, in generate
+    raw=p.read_text();compile(raw,str(p),'exec')
+        ^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/pathlib.py", line 1059, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.11.14-macos-aarch64-none/lib/python3.11/encodings/ascii.py", line 26, in decode
+    return codecs.ascii_decode(input, self.errors)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xe2 in position 881: ordinal not in range(128)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.154s
+
+FAILED (failures=1)
