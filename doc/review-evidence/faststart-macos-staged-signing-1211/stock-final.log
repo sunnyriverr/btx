@@ -1,0 +1,41 @@
+test_force_install_preserves_previous_when_macos_signing_fails (__main__.BTXAgentSetupTest.test_force_install_preserves_previous_when_macos_signing_fails) ... 
+  test_force_install_preserves_previous_when_macos_signing_fails (__main__.BTXAgentSetupTest.test_force_install_preserves_previous_when_macos_signing_fails) (bad='btxd.real') ... FAIL
+  test_force_install_preserves_previous_when_macos_signing_fails (__main__.BTXAgentSetupTest.test_force_install_preserves_previous_when_macos_signing_fails) (bad='btx-cli.real') ... FAIL
+  test_force_install_preserves_previous_when_macos_signing_fails (__main__.BTXAgentSetupTest.test_force_install_preserves_previous_when_macos_signing_fails) (bad='btx-cli') ... FAIL
+test_force_install_macos_signing_preserves_healthy_and_optional_cases (__main__.BTXAgentSetupTest.test_force_install_macos_signing_preserves_healthy_and_optional_cases) ... ok
+test_force_install_foreign_archive_keeps_best_effort_signing (__main__.BTXAgentSetupTest.test_force_install_foreign_archive_keeps_best_effort_signing) ... ok
+
+======================================================================
+FAIL: test_force_install_preserves_previous_when_macos_signing_fails (__main__.BTXAgentSetupTest.test_force_install_preserves_previous_when_macos_signing_fails) (bad='btxd.real')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/faststart/stock/test/util/btx_agent_setup_test.py", line 252, in test_force_install_preserves_previous_when_macos_signing_fails
+    self._run_macos_replacement(name, wrapped_cli=name != "btx-cli")
+  File "<fixture>/faststart/stock/test/util/btx_agent_setup_test.py", line 237, in _run_macos_replacement
+    self.assertTrue(old.is_file(), f"installer removed the original after {failed_signing_path} failed")
+AssertionError: False is not true : installer removed the original after btxd.real failed
+
+======================================================================
+FAIL: test_force_install_preserves_previous_when_macos_signing_fails (__main__.BTXAgentSetupTest.test_force_install_preserves_previous_when_macos_signing_fails) (bad='btx-cli.real')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/faststart/stock/test/util/btx_agent_setup_test.py", line 252, in test_force_install_preserves_previous_when_macos_signing_fails
+    self._run_macos_replacement(name, wrapped_cli=name != "btx-cli")
+  File "<fixture>/faststart/stock/test/util/btx_agent_setup_test.py", line 237, in _run_macos_replacement
+    self.assertTrue(old.is_file(), f"installer removed the original after {failed_signing_path} failed")
+AssertionError: False is not true : installer removed the original after btx-cli.real failed
+
+======================================================================
+FAIL: test_force_install_preserves_previous_when_macos_signing_fails (__main__.BTXAgentSetupTest.test_force_install_preserves_previous_when_macos_signing_fails) (bad='btx-cli')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/faststart/stock/test/util/btx_agent_setup_test.py", line 252, in test_force_install_preserves_previous_when_macos_signing_fails
+    self._run_macos_replacement(name, wrapped_cli=name != "btx-cli")
+  File "<fixture>/faststart/stock/test/util/btx_agent_setup_test.py", line 237, in _run_macos_replacement
+    self.assertTrue(old.is_file(), f"installer removed the original after {failed_signing_path} failed")
+AssertionError: False is not true : installer removed the original after btx-cli failed
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.195s
+
+FAILED (failures=3)
