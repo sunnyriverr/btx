@@ -1,0 +1,10 @@
+stock second-first: order=['stories260K-00002-of-00003.gguf', 'stories260K-00003-of-00003.gguf', 'stories260K-00001-of-00003.gguf'], backend_model=['stories260K-00002-of-00003.gguf'], exit=2, generated=False, text_chars=0
+Native diagnostic: 0.00.234.730 E llama_model_load: error loading model: illegal split file idx: 1 (file: <fixture>/cases/split/stories260K-00002-of-00003.gguf), model must be loaded with the first split
+Native diagnostic: 0.00.235.355 E llama_model_load: error loading model: illegal split file idx: 1 (file: <fixture>/cases/split/stories260K-00002-of-00003.gguf), model must be loaded with the first split
+Adapter refusal: 0.00.235.358 E llama_completion: error: unable to create context
+stock first-first: order=['stories260K-00001-of-00003.gguf', 'stories260K-00002-of-00003.gguf', 'stories260K-00003-of-00003.gguf'], backend_model=['stories260K-00001-of-00003.gguf'], exit=0, generated=True, text_chars=25
+stock single: order=['stories260K.gguf'], backend_model=['stories260K.gguf'], exit=0, generated=True, text_chars=25
+stock missing-first: order=['stories260K-00002-of-00003.gguf', 'stories260K-00003-of-00003.gguf', 'unrelated.gguf'], backend_model=['stories260K-00002-of-00003.gguf'], exit=2, generated=False, text_chars=0
+Native diagnostic: 0.00.069.044 E llama_model_load: error loading model: illegal split file idx: 1 (file: <fixture>/cases/missing-first/stories260K-00002-of-00003.gguf), model must be loaded with the first split
+Native diagnostic: 0.00.069.237 E llama_model_load: error loading model: illegal split file idx: 1 (file: <fixture>/cases/missing-first/stories260K-00002-of-00003.gguf), model must be loaded with the first split
+Adapter refusal: 0.00.069.239 E llama_completion: error: unable to create context
