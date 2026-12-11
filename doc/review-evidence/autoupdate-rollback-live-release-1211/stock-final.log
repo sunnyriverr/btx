@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "<fixture>/auto/stock/test/functional/feature_autoupdate_installer.py", line 776, in test_three_version_rollback_recovers_the_running_daemon
+    _check_running_release(intermediate=True, unhealthy=True)
+  File "<fixture>/auto/stock/test/functional/feature_autoupdate_installer.py", line 734, in _check_running_release
+    assert current.resolve() == running, f"rollback started {current.resolve().name}, expected {running.name}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: rollback started staged-intermediate, expected previous-release
+PASS test_three_version_healthy_upgrade_activates_the_new_daemon
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "<fixture>/auto/stock/test/functional/feature_autoupdate_installer.py", line 784, in test_three_version_upgrade_can_stage_without_restarting
+    _check_running_release(intermediate=True, restart=False)
+  File "<fixture>/auto/stock/test/functional/feature_autoupdate_installer.py", line 725, in _check_running_release
+    assert ("stop-node", "begin") not in events, "restart-disabled updater stopped the running daemon"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: restart-disabled updater stopped the running daemon
