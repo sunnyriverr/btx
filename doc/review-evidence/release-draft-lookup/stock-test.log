@@ -1,0 +1,30 @@
+test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry (__main__.PublishGitHubReleaseTest.test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry) ...
+  test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry (__main__.PublishGitHubReleaseTest.test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry) (had_draft=False) ... ERROR
+  test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry (__main__.PublishGitHubReleaseTest.test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry) (had_draft=True) ... ERROR
+
+======================================================================
+ERROR: test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry (__main__.PublishGitHubReleaseTest.test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry) (had_draft=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/test/util/publish_github_release_test.py", line 618, in test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry
+    self.assertEqual(module.main([
+                     ^^^^^^^^^^^^^
+  File "<fixture>/stock/scripts/release/publish_github_release.py", line 772, in main
+    raise RuntimeError("GitHub release disappeared while verifying staged assets")
+RuntimeError: GitHub release disappeared while verifying staged assets
+
+======================================================================
+ERROR: test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry (__main__.PublishGitHubReleaseTest.test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry) (had_draft=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/test/util/publish_github_release_test.py", line 618, in test_public_publish_reads_back_unpublished_draft_and_reuses_it_on_retry
+    self.assertEqual(module.main([
+                     ^^^^^^^^^^^^^
+  File "<fixture>/stock/scripts/release/publish_github_release.py", line 772, in main
+    raise RuntimeError("GitHub release disappeared while verifying staged assets")
+RuntimeError: GitHub release disappeared while verifying staged assets
+
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+FAILED (errors=2)
