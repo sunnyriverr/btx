@@ -1,0 +1,41 @@
+test_explicit_cookie_restarts_with_config_credentials_present (__main__.MiningRpcCookieRestartTest.test_explicit_cookie_restarts_with_config_credentials_present) ... {"cookie_temporarily_absent": true, "config_fallback": true, "exit": 0, "responses": ["accepted", "disconnect", "unauthorized", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-4"]}
+ok
+test_preserves_explicit_password_pair_and_config_only (__main__.MiningRpcCookieRestartTest.test_preserves_explicit_password_pair_and_config_only) ... ok
+test_recovers_from_cookie_gap (__main__.MiningRpcCookieRestartTest.test_recovers_from_cookie_gap) ... {"cookie_temporarily_absent": true, "config_fallback": false, "exit": 0, "responses": ["accepted", "disconnect", "unauthorized", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-4"]}
+ok
+test_recovers_from_immediate_cookie_rotation (__main__.MiningRpcCookieRestartTest.test_recovers_from_immediate_cookie_rotation) ... {"cookie_temporarily_absent": false, "config_fallback": false, "exit": 0, "responses": ["accepted", "disconnect", "accepted", "accepted"], "stdout": ["fixture-reply-1", "fixture-reply-3", "fixture-reply-4"]}
+ok
+test_required_backend_still_refuses_other_failures (__main__.MiningRpcCookieRestartTest.test_required_backend_still_refuses_other_failures) ... {"case": "backend-mismatch", "exit": 1, "methods": ["getmininginfo"]}
+{"case": "fallback-limit", "exit": 1, "methods": ["getmininginfo"]}
+{"case": "other-http-error", "exit": 1, "methods": ["getmininginfo"]}
+ok
+test_required_backend_waits_for_daemon_warmup (__main__.MiningRpcCookieRestartTest.test_required_backend_waits_for_daemon_warmup) ... {"already_mining": false, "exit": 1, "methods": ["getmininginfo"], "stdout": []}
+
+  test_required_backend_waits_for_daemon_warmup (__main__.MiningRpcCookieRestartTest.test_required_backend_waits_for_daemon_warmup) (already_mining=False) ... FAIL
+{"already_mining": true, "exit": 1, "methods": ["getmininginfo", "generatetoaddress", "getmininginfo"], "stdout": ["fixture-before-restart"]}
+  test_required_backend_waits_for_daemon_warmup (__main__.MiningRpcCookieRestartTest.test_required_backend_waits_for_daemon_warmup) (already_mining=True) ... FAIL
+
+======================================================================
+FAIL: test_required_backend_waits_for_daemon_warmup (__main__.MiningRpcCookieRestartTest.test_required_backend_waits_for_daemon_warmup) (already_mining=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/mining/stock/test/util/mining_rpc_cookie_restart_test.py", line 71, in test_required_backend_waits_for_daemon_warmup
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 1 != 0 : [2026-12-11T18:09:30+1000] started pid=22006 addr=fixture-only rpc=127.0.0.1:50067 interval=0.0s auth=cookie require_backend=metal
+[2026-12-11T18:09:30+1000] backend check HTTP 500: b'{"id": "1", "result": null, "error": {"code": -28, "message": "Loading block index"}}'
+
+
+======================================================================
+FAIL: test_required_backend_waits_for_daemon_warmup (__main__.MiningRpcCookieRestartTest.test_required_backend_waits_for_daemon_warmup) (already_mining=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/mining/stock/test/util/mining_rpc_cookie_restart_test.py", line 71, in test_required_backend_waits_for_daemon_warmup
+    self.assertEqual(proc.returncode, 0, proc.stderr)
+AssertionError: 1 != 0 : [2026-12-11T18:09:31+1000] started pid=22007 addr=fixture-only rpc=127.0.0.1:50069 interval=0.0s auth=cookie require_backend=metal
+[2026-12-11T18:09:31+1000] backend check HTTP 500: b'{"id": "3", "result": null, "error": {"code": -28, "message": "Loading block index"}}'
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.020s
+
+FAILED (failures=2)

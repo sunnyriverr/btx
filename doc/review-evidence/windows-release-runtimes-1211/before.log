@@ -1,0 +1,61 @@
+test_main_packages_collects_smokes_and_publishes (__main__.CutLocalReleaseTest.test_main_packages_collects_smokes_and_publishes) ... ok
+test_parse_platform_spec_rejects_invalid_shape (__main__.CutLocalReleaseTest.test_parse_platform_spec_rejects_invalid_shape) ... ok
+test_relative_bundle_and_inputs_are_shared_by_release_steps (__main__.CutLocalReleaseTest.test_relative_bundle_and_inputs_are_shared_by_release_steps) ... ok
+test_resolve_platform_specs_rejects_duplicate_platforms (__main__.CutLocalReleaseTest.test_resolve_platform_specs_rejects_duplicate_platforms) ... ok
+test_windows_cut_forwards_both_runtime_inputs_to_the_real_packager (__main__.CutLocalReleaseTest.test_windows_cut_forwards_both_runtime_inputs_to_the_real_packager) ... Missing runtime: exit 1
+Explicit runtimes: exit 2
+usage: cut_local_release.py [-h] [--repo REPO] --tag TAG
+                            [--release-name RELEASE_NAME]
+                            [--source-commit SOURCE_COMMIT]
+                            [--source-repository SOURCE_REPOSITORY]
+                            [--expected-signing-fingerprint EXPECTED_SIGNING_FINGERPRINT]
+                            [--repo-root REPO_ROOT] --bundle-dir BUNDLE_DIR
+                            [--platform-spec PLATFORM_SPEC]
+                            [--source-root SOURCE_ROOT] [--snapshot SNAPSHOT]
+                            [--snapshot-manifest SNAPSHOT_MANIFEST]
+                            [--release-source RELEASE_SOURCE]
+                            [--checksum-signature CHECKSUM_SIGNATURE]
+                            [--sign-with SIGN_WITH]
+                            [--gpg-passphrase-env GPG_PASSPHRASE_ENV]
+                            [--gpg GPG] [--body-file BODY_FILE]
+                            [--token TOKEN] [--token-file TOKEN_FILE]
+                            [--publish] [--prerelease] [--draft]
+                            [--smoke-platform SMOKE_PLATFORM]
+                            [--smoke-install-dir SMOKE_INSTALL_DIR]
+cut_local_release.py: error: unrecognized arguments: --windows-python-runtime runtime --windows-openmp-runtime LLVM runtime
+
+FAIL
+test_failed_writer_leaves_final_archive_unchanged (__main__.PackageOutputRetryTest.test_failed_writer_leaves_final_archive_unchanged) ... ok
+test_healthy_same_path_retry_writes_real_archive_and_report (__main__.PackageOutputRetryTest.test_healthy_same_path_retry_writes_real_archive_and_report) ... ok
+
+======================================================================
+FAIL: test_windows_cut_forwards_both_runtime_inputs_to_the_real_packager (__main__.CutLocalReleaseTest.test_windows_cut_forwards_both_runtime_inputs_to_the_real_packager)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<workspace>/windows/stock/test/util/cut_local_release_test.py", line 225, in test_windows_cut_forwards_both_runtime_inputs_to_the_real_packager
+    self.assertEqual(result.returncode, 0, result.stderr.replace(str(runtime.root), "<fixture>"))
+AssertionError: 2 != 0 : usage: cut_local_release.py [-h] [--repo REPO] --tag TAG
+                            [--release-name RELEASE_NAME]
+                            [--source-commit SOURCE_COMMIT]
+                            [--source-repository SOURCE_REPOSITORY]
+                            [--expected-signing-fingerprint EXPECTED_SIGNING_FINGERPRINT]
+                            [--repo-root REPO_ROOT] --bundle-dir BUNDLE_DIR
+                            [--platform-spec PLATFORM_SPEC]
+                            [--source-root SOURCE_ROOT] [--snapshot SNAPSHOT]
+                            [--snapshot-manifest SNAPSHOT_MANIFEST]
+                            [--release-source RELEASE_SOURCE]
+                            [--checksum-signature CHECKSUM_SIGNATURE]
+                            [--sign-with SIGN_WITH]
+                            [--gpg-passphrase-env GPG_PASSPHRASE_ENV]
+                            [--gpg GPG] [--body-file BODY_FILE]
+                            [--token TOKEN] [--token-file TOKEN_FILE]
+                            [--publish] [--prerelease] [--draft]
+                            [--smoke-platform SMOKE_PLATFORM]
+                            [--smoke-install-dir SMOKE_INSTALL_DIR]
+cut_local_release.py: error: unrecognized arguments: --windows-python-runtime runtime --windows-openmp-runtime LLVM runtime
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.172s
+
+FAILED (failures=1)
