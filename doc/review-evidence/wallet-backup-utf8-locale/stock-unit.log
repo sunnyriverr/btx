@@ -1,0 +1,30 @@
+....Traceback (most recent call last):
+  File "<string>", line 20, in <module>
+  File "<campaign>/wallet-locale/stock/scripts/wallet_secure_backup.py", line 71, in run_json
+    output = self.run_text(*args, wallet=wallet, input_text=input_text, extra_cli_args=extra_cli_args)
+  File "<campaign>/wallet-locale/stock/scripts/wallet_secure_backup.py", line 50, in run_text
+    proc = subprocess.run(
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 2017, in _communicate
+    stdout = self._translate_newlines(stdout,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1011, in _translate_newlines
+    data = data.decode(encoding, errors)
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xe6 in position 21: ordinal not in range(128)
+E....
+======================================================================
+ERROR: test_cli_reads_utf8_under_ascii_locale (__main__.WalletSecureBackupTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign>/wallet-locale/stock/test/util/wallet_secure_backup_test.py", line 73, in test_cli_reads_utf8_under_ascii_locale
+    subprocess.run([sys.executable, "-c", script, str(MODULE_PATH)], env=env, check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Library/Developer/CommandLineTools/usr/bin/python3', '-c', '\nimport locale\nfrom pathlib import Path\nimport runpy\nimport sys\nfrom unittest import mock\n\nassert locale.getpreferredencoding(False).lower() in {"ascii", "us-ascii", "ansi_x3.4-1968"}\nmodule = runpy.run_path(sys.argv[1])\nctx = module["CLIContext"]("btx-cli", Path("/node"), ["-regtest"])\nname = "\\u6a21\\u578b"\nresponse = \'{"wallets":[{"name":"\' + name + \'"}]}\'\nfixture = (\n    "import sys; assert sys.stdin.buffer.read() == b\'test-only\\\\n\'; "\n    f"sys.stdout.buffer.write({response.encode(\'utf-8\')!r})"\n)\nwith mock.patch.object(ctx, "command", return_value=[\n    sys.executable, "-c", fixture,\n]):\n    assert ctx.run_json("listwalletdir", input_text="test-only\\n") == {"wallets": [{"name": name}]}\n', '<campaign>/wallet-locale/stock/scripts/wallet_secure_backup.py']' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.081s
+
+FAILED (errors=1)
