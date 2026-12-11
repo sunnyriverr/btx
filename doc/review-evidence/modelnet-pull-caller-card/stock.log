@@ -1,0 +1,31 @@
+test_absolute_card_and_direct_references_keep_default_mode (__main__.ModelCliGetTest) ... ok
+test_documented_relative_card_uses_callers_file (__main__.ModelCliGetTest) ... ok
+test_explicit_mode_is_forwarded (__main__.ModelCliGetTest) ... ok
+test_helper_side_card_with_same_name_does_not_win (__main__.ModelCliGetTest) ... ok
+test_local_noncard_does_not_replace_a_model_name (__main__.ModelCliGetTest) ... ok
+test_pull_keeps_direct_names_absolute_cards_and_legacy_aliases (__main__.ModelCliGetTest) ... ok
+test_pull_relative_card_uses_callers_file (__main__.ModelCliGetTest) ... FAIL
+test_pull_still_rejects_paid_mode_before_helper_call (__main__.ModelCliGetTest) ... ok
+test_spend_options_are_refused_before_helper_call (__main__.ModelCliGetTest) ... ok
+
+======================================================================
+FAIL: test_pull_relative_card_uses_callers_file (__main__.ModelCliGetTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "work/btx-lanes/session-2/daily-modelnet-pull-and-service-1211/pull-card/stock/test/util/modelnet_cli_get_test.py", line 87, in test_pull_relative_card_uses_callers_file
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : {
+  "schema_version": 2,
+  "ok": false,
+  "available": false,
+  "error": "pull './model.btx': no local alias, model name, id, or btx:// URI (INVALID_PARAMETER: unresolved ./model.btx). Run 'btx-model ls' or use a btx:// URI",
+  "automatic_spend_atoms": 0
+}
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.730s
+
+FAILED (failures=1)
+
+Suite exit: 1
