@@ -1,0 +1,51 @@
+F.F
+======================================================================
+FAIL: test_command_failure_reports_failure (__main__.LiveVerdictTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign>/live-verdict/stock/test/util/verify_btx_production_readiness_live_verdict_test.py", line 102, in test_command_failure_reports_failure
+    self.assert_verdict("fail", COMMAND_FAIL="yes")
+  File "<campaign>/live-verdict/stock/test/util/verify_btx_production_readiness_live_verdict_test.py", line 96, in assert_verdict
+    self.assertEqual(observed, (
+AssertionError: Tuples differ: (0, 'pass', {'binaries': 'pass', 'live_strict_mining': 'pass'}) != (1, 'fail', {'binaries': 'pass', 'live_strict_mining': 'fail'})
+
+First differing element 0:
+0
+1
+
+- (0, 'pass', {'binaries': 'pass', 'live_strict_mining': 'pass'})
+?  ^   ^ ^^                                               ^ ^^
+
++ (1, 'fail', {'binaries': 'pass', 'live_strict_mining': 'fail'})
+?  ^   ^ ^^                                               ^ ^^
+ : fixture command failed
+
+
+======================================================================
+FAIL: test_low_count_reports_failure (__main__.LiveVerdictTest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign>/live-verdict/stock/test/util/verify_btx_production_readiness_live_verdict_test.py", line 105, in test_low_count_reports_failure
+    self.assert_verdict("fail", COUNT="9")
+  File "<campaign>/live-verdict/stock/test/util/verify_btx_production_readiness_live_verdict_test.py", line 96, in assert_verdict
+    self.assertEqual(observed, (
+AssertionError: Tuples differ: (0, 'pass', {'binaries': 'pass', 'live_strict_mining': 'pass'}) != (1, 'fail', {'binaries': 'pass', 'live_strict_mining': 'fail'})
+
+First differing element 0:
+0
+1
+
+- (0, 'pass', {'binaries': 'pass', 'live_strict_mining': 'pass'})
+?  ^   ^ ^^                                               ^ ^^
+
++ (1, 'fail', {'binaries': 'pass', 'live_strict_mining': 'fail'})
+?  ^   ^ ^^                                               ^ ^^
+ : 
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.487s
+
+FAILED (failures=2)
+{'COMMAND_FAIL': 'yes'}: (0, 'pass', {'binaries': 'pass', 'live_strict_mining': 'pass'}); process stopped and data removed
+healthy: (0, 'pass', {'binaries': 'pass', 'live_strict_mining': 'pass'}); process stopped and data removed
+{'COUNT': '9'}: (0, 'pass', {'binaries': 'pass', 'live_strict_mining': 'pass'}); process stopped and data removed
