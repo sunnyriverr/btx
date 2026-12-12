@@ -1,0 +1,96 @@
+test_absolute_card_and_direct_references_keep_default_mode (__main__.ModelCliGetTest.test_absolute_card_and_direct_references_keep_default_mode) ... ok
+test_documented_relative_card_uses_callers_file (__main__.ModelCliGetTest.test_documented_relative_card_uses_callers_file) ... ok
+test_explicit_mode_is_forwarded (__main__.ModelCliGetTest.test_explicit_mode_is_forwarded) ... ok
+test_helper_side_card_with_same_name_does_not_win (__main__.ModelCliGetTest.test_helper_side_card_with_same_name_does_not_win) ... ok
+test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) ... 
+  test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) (verb='files', operand='./model.btx') ... FAIL
+  test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) (verb='files', operand='<scratch>/caller/model.btx') ... FAIL
+  test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) (verb='path', operand='./model.btx') ... FAIL
+  test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) (verb='path', operand='<scratch>/caller/model.btx') ... FAIL
+test_inspect_card_preserves_refusal_without_filename_retry (__main__.ModelCliGetTest.test_inspect_card_preserves_refusal_without_filename_retry) ... 
+  test_inspect_card_preserves_refusal_without_filename_retry (__main__.ModelCliGetTest.test_inspect_card_preserves_refusal_without_filename_retry) (verb='files') ... FAIL
+  test_inspect_card_preserves_refusal_without_filename_retry (__main__.ModelCliGetTest.test_inspect_card_preserves_refusal_without_filename_retry) (verb='path') ... FAIL
+test_inspect_missing_or_noncard_operand_keeps_model_name (__main__.ModelCliGetTest.test_inspect_missing_or_noncard_operand_keeps_model_name) ... ok
+test_local_noncard_does_not_replace_a_model_name (__main__.ModelCliGetTest.test_local_noncard_does_not_replace_a_model_name) ... ok
+test_spend_options_are_refused_before_helper_call (__main__.ModelCliGetTest.test_spend_options_are_refused_before_helper_call) ... ok
+
+======================================================================
+FAIL: test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) (verb='files', operand='./model.btx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/card/stock/test/util/modelnet_cli_get_test.py", line 146, in test_inspect_caller_card_matches_uri
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : {
+  "schema_version": 2,
+  "ok": false,
+  "available": false,
+  "error": "getmodelmanifest: INVALID_PARAMETER: unresolved ./model.btx",
+  "automatic_spend_atoms": 0
+}
+
+
+======================================================================
+FAIL: test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) (verb='files', operand='<scratch>/caller/model.btx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/card/stock/test/util/modelnet_cli_get_test.py", line 146, in test_inspect_caller_card_matches_uri
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : {
+  "schema_version": 2,
+  "ok": false,
+  "available": false,
+  "error": "getmodelmanifest: INVALID_PARAMETER: unresolved <scratch>/caller/model.btx",
+  "automatic_spend_atoms": 0
+}
+
+
+======================================================================
+FAIL: test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) (verb='path', operand='./model.btx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/card/stock/test/util/modelnet_cli_get_test.py", line 146, in test_inspect_caller_card_matches_uri
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : {
+  "schema_version": 2,
+  "ok": false,
+  "available": false,
+  "error": "exportmodelpath: INVALID_PARAMETER: unresolved ./model.btx",
+  "automatic_spend_atoms": 0
+}
+
+
+======================================================================
+FAIL: test_inspect_caller_card_matches_uri (__main__.ModelCliGetTest.test_inspect_caller_card_matches_uri) (verb='path', operand='<scratch>/caller/model.btx')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/card/stock/test/util/modelnet_cli_get_test.py", line 146, in test_inspect_caller_card_matches_uri
+    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+AssertionError: 1 != 0 : {
+  "schema_version": 2,
+  "ok": false,
+  "available": false,
+  "error": "exportmodelpath: INVALID_PARAMETER: unresolved <scratch>/caller/model.btx",
+  "automatic_spend_atoms": 0
+}
+
+
+======================================================================
+FAIL: test_inspect_card_preserves_refusal_without_filename_retry (__main__.ModelCliGetTest.test_inspect_card_preserves_refusal_without_filename_retry) (verb='files')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/card/stock/test/util/modelnet_cli_get_test.py", line 173, in test_inspect_card_preserves_refusal_without_filename_retry
+    self.assertIn("no local checkout", result.stdout)
+AssertionError: 'no local checkout' not found in '{\n  "schema_version": 2,\n  "ok": false,\n  "available": false,\n  "error": "getmodelmanifest: INVALID_PARAMETER: unresolved ./model.btx",\n  "automatic_spend_atoms": 0\n}\n'
+
+======================================================================
+FAIL: test_inspect_card_preserves_refusal_without_filename_retry (__main__.ModelCliGetTest.test_inspect_card_preserves_refusal_without_filename_retry) (verb='path')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<campaign-root>/card/stock/test/util/modelnet_cli_get_test.py", line 173, in test_inspect_card_preserves_refusal_without_filename_retry
+    self.assertIn("no local checkout", result.stdout)
+AssertionError: 'no local checkout' not found in '{\n  "schema_version": 2,\n  "ok": false,\n  "available": false,\n  "error": "exportmodelpath: INVALID_PARAMETER: unresolved ./model.btx",\n  "automatic_spend_atoms": 0\n}\n'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.840s
+
+FAILED (failures=6)
