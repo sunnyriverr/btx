@@ -1,0 +1,50 @@
+✖ a receiving request keeps its clicked fields after edits during the pending reply (14.460375ms)
+✔ ordinary consecutive requests capture each click independently (2.695292ms)
+✔ a declined native review leaves no request and allows another attempt (0.691125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.085042
+
+✖ failing tests:
+
+test at stock/gui/atlas/tests/wallet-receive-request.test.mjs:73:1
+✖ a receiving request keeps its clicked fields after edits during the pending reply (14.460375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+      saved: {
+        address: 'btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +     amount: '9',
+  +     label: 'Second invoice',
+  +     message: 'Second order'
+  -     amount: '1.25',
+  -     label: 'First invoice',
+  -     message: 'First order'
+      },
+      uri: {
+        address: 'btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  +     amount: '9.00000000',
+  +     label: 'Second invoice',
+  +     message: 'Second order'
+  -     amount: '1.25000000',
+  -     label: 'First invoice',
+  -     message: 'First order'
+      }
+    }
+
+      at TestContext.<anonymous> (file://<fixture>/stock/gui/atlas/tests/wallet-receive-request.test.mjs:89:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { uri: { address: 'btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', amount: '9.00000000', label: 'Second invoice', message: 'Second order' }, saved: { address: 'btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', amount: '9', label: 'Second invoice', message: 'Second order' } },
+    expected: { uri: { address: 'btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', amount: '1.25000000', label: 'First invoice', message: 'First order' }, saved: { address: 'btx1qaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', amount: '1.25', label: 'First invoice', message: 'First order' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
