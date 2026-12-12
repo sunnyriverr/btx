@@ -1,0 +1,27 @@
+SafeTensors ASCII escaped Unicode exit=0 json_lines=1
+{"backend": "transformers", "device": "cpu", "format": "safetensors", "generated": true, "ok": true, "remote_inference": false, "text": "caf\u00e9 caf\u00e9"}
+SafeTensors UTF-8 locale raw Unicode exit=0 json_lines=1
+{"backend": "transformers", "device": "cpu", "format": "safetensors", "generated": true, "ok": true, "remote_inference": false, "text": "caf\u00e9 caf\u00e9"}
+SafeTensors ASCII raw Unicode exit=2 json_lines=1
+{"error": "transformers generate: TypeError: TextEncodeInput must be Union[TextInputSequence, Tuple[InputSequence, InputSequence]]", "generated": false, "ok": false}
+SafeTensors ASCII plain prompt exit=0 json_lines=1
+{"backend": "transformers", "device": "cpu", "format": "safetensors", "generated": true, "ok": true, "remote_inference": false, "text": "plain plain"}
+GGUF UTF-8 locale UTF-8 completion exit=0 json_lines=1
+{"backend": "llama.cpp", "format": "gguf", "generated": true, "ok": true, "remote_inference": false, "text": "caf\u00e9 \u65e5\u672c"}
+GGUF ASCII locale UTF-8 completion exit=1 json_lines=0
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xc3 in position 3: ordinal not in range(128)
+{}
+GGUF ASCII locale ASCII completion exit=0 json_lines=1
+{"backend": "llama.cpp", "format": "gguf", "generated": true, "ok": true, "remote_inference": false, "text": "plain"}
+Real llama.cpp CPU ASCII control exit=0 json_lines=1
+{"backend": "llama.cpp", "format": "gguf", "generated": true, "ok": true, "remote_inference": false, "text": ", there"}
+Malformed JSON control exit=2 json_lines=1
+{"error": "stdin json: Expecting value: line 2 column 1 (char 11)", "generated": false, "ok": false}
+Healthy and refusal controls passed.
+Raw UTF-8 prompt changed or failed in the ASCII service locale
+UTF-8 GGUF completion changed or did not produce JSON
+Traceback (most recent call last):
+  File "<fixture>/fixture.py", line 122, in <module>
+    assert not errors, errors
+           ^^^^^^^^^^
+AssertionError: ['Raw UTF-8 prompt changed or failed in the ASCII service locale', 'UTF-8 GGUF completion changed or did not produce JSON']

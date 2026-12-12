@@ -1,0 +1,44 @@
+test_decodes_backend_output_as_utf8 (__main__.GenerateGGUFTest.test_decodes_backend_output_as_utf8) ... FAIL
+test_explicit_completion_disables_conversation (__main__.GenerateGGUFTest.test_explicit_completion_disables_conversation) ... ok
+test_failed_backend_returns_json_failure (__main__.GenerateGGUFTest.test_failed_backend_returns_json_failure) ... ok
+test_old_or_custom_cli_keeps_existing_arguments (__main__.GenerateGGUFTest.test_old_or_custom_cli_keeps_existing_arguments) ... ok
+test_prefers_companion_completion_without_console_output (__main__.GenerateGGUFTest.test_prefers_companion_completion_without_console_output) ... ok
+test_invalid_utf8_is_a_structured_failure (__main__.GenerateRequestTest.test_invalid_utf8_is_a_structured_failure) ... FAIL
+test_preserves_raw_utf8_with_ascii_stdin (__main__.GenerateRequestTest.test_preserves_raw_utf8_with_ascii_stdin) ... FAIL
+
+======================================================================
+FAIL: test_decodes_backend_output_as_utf8 (__main__.GenerateGGUFTest.test_decodes_backend_output_as_utf8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/modelnet/test_generate_local.py", line 61, in test_decodes_backend_output_as_utf8
+    self.assertEqual(call.kwargs.get("encoding"), "utf-8")
+AssertionError: None != 'utf-8'
+
+======================================================================
+FAIL: test_invalid_utf8_is_a_structured_failure (__main__.GenerateRequestTest.test_invalid_utf8_is_a_structured_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/modelnet/test_generate_local.py", line 87, in test_invalid_utf8_is_a_structured_failure
+    with patch("sys.stdin", stdin), contextlib.redirect_stdout(output), self.assertRaises(SystemExit):
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_preserves_raw_utf8_with_ascii_stdin (__main__.GenerateRequestTest.test_preserves_raw_utf8_with_ascii_stdin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<fixture>/stock/contrib/modelnet/test_generate_local.py", line 81, in test_preserves_raw_utf8_with_ascii_stdin
+    self.assertEqual(read_request(32), ("café", 8))
+AssertionError: Tuples differ: ('caf\udcc3\udca9', 8) != ('café', 8)
+
+First differing element 0:
+'caf\udcc3\udca9'
+'café'
+
+- ('caf\udcc3\udca9', 8)
++ ('café', 8)
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+FAILED (failures=3)
